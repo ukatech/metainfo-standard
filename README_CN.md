@@ -7,16 +7,16 @@ metainfo是一种用于描述伪春菜的可扩展标准，它包含了web应用
 ## 为什么用metainfo？  
 
 以GCS为例
-考虑现版本的GCS所需求的信息架构，当你需要客制化CGS中你的ghost的预览图时，你需要在`shell/master`存放一或两个用户根本用不到的apng文件  
+考虑现版本的GCS所需求的信息架构，当你需要客制化GCS中你的ghost的预览图时，你需要在`shell/master`存放一或两个用户根本用不到的apng文件  
 这不仅扰乱了项目布局，也让不同用处的文件混在一起，不利于项目维护  
 再考虑现有版本的GCS所提供的跳转功能，它只能跳转至作者的主页，缺乏自定义和客制化的功能  
 metainfo的出现就是为了解决这些问题  
 
 ## metainfo的结构标准  
 
-### 存贮位置  
+### 存储位置  
 
-我们推荐将metainfo文件夹存放在任何非本地ghost文件夹内的云存贮目录中用于随时更新相关信息并且不占据用户本地存储空间  
+我们推荐将metainfo文件夹存放在任何非本地ghost文件夹内的云存储目录中用于随时更新相关信息并且不占据用户本地存储空间  
 如果你的ghost在github上有单独的项目，我们推荐将metainfo文件夹存放在项目的默认分支的根目录下  
 例如`https://github.com/Taromati2/Taromati2`，按照标准，metainfo文件夹应该存放在`https://github.com/Taromati2/Taromati2/tree/master/.ukagaka`（这里的`master`是默认分支）  
 
@@ -147,9 +147,9 @@ nar_file_name, Taromati2.nar  //the nar file name
 
 ## 标签
 
-你可以在metainfo的`descript.txt`的`tags`字段中写入描述ghost特征的标签
-web应用可以用它来搜索、筛选和列出ghost
-没有metainfo文件夹的ghost也可以在`ghost/descript.txt`中以`metainfo.tags`的形式写入（详见[在ghost/descript.txt中写入metainfo字段](#在ghostdescripttxt中写入metainfo字段)）
+你可以在metainfo的`descript.txt`的`tags`字段中写入描述ghost特征的标签  
+web应用可以用它来搜索、筛选和列出ghost  
+没有metainfo文件夹的ghost也可以在`ghost/descript.txt`中以`metainfo.tags`的形式写入（详见[在ghost/descript.txt中写入metainfo字段](#在ghostdescripttxt中写入metainfo字段)）  
 
 ### 写法
 
@@ -201,8 +201,8 @@ githubrepo,https://github.com/Taromati2/Taromati2
 
 ### 在ghost/descript.txt中写入metainfo字段
 
-metainfo的`descript.txt`中可以写的字段，也可以加上`metainfo.`前缀写在`ghost/descript.txt`中
-ghost的`descript.txt`中原本没有的字段（如`tags`、`languages`、`uuid_base`）也可以这样写。没有metainfo文件夹的ghost也可以使用
+metainfo的`descript.txt`中可以写的字段，也可以加上`metainfo.`前缀写在`ghost/descript.txt`中  
+ghost的`descript.txt`中原本没有的字段（如`tags`、`languages`、`uuid_base`）也可以这样写。没有metainfo文件夹的ghost也可以使用  
 例子：
 
 ```txt
@@ -236,7 +236,7 @@ web应用可以通过uuid来区分实际上不同的同名ghost
   若ghost没有metainfo文件夹，将其homeurl作为`uuidvalue`  
   若ghost没有homeurl，将其名称作为`uuidvalue`  
 2. 若ghost有`uuid_base`字段，将其内容附加在现有的`uuidvalue`后  
-3. 将`uuidvalue`以`UTF8`编码并且末尾无换行，然后对其进行md5加密，并对得到的二进制结果进行base64编码  
+3. 将`uuidvalue`以`UTF8`编码并且末尾无换行，然后计算其md5哈希值，并对得到的二进制结果进行base64编码  
 
 如`https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/`所生成的uuid为`R5dVNluBvKjtQqjP0dAuoA==`  
 
