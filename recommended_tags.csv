@@ -1,0 +1,43 @@
+id,category,ja,zh,en,aliases
+all-ages,rating,全年齢,全年龄,All ages,全年齢向け|一般向け|健全
+r15,rating,R15,R15,R15,R-15|15禁
+r18,rating,R18,R18,R18,R-18|18禁|成人向け|NSFW
+gore,warning,グロテスク,血腥猎奇,Gore,グロ|R18G|R-18G
+violence,warning,暴力表現,暴力,Violence,暴力
+sexual,warning,性的表現,性暗示,Sexual content,下ネタ|お色気
+self-harm,warning,自傷・自殺,自残/自杀,Self-harm / suicide,自傷|自殺
+flashing,warning,点滅・フラッシュ,闪烁,Flashing lights,点滅|フラッシュ
+jump-scare,warning,びっくり演出,突然惊吓,Jump scares,ジャンプスケア
+original,origin,オリジナル,原创,Original,一次創作
+fan-work,origin,二次創作,二次创作,Fan work,二創|fanwork
+base-ghost,origin,改変用ベース,改造用模板,Base ghost for modification,ベースゴースト|テンプレート
+female,character,女性,女性,Female,女の子|少女
+male,character,男性,男性,Male,男の子|少年
+non-human,character,人外,非人类,Non-human,
+animal,character,動物,动物,Animal,
+animal-ears,character,獣耳,兽耳,Animal ears,ケモミミ|ケモノミミ|猫耳|ネコミミ|犬耳
+robot,character,ロボット・アンドロイド,机器人,Robot / android,ロボット|アンドロイド
+slice-of-life,mood,日常,日常,Slice of life,ほのぼの
+comedy,mood,ギャグ・コメディ,搞笑,Comedy,ギャグ|コメディ
+romance,mood,恋愛,恋爱,Romance,
+serious,mood,シリアス,严肃,Serious,ダーク
+healing,mood,癒し,治愈,Healing,
+horror,mood,ホラー,恐怖,Horror,
+fantasy,mood,ファンタジー,奇幻,Fantasy,
+sci-fi,mood,SF,科幻,Sci-fi,
+school,mood,学園,校园,School,学校
+japanese-style,mood,和風,和风,Japanese style,
+historical,mood,時代物・歴史,历史,Historical,時代物|歴史
+game,feature,ミニゲーム,小游戏,Mini games,ゲーム
+tool,feature,便利機能,实用工具,Utilities,
+timer,feature,タイマー・アラーム,计时器/闹钟,Timer / alarm,タイマー|アラーム
+schedule,feature,スケジュール,日程,Schedule,予定
+weather,feature,天気予報,天气,Weather,天気
+news,feature,ニュース・RSS,新闻/RSS,News / RSS,ニュース|RSS
+ai-chat,feature,AI会話,AI对话,AI chat,LLM|生成AI|ChatGPT
+learning,feature,単語登録・会話学習,对话学习,Learns words,単語登録|会話学習
+communicate,feature,ゴースト間会話,ghost间对话,Talks with other ghosts,コミュニケート
+dressup,feature,着せ替え,换装,Dress-up,着せかえ|きせかえ
+voice,feature,音声,语音,Voice,ボイス|読み上げ
+work-support,feature,作業応援,陪伴工作,Work companion,作業用
+wip,status,開発中,开发中,Work in progress,試作|ベータ版|β版

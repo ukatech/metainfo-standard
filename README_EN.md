@@ -20,9 +20,10 @@ We recommend storing the metainfo folder in any cloud storage directory that is 
 If your ghost has a separate project on github, we recommend storing the metainfo folder in the root of the default branch of the project.  
 For example, in `https://github.com/Taromati2/Taromati2`, the metainfo folder should be stored in `https://github.com/Taromati2/Taromati2/tree/master/.ukagaka` by default (where `master` is the default branch).
 
-### Related tags
+### GitHub topic
 
-If your ghost has a separate project on GitHub and a metainfo folder, we recommend tagging the project with `ukagaka-ghost` so that some web applications can recognize your ghost.
+If your ghost has a separate project on GitHub and a metainfo folder, we recommend adding the `ukagaka-ghost` topic to the project so that some web applications can recognize your ghost.  
+(This is about the topic attached to a GitHub repository, and is different from the [tags](#tags) below.)
 
 ### File structure
 
@@ -80,6 +81,7 @@ homeurl,https://raw.githubusercontent.com/Taromati2/stable-mirror/master/Taromat
 craftman,8 and other contributors
 craftmanurl,https://github.com/Taromati2/Taromati2/blob/master/docs/CONTRIBUTORS.md
 languages,Simplified Chinese	//,Japanese,English may be available in future
+tags,original,female,ほのぼの
 ```
 
 Any `//` that does not start with `://` will be treated as a comment, up to the end of the line, and should not be parsed.  
@@ -104,7 +106,8 @@ The following options are not required:
 
 `has_terms`: Whether or not there are terms([`terms.txt`](https://ssp.shillest.net/ukadoc/manual/manual_directory.html)) (0 for no, 1 for yes; default is 0 if not specified)  
 `icon`: Icon link (If not specified, defaults to `icon.png` in the metainfo folder (if the file exists))  
-`uuid_base`: uuid base for preventing uuid collisions (see [UUID standard](#uuid) for details)
+`uuid_base`: uuid base for preventing uuid collisions (see [UUID standard](#uuid) for details)  
+`tags`: Tags describing the ghost, separated by `,` if there are more than one (see [Tags](#tags) for details)
 
 ##### `links`
 
@@ -147,6 +150,44 @@ Recommended third-party extensions that are not generic should include the name 
 
 In the `infos` folder you can store as many txt files as you need to hold information for web applications.  
 
+## Tags
+
+You can write tags describing your ghost in the `tags` field of the metainfo `descript.txt`.
+Web applications can use them to search, filter and list ghosts.
+A ghost without a metainfo folder can also write them as `metainfo.tags` in `ghost/descript.txt` (see [Writing metainfo fields in ghost/descript.txt](#writing-metainfo-fields-in-ghostdescripttxt)).
+
+### Format
+
+```txt
+tags,original,female,r15,ミニゲーム,ほのぼの
+```
+
+- Separate tags with `,`. Whitespace around each tag is ignored, and so are empty tags.
+- A tag cannot contain `,` or `//`.
+- As a guideline, a tag should be at most 32 characters long, and there should be at most 20 tags. Applications may ignore anything beyond that.
+- Tags are declared by the author.
+
+### Recommended tags
+
+Commonly useful tags are listed in [`recommended_tags.csv`](./recommended_tags.csv).
+
+- The `id` column is the ID of the recommended tag. The `ja`, `zh` and `en` columns are its display names in each language, and the `aliases` column lists other names treated as the same tag (separated by `|`).
+- The `category` column is its category (`rating`: age rating, `warning`: content warning, `origin`: origin, `character`: characters, `mood`: mood and setting, `feature`: features, `status`: status).
+- Writing the ID is recommended, but you may write a display name or an alias instead. Applications treat them as the same tag.
+- You may freely write tags that are not in the list.
+- Do not use tags for things that other fields or the ghost's files already tell, such as languages, the number of characters, or the type of SHIORI.
+
+Write only one age rating tag (`all-ages`, `r15` or `r18`).
+
+- If more than one is written, applications use the strictest one.
+- If none is written, the age rating is "unknown". Applications must not treat it as all ages.
+
+### Rules for web applications
+
+- When comparing tags, strip surrounding whitespace, normalize with NFKC, and ignore the difference between upper and lower case letters and between hiragana and katakana. Then treat the display names and aliases of a recommended tag as the same tag as its ID.
+- Recommended tags may be shown with the display name in the user's language. Other tags are shown as written.
+- Tags that an application adds by itself (such as tags added by administrators) should be shown separately from the tags written by the author.
+
 ## Directing to the metainfo folder via ghost
 
 Ghost developers are encouraged to write a `metainfo` field in `ghost/descript.txt` followed by the url to the metainfo folder so that specific applications can be directed to the metainfo folder via ghost.
@@ -161,7 +202,28 @@ metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
 githubrepo,https://github.com/Taromati2/Taromati2
 ```
 
-A ghost without metainfo can add metainfo and a uuid in this way.  
+A ghost without metainfo can add metainfo and a uuid in this way.
+
+### Writing metainfo fields in ghost/descript.txt
+
+Any field that can be written in the metainfo `descript.txt` can also be written in `ghost/descript.txt` with the prefix `metainfo.`.
+This includes fields that the ghost's `descript.txt` does not have (such as `tags`, `languages` and `uuid_base`). It can be used even by a ghost without a metainfo folder.
+Example:
+
+```txt
+//...
+metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
+metainfo.tags,original,female,ほのぼの
+metainfo.languages,Simplified Chinese
+```
+
+- The `metainfo` field without a prefix is the URL of the metainfo folder, as before. It is different from the fields starting with `metainfo.`.
+- If the same field is written in more than one place, applications use the first one found in this order:
+  1. `<field>` in the `descript.txt` of the metainfo folder
+  2. `metainfo.<field>` in `ghost/descript.txt`
+  3. `<field>` in `ghost/descript.txt` (only for fields that the ghost's `descript.txt` already has with the same meaning, such as `name`, `sakura.name`, `kero.name`, `craftman`, `craftmanurl` and `homeurl`)
+- `icon` means different things: in the ghost's `descript.txt` it is the task tray icon file, and in metainfo it is a link to an image. The ghost's `icon` must not be used in place of the metainfo `icon`. `metainfo.icon` can be used.
+- The encoding and comments of `ghost/descript.txt` follow the rules of the ghost's `descript.txt` (such as `charset`). Do not write `//` in the middle of a value.
 
 ## uuid
 
@@ -187,7 +249,7 @@ For instance, the UUID generated from `https://raw.githubusercontent.com/Taromat
 A ghost should carry sufficient information to allow an application to compute its UUID without needing a network connection. To this end, the following measures are taken:  
 
 - If the ghost has a metainfo folder, its URL should be recorded in its `descript.txt`.  
-- If the ghost's metainfo has a `uuid_base` field, it should be documented in its `descript.txt`.  
+- If the ghost's metainfo has a `uuid_base` field, it should be recorded in its `descript.txt` as `metainfo.uuid_base` (applications should also accept the older form `uuid_base`).  
 
 ### UUID Verification
 

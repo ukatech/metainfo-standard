@@ -26,9 +26,10 @@ metainfoは、これらの問題を解決するために作られました。
 ゴーストがgithub上で別のプロジェクトを持っている場合、プロジェクトのデフォルトブランチのルートにmetainfoフォルダを格納することを推奨します。  
 例えば `https://github.com/Taromati2/Taromati2` の場合、標準では、metainfo フォルダは `https://github.com/Taromati2/Taromati2/tree/master/.ukagaka` に格納されます (ここで `master` はデフォルトのブランチです)  
 
-### 関連タグ  
+### GitHub トピック  
 
-もし、あなたのゴーストがgithub上の別のプロジェクトとmetainfoフォルダを持っているなら、いくつかのウェブアプリケーションがあなたのゴーストを認識できるように、プロジェクトに `ukagaka-ghost` タグを追加することをお勧めします。  
+もし、あなたのゴーストがgithub上の別のプロジェクトとmetainfoフォルダを持っているなら、いくつかのウェブアプリケーションがあなたのゴーストを認識できるように、プロジェクトに `ukagaka-ghost` トピックを追加することをお勧めします。  
+（これは GitHub のリポジトリに付けるトピックの話で、下の [タグ](#タグ) とは別のものです。）  
 
 ### ファイル構成  
 
@@ -86,6 +87,7 @@ homeurl,https://raw.githubusercontent.com/Taromati2/stable-mirror/master/Taromat
 craftman,8 and other contributors
 craftmanurl,https://github.com/Taromati2/Taromati2/blob/master/docs/CONTRIBUTORS.md
 languages,Simplified Chinese	//,Japanese,English may be available in future
+tags,original,female,ほのぼの
 ```
 
 行末までの `://` で始まらない `//` はコメントとして扱われ、解析されません。  
@@ -106,6 +108,7 @@ ghostが必ずしもサーバントを持つとは限らないことを考慮し
 `has_terms`: 項目([`terms.txt`](https://ssp.shillest.net/ukadoc/manual/manual_directory.html))があるかどうか (ない場合は 0、ある場合は 1、書かれていない場合はデフォルト 0)  
 `icon`: アイコンのリンク (未記載の場合、デフォルトは metainfo フォルダにある `icon.png` (ファイルが存在する場合))  
 `uuid_base`: uuidの衝突を防ぐためのuuidベース (詳細は [UUID標準](#uuid) を参照)  
+`tags`: ゴーストの特徴を表すタグ。複数ある場合は `,` で区切る (詳細は [タグ](#タグ) を参照)  
 
 ##### リンク
 
@@ -148,6 +151,44 @@ nar_file_name, Taromati2.nar  //the nar file name
 
 `infos`フォルダには、Webアプリケーションの関連情報を格納するために必要な数のtxtファイルを格納することができます。 
 
+## タグ
+
+metainfo の `descript.txt` の `tags` 項目に、ゴーストの特徴を表すタグを書くことができます。
+ウェブアプリケーションは、これをゴーストの検索・絞り込み・一覧表示に使うことができます。
+metainfo フォルダを持たないゴーストも、`ghost/descript.txt` に `metainfo.tags` として書くことができます（[ghost/descript.txt に metainfo の項目を書く](#ghostdescripttxt-に-metainfo-の項目を書く) を参照）。
+
+### 書き方
+
+```txt
+tags,original,female,r15,ミニゲーム,ほのぼの
+```
+
+- タグを `,` で区切って並べます。各タグの前後の空白は無視され、空のタグも無視されます。
+- タグに `,` と `//` を含めることはできません。
+- 1つのタグは32文字まで、タグの数は20個までを目安とします。アプリケーションは、これを超えた分を無視してかまいません。
+- タグは作者の自己申告です。
+
+### 推奨タグ
+
+よく使われそうなタグを [`recommended_tags.csv`](./recommended_tags.csv) にまとめています。
+
+- `id` 列が推奨タグのIDです。`ja`・`zh`・`en` 列は各言語での表示名、`aliases` 列は同じタグとみなす別名（`|` 区切り）です。
+- `category` 列は分類です（`rating`: 年齢区分、`warning`: 注意書き、`origin`: 出自、`character`: キャラクター、`mood`: 雰囲気・世界観、`feature`: 機能、`status`: 状態）。
+- タグにはIDを書くことを推奨しますが、表示名や別名で書いてもかまいません。アプリケーションはそれらを同じタグとして扱います。
+- 一覧にないタグも自由に書くことができます。
+- 言語・キャラクターの人数・SHIORI の種類のように、ほかの項目やゴーストのファイルからわかることはタグにしません。
+
+年齢区分のタグ（`all-ages`、`r15`、`r18`）は1つだけ書きます。
+
+- 複数書かれていた場合、アプリケーションはいちばん厳しいものを採用します。
+- どれも書かれていない場合、年齢区分は「不明」です。アプリケーションはこれを全年齢向けとみなしてはいけません。
+
+### ウェブアプリケーション向けの規則
+
+- タグを比較するときは、前後の空白を除き、NFKC で正規化し、英字の大文字・小文字とひらがな・カタカナを区別しません。そのうえで、推奨タグの表示名と別名は、そのIDと同じタグとして扱います。
+- 推奨タグは、利用者の言語に合わせた表示名で表示してかまいません。それ以外のタグは書かれたとおりに表示します。
+- アプリケーションが独自に付けるタグ（管理者が付けるタグなど）は、作者が書いたタグと区別して表示すべきです。
+
 ## ghost経由でmetainfoフォルダに誘導する  
 
 Ghostの開発者は、`ghost/descript.txt`に `metainfo` フィールドを書き、その後にmetainfoフォルダのURLを書いて、特定のアプリケーションをghost経由でmetainfoフォルダに誘導できるようにすることが推奨されます。
@@ -162,7 +203,28 @@ metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
 githubrepo,https://github.com/Taromati2/Taromati2
 ```
 
-metainfoを持たないゴーストは、このようにmetainfoとuuidを付加することができます。  
+metainfoを持たないゴーストは、このようにmetainfoとuuidを付加することができます。
+
+### ghost/descript.txt に metainfo の項目を書く
+
+metainfo の `descript.txt` に書ける項目は、`ghost/descript.txt` にも頭に `metainfo.` を付けて書くことができます。
+ゴーストの `descript.txt` にもとからない項目（`tags`、`languages`、`uuid_base` など）も書けます。metainfo フォルダを持たないゴーストでも使えます。
+例
+
+```txt
+//...
+metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
+metainfo.tags,original,female,ほのぼの
+metainfo.languages,Simplified Chinese
+```
+
+- プレフィクスのない `metainfo` 項目は、これまでどおり metainfo フォルダの URL です。`metainfo.` で始まる項目とは別のものです。
+- 同じ項目が複数の場所に書かれている場合、アプリケーションは次の順に採用します。
+  1. metainfo フォルダの `descript.txt` の `<項目名>`
+  2. `ghost/descript.txt` の `metainfo.<項目名>`
+  3. `ghost/descript.txt` の `<項目名>`（`name`、`sakura.name`、`kero.name`、`craftman`、`craftmanurl`、`homeurl` のように、ゴーストの `descript.txt` に同じ意味の項目がもとからあるものに限る）
+- `icon` は、ゴーストの `descript.txt` ではタスクトレイアイコンのファイル、metainfo では画像のリンクで、意味が違います。ゴーストの `icon` を metainfo の `icon` の代わりに使ってはいけません。`metainfo.icon` は使えます。
+- `ghost/descript.txt` の文字コードとコメントの扱いは、ゴーストの `descript.txt` の規則（`charset` など）に従います。値の途中に `//` を書かないでください。
 
 ## uuid
 
@@ -189,7 +251,7 @@ UUIDの生成方法は以下の通りです：
 ゴーストは、アプリケーションがネットワーク接続なしでUUIDを計算できるように、十分な情報を持つべきです。  
 そのために、以下の措置を講じます：  
 ゴーストがmetainfoフォルダを持っている場合、そのURLを`descript.txt`に記録します。  
-ゴーストのmetainfoに`uuid_base`フィールドがある場合、それを`descript.txt`に記録します。  
+ゴーストのmetainfoに`uuid_base`フィールドがある場合、それを`descript.txt`に`metainfo.uuid_base`として記録します（アプリケーションは、以前の書き方である`uuid_base`も受け付けるべきです）。  
 
 ### UUIDの検証
 

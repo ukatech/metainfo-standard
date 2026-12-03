@@ -20,9 +20,10 @@ metainfo的出现就是为了解决这些问题
 如果你的ghost在github上有单独的项目，我们推荐将metainfo文件夹存放在项目的默认分支的根目录下  
 例如`https://github.com/Taromati2/Taromati2`，按照标准，metainfo文件夹应该存放在`https://github.com/Taromati2/Taromati2/tree/master/.ukagaka`（这里的`master`是默认分支）  
 
-### 相关tag  
+### GitHub topic  
 
-如果你的ghost在github上有单独的项目，并且设立了metainfo文件夹，我们推荐给项目添加`ukagaka-ghost`标签以便一些web应用能够识别到你的ghost  
+如果你的ghost在github上有单独的项目，并且设立了metainfo文件夹，我们推荐给项目添加`ukagaka-ghost` topic以便一些web应用能够识别到你的ghost  
+（这里说的是GitHub仓库的topic，与下文的[标签](#标签)不同）  
 
 ### 文件结构  
 
@@ -80,6 +81,7 @@ homeurl,https://raw.githubusercontent.com/Taromati2/stable-mirror/master/Taromat
 craftman,8 and other contributors
 craftmanurl,https://github.com/Taromati2/Taromati2/blob/master/docs/CONTRIBUTORS.md
 languages,Simplified Chinese	//,Japanese,English may be available in future
+tags,original,female,ほのぼの
 ```
 
 任何非`://`开头的`//`直至行尾都会被视为注释，不应被解析  
@@ -100,6 +102,7 @@ languages,Simplified Chinese	//,Japanese,English may be available in future
 `has_terms`：是否有条款([`terms.txt`](https://ssp.shillest.net/ukadoc/manual/manual_directory.html))（0为否，1为是，不写默认0）  
 `icon`：图标链接（不写默认为metainfo文件夹中的`icon.png`（若文件存在））  
 `uuid_base`：用于防止uuid碰撞的uuid基础（详见[UUID标准](#uuid)）  
+`tags`：描述ghost特征的标签，如有多个，用`,`分隔（详见[标签](#标签)）  
 
 ##### `links`
 
@@ -142,6 +145,44 @@ nar_file_name, Taromati2.nar  //the nar file name
 
 在`infos`文件夹中，你可以存放任意数量的txt文件来存放web应用需要的相关信息  
 
+## 标签
+
+你可以在metainfo的`descript.txt`的`tags`字段中写入描述ghost特征的标签
+web应用可以用它来搜索、筛选和列出ghost
+没有metainfo文件夹的ghost也可以在`ghost/descript.txt`中以`metainfo.tags`的形式写入（详见[在ghost/descript.txt中写入metainfo字段](#在ghostdescripttxt中写入metainfo字段)）
+
+### 写法
+
+```txt
+tags,original,female,r15,ミニゲーム,ほのぼの
+```
+
+- 用`,`分隔各个标签。每个标签前后的空白会被忽略，空标签也会被忽略
+- 标签中不能包含`,`和`//`
+- 每个标签以32个字符以内、标签数量以20个以内为准。超出的部分应用可以忽略
+- 标签是作者的自我申报
+
+### 推荐标签
+
+常用的标签整理在[`recommended_tags.csv`](./recommended_tags.csv)中
+
+- `id`列是推荐标签的ID。`ja`、`zh`、`en`列是各语言的显示名称，`aliases`列是视为同一标签的别名（用`|`分隔）
+- `category`列是分类（`rating`：年龄分级，`warning`：内容提示，`origin`：出处，`character`：角色，`mood`：氛围与世界观，`feature`：功能，`status`：状态）
+- 推荐写ID，但也可以写显示名称或别名，应用会将它们视为同一标签
+- 也可以自由写入列表中没有的标签
+- 语言、角色人数、SHIORI种类等可以从其他字段或ghost文件得知的信息，不应写成标签
+
+年龄分级标签（`all-ages`、`r15`、`r18`）只写一个
+
+- 若写了多个，应用应采用最严格的那个
+- 若一个都没写，年龄分级为"未知"，应用不得将其视为全年龄
+
+### web应用的规则
+
+- 比较标签时，去除前后空白，以NFKC进行规范化，不区分英文字母大小写以及平假名与片假名。在此基础上，推荐标签的显示名称和别名应视为与其ID相同的标签
+- 推荐标签可以按照用户的语言显示对应的显示名称，其他标签按原样显示
+- 应用自行添加的标签（如管理员添加的标签）应与作者写入的标签区分显示
+
 ## 通过ghost定向到metainfo文件夹  
 
 鼓励ghost开发者在`ghost/descript.txt`中写入`metainfo`字段并后附metainfo文件夹的url，以便特定应用可以通过ghost定向到metainfo文件夹
@@ -156,7 +197,28 @@ metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
 githubrepo,https://github.com/Taromati2/Taromati2
 ```
 
-没有metainfo的ghost可以通过这种方式追加metainfo和uuid  
+没有metainfo的ghost可以通过这种方式追加metainfo和uuid
+
+### 在ghost/descript.txt中写入metainfo字段
+
+metainfo的`descript.txt`中可以写的字段，也可以加上`metainfo.`前缀写在`ghost/descript.txt`中
+ghost的`descript.txt`中原本没有的字段（如`tags`、`languages`、`uuid_base`）也可以这样写。没有metainfo文件夹的ghost也可以使用
+例子：
+
+```txt
+//...
+metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
+metainfo.tags,original,female,ほのぼの
+metainfo.languages,Simplified Chinese
+```
+
+- 没有前缀的`metainfo`字段与以往相同，是metainfo文件夹的url，与以`metainfo.`开头的字段不同
+- 同一字段写在多处时，应用按以下顺序采用
+  1. metainfo文件夹的`descript.txt`中的`<字段名>`
+  2. `ghost/descript.txt`中的`metainfo.<字段名>`
+  3. `ghost/descript.txt`中的`<字段名>`（仅限`name`、`sakura.name`、`kero.name`、`craftman`、`craftmanurl`、`homeurl`等ghost的`descript.txt`中原本就有且含义相同的字段）
+- `icon`在ghost的`descript.txt`中是任务栏托盘图标文件，在metainfo中是图片链接，含义不同。不得用ghost的`icon`代替metainfo的`icon`，可以使用`metainfo.icon`
+- `ghost/descript.txt`的字符编码和注释的处理遵循ghost的`descript.txt`的规则（如`charset`）。请不要在值的中间写`//`
 
 ## uuid
 
@@ -183,7 +245,7 @@ web应用可以通过uuid来区分实际上不同的同名ghost
 ghost应当自身携带足够的信息以使得应用可以在不联网的前提下计算出其uuid  
 为此，进行以下倡议：  
 若ghost有metainfo文件夹，应当在其`descript.txt`中记录其url  
-若ghost的metainfo有uuid_base字段，应当在其`descript.txt`中记录  
+若ghost的metainfo有uuid_base字段，应当在其`descript.txt`中以`metainfo.uuid_base`的形式记录（应用也应接受旧写法`uuid_base`）  
 
 ### uuid校验  
 
