@@ -159,10 +159,10 @@
 		<details id="manual">
 			<summary data-i18n="manualTitle"></summary>
 			<p class="hint" data-i18n="manualHint"></p>
+			<p class="hint" style="margin-top:0"><a id="openFile" href="#" target="_blank" rel="noopener" hidden data-i18n="openFile"></a></p>
 			<textarea id="paste" spellcheck="false" aria-label="descript.txt"></textarea>
 			<div class="actions">
-				<button type="button" class="secondary" id="parsePaste" data-i18n="parsePaste"></button>
-				<label class="secondary" for="file" style="margin:0;font-weight:400;color:var(--muted)" data-i18n="orFile"></label>
+				<label for="file" style="margin:0;font-weight:400;color:var(--muted)" data-i18n="orFile"></label>
 				<input type="file" id="file" accept=".txt,text/plain">
 			</div>
 		</details>
@@ -246,14 +246,16 @@
 			loading: "読み込んでいます…",
 			loaded: "ghost/master/descript.txt を読み込みました。文字コード: ",
 			loadedPaste: "descript.txt を読み取りました。",
-			needHttps: "http で始まる URL は、この https のページからは読み込めません。下の「自分で読み込ませる」を使ってください。",
+			needHttps: "http で始まる URL は、この https のページからは読み込めません。代わりに、下の欄に ghost/master/descript.txt の内容を貼ってください。",
 			badUrl: "URL の形が正しくありません。http:// か https:// で始まる URL を入れてください。",
-			loadFailed: "読み込めませんでした。サーバーが他のサイトからの読み込みを許可していない、URL が違う、などの理由が考えられます。下の「自分で読み込ませる」を開いて、ghost/master/descript.txt の中身を貼り付けるか、ファイルを選んでください。",
+			loadHttp: "サーバーが「HTTP {n}」を返しました。homeurl が正しいか確かめてください。正しいのに読み込めないときは、下の欄に ghost/master/descript.txt の内容を貼ってください。",
+			loadTimeout: "時間内に読み込めませんでした。下の欄に ghost/master/descript.txt の内容を貼ってください。",
+			openFile: "ghost/master/descript.txt を別のタブで開く（中身をコピーできます）",
+			loadFailed: "このサーバーからは読み込めませんでした。多くの場合、サーバーが他のサイトからの読み込みを許可していないためです。代わりに、下の欄に ghost/master/descript.txt の内容を貼ってください。",
 			parseEmpty: "descript.txt の項目が読み取れませんでした。",
-			manualTitle: "自分で読み込ませる",
-			manualHint: "ghost/master/descript.txt の中身を貼り付けるか、ファイルを選んでください。",
-			parsePaste: "貼り付けた内容を読み取る",
-			orFile: "またはファイル:",
+			manualTitle: "読み込めないときは、中身を貼り付ける",
+			manualHint: "代わりに ghost/master/descript.txt の内容をここに貼ってください。貼り付けると自動で読み取ります。",
+			orFile: "またはファイルを選ぶ:",
 			step2: "2. ゴーストの情報を確かめる",
 			step2Hint: "読み取った内容です。足りないところは入力し、違うところは直してください。",
 			optional: "（なければ空のまま）",
@@ -300,14 +302,16 @@
 			loading: "Loading…",
 			loaded: "Loaded ghost/master/descript.txt. Encoding: ",
 			loadedPaste: "Read the descript.txt.",
-			needHttps: "A URL starting with http cannot be read from this https page. Use \"Load it yourself\" below.",
+			needHttps: "A URL starting with http cannot be read from this https page. Instead, paste the contents of ghost/master/descript.txt in the box below.",
 			badUrl: "The URL is not valid. Enter a URL starting with http:// or https://.",
-			loadFailed: "Could not load it. Possible reasons: the server does not allow other sites to read it, or the URL is wrong. Open \"Load it yourself\" below and paste the contents of ghost/master/descript.txt, or choose the file.",
+			loadHttp: "The server returned \"HTTP {n}\". Check that the homeurl is correct. If it is correct but still cannot be read, paste the contents of ghost/master/descript.txt in the box below.",
+			loadTimeout: "It could not be read in time. Paste the contents of ghost/master/descript.txt in the box below.",
+			openFile: "Open ghost/master/descript.txt in another tab (you can copy its contents)",
+			loadFailed: "Could not read from this server. Most often the server does not allow other sites to read it. Instead, paste the contents of ghost/master/descript.txt in the box below.",
 			parseEmpty: "No fields could be read from the descript.txt.",
-			manualTitle: "Load it yourself",
-			manualHint: "Paste the contents of ghost/master/descript.txt, or choose the file.",
-			parsePaste: "Read the pasted text",
-			orFile: "or a file:",
+			manualTitle: "If it cannot be read, paste the contents",
+			manualHint: "Instead, paste the contents of ghost/master/descript.txt here. It is read automatically when you paste.",
+			orFile: "or choose a file:",
 			step2: "2. Check the ghost's information",
 			step2Hint: "This is what was read. Fill in what is missing and correct what is wrong.",
 			optional: "(leave empty if none)",
@@ -354,13 +358,15 @@
 			loading: "正在读取…",
 			loaded: "已读取ghost/master/descript.txt。字符编码：",
 			loadedPaste: "已读取descript.txt。",
-			needHttps: "以http开头的url无法从这个https页面读取。请使用下面的“自行读取”。",
+			needHttps: "以http开头的url无法从这个https页面读取。请改为在下面的输入框中粘贴ghost/master/descript.txt的内容。",
 			badUrl: "url的格式不正确。请输入以http://或https://开头的url。",
-			loadFailed: "读取失败。可能是服务器不允许其他网站读取，或url有误。请打开下面的“自行读取”，粘贴ghost/master/descript.txt的内容，或选择该文件。",
+			loadHttp: "服务器返回了“HTTP {n}”。请确认homeurl是否正确。如果正确却仍无法读取，请在下面的输入框中粘贴ghost/master/descript.txt的内容。",
+			loadTimeout: "未能在时限内读取。请在下面的输入框中粘贴ghost/master/descript.txt的内容。",
+			openFile: "在新标签页中打开ghost/master/descript.txt（可复制其内容）",
+			loadFailed: "无法从该服务器读取。多数情况下，是因为服务器不允许其他网站读取。请改为在下面的输入框中粘贴ghost/master/descript.txt的内容。",
 			parseEmpty: "未能从descript.txt中读取到项目。",
-			manualTitle: "自行读取",
-			manualHint: "请粘贴ghost/master/descript.txt的内容，或选择该文件。",
-			parsePaste: "读取粘贴的内容",
+			manualTitle: "无法读取时，粘贴内容",
+			manualHint: "请改为在这里粘贴ghost/master/descript.txt的内容。粘贴后会自动读取。",
 			orFile: "或选择文件：",
 			step2: "2. 确认ghost的信息",
 			step2Hint: "这是读取到的内容。请补充缺少的部分，修改有误的部分。",
@@ -408,13 +414,15 @@
 			loading: "正在讀取…",
 			loaded: "已讀取 ghost/master/descript.txt。字元編碼：",
 			loadedPaste: "已讀取 descript.txt。",
-			needHttps: "以 http 開頭的 url 無法從這個 https 頁面讀取。請使用下面的「自行讀取」。",
+			needHttps: "以 http 開頭的 url 無法從這個 https 頁面讀取。請改為在下面的輸入框中貼上 ghost/master/descript.txt 的內容。",
 			badUrl: "url 的格式不正確。請輸入以 http:// 或 https:// 開頭的 url。",
-			loadFailed: "讀取失敗。可能是伺服器不允許其他網站讀取，或 url 有誤。請打開下面的「自行讀取」，貼上 ghost/master/descript.txt 的內容，或選擇該檔案。",
+			loadHttp: "伺服器回傳了「HTTP {n}」。請確認 homeurl 是否正確。如果正確卻仍無法讀取，請在下面的輸入框中貼上 ghost/master/descript.txt 的內容。",
+			loadTimeout: "未能在時限內讀取。請在下面的輸入框中貼上 ghost/master/descript.txt 的內容。",
+			openFile: "在新分頁中開啟 ghost/master/descript.txt（可複製其內容）",
+			loadFailed: "無法從該伺服器讀取。多數情況下，是因為伺服器不允許其他網站讀取。請改為在下面的輸入框中貼上 ghost/master/descript.txt 的內容。",
 			parseEmpty: "未能從 descript.txt 中讀取到項目。",
-			manualTitle: "自行讀取",
-			manualHint: "請貼上 ghost/master/descript.txt 的內容，或選擇該檔案。",
-			parsePaste: "讀取貼上的內容",
+			manualTitle: "無法讀取時，貼上內容",
+			manualHint: "請改為在這裡貼上 ghost/master/descript.txt 的內容。貼上後會自動讀取。",
 			orFile: "或選擇檔案：",
 			step2: "2. 確認 ghost 的資訊",
 			step2Hint: "這是讀取到的內容。請補充缺少的部分，修改有誤的部分。",
@@ -581,7 +589,7 @@
 	function applyParsed(map, charset) {
 		lastParsed = map;
 		var any = Object.keys(map).length > 0;
-		if (!any) { msg("err", T().parseEmpty); $("manual").open = true; return; }
+		if (!any) { msg("err", T().parseEmpty); openManual(); return; }
 		setField("name", map["name"] || "");
 		setField("sakura", map["sakura.name"] || "");
 		setField("kero", map["kero.name"] || "");
@@ -612,12 +620,20 @@
 		uuidWhyKey = why;
 	}
 
+	function openManual() {
+		$("manual").open = true;
+		$("paste").focus();
+	}
+
 	function load() {
 		var raw = $("homeurl").value.trim();
 		msg("", "");
+		$("openFile").hidden = true;
 		if (!/^https?:\/\//i.test(raw)) { msg("err", T().badUrl); return; }
-		if (location.protocol === "https:" && /^http:\/\//i.test(raw)) { msg("err", T().needHttps); $("manual").open = true; return; }
 		var base = raw.charAt(raw.length - 1) === "/" ? raw : raw + "/";
+		$("openFile").href = base + "ghost/master/descript.txt";
+		$("openFile").hidden = false;
+		if (location.protocol === "https:" && /^http:\/\//i.test(raw)) { msg("err", T().needHttps); openManual(); return; }
 		var btn = $("load");
 		btn.disabled = true;
 		msg("", T().loading);
@@ -636,7 +652,13 @@
 					$("loadMsg").appendChild(p);
 				}
 			})
-			.catch(function () { msg("err", T().loadFailed); $("manual").open = true; })
+			.catch(function (e) {
+				var t = T(), text = t.loadFailed, m = e && /^HTTP (\d+)/.exec(e.message || "");
+				if (e && e.name === "AbortError") text = t.loadTimeout;
+				else if (m) text = t.loadHttp.replace("{n}", m[1]);
+				msg("err", text);
+				openManual();
+			})
 			.then(function () { btn.disabled = false; if (timer) clearTimeout(timer); });
 	}
 
@@ -826,8 +848,13 @@
 	// ---- イベント ----------------------------------------------------------
 	$("load").addEventListener("click", load);
 	$("homeurl").addEventListener("keydown", function (e) { if (e.key === "Enter") load(); });
-	$("parsePaste").addEventListener("click", function () {
-		applyParsed(parseDescript($("paste").value), "");
+	var pasteTimer = null;
+	$("paste").addEventListener("input", function () {
+		clearTimeout(pasteTimer);
+		pasteTimer = setTimeout(function () {
+			var text = $("paste").value;
+			if (text.trim() !== "") applyParsed(parseDescript(text), "");
+		}, 300);
 	});
 	$("file").addEventListener("change", function () {
 		var f = this.files && this.files[0];
