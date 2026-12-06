@@ -4,7 +4,8 @@
 
 | ファイル | 内容 |
 |---|---|
-| `README.md` | 日本語版 |
+| `README.md` | 入口。公開先の各言語版へのリンクと簡単な説明だけを置く |
+| `README_JA.md` | 日本語版 |
 | `README_EN.md` | 英語版 |
 | `README_CN.md` | 簡体字中国語版 |
 | `README_TW.md` | 繁体字中国語版 |
@@ -13,9 +14,9 @@
 
 ## 文書を直すとき
 
-- 4つの README は、同じ構成・同じ規則で書く。仕様を変えるときは、4言語すべてに同じ変更を入れる。言語によって規格が食い違ってはいけない。
+- 4つの言語版（`README_JA.md` `README_EN.md` `README_CN.md` `README_TW.md`）は、同じ構成・同じ規則で書く。仕様を変えるときは、4言語すべてに同じ変更を入れる。言語によって規格が食い違ってはいけない。
 - 見出しの数とレベル、コードブロックの数は、4言語でそろえてある。直したあとは、ページ内リンク（`](#見出し)`）が切れていないかも確かめる。
-- 各 README の先頭にある言語切り替えの国旗リンクは、公開先（https://ukatech.shillest.net/metainfo-standard/）に合わせて、拡張子なし（`./README_EN` など）で書いてある。GitHub のリポジトリ上で開くと、このリンクは切れる。
+- 各 README の先頭にある言語切り替えの国旗リンクは、公開先（https://ukatech.shillest.net/metainfo-standard/）に合わせて、拡張子なし（`./README_JA`、`./README_EN` など）で書いてある。GitHub のリポジトリ上で開くと、このリンクは切れる。
 - 日本語版は、非技術者にもわかる書き方にしてある。直したら yomiyasu スキルで推敲する。
 - 文中の2つの `descript.txt` は、最後まで「ゴーストの descript.txt」（`ghost/master/descript.txt`）と「metainfo の descript.txt」（`.ukagaka/descript.txt`）に呼び分ける。
 - 「必須」「推奨」「許可」の強さを変えない。「すべき」「してかまわない」「してはいけない」を言い換えるときは、強さを保つ。
