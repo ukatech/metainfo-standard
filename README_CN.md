@@ -356,6 +356,7 @@ tags,original,female,r15,ミニゲーム,ほのぼの
 |---|---|
 | `metainfo` | 网络上的metainfo文件夹的url。ghost有metainfo文件夹时写入 |
 | `githubrepo` | ghost的GitHub项目的url。与`metainfo`效果相同，也可以同时写入 |
+| `homeurl` | 有`homeurl`的ghost在既不写`metainfo`也不写`githubrepo`时，直接写入。它是uuid的来源 |
 | `uuid_base` | 仅当在metainfo的descript.txt中写了`uuid_base`时，在这里写入相同的值 |
 
 ```txt
@@ -368,6 +369,7 @@ uuid_base,（与metainfo的descript.txt中相同的值）
 ```
 
 - 只写了`githubrepo`的ghost，其metainfo文件夹会被视为位于项目默认分支的`.ukagaka`。
+- 有`homeurl`的ghost，应当在descript.txt中写入`metainfo`（或`githubrepo`）或`homeurl`中的任意一个，也可以两者都写。没有`homeurl`的ghost，其uuid由名称生成，所以什么都不写也可以。
 - 没有metainfo的ghost也可以通过写入这些项目来追加metainfo和uuid。
 - ghost的descript.txt的字符编码和注释的处理，遵循ghost的descript.txt的规则（如`charset`）。
 
@@ -398,7 +400,7 @@ flowchart LR
 
 1. 确定`uuidvalue`。
    - 若ghost有metainfo文件夹，将其url作为`uuidvalue`。
-   - 若ghost没有metainfo文件夹，将其homeurl作为`uuidvalue`。
+   - 若ghost没有metainfo文件夹，将ghost的descript.txt中写的homeurl作为`uuidvalue`。
    - 若ghost也没有homeurl，将其名称作为`uuidvalue`。
 2. 若ghost有`uuid_base`，将其内容附加在`uuidvalue`后。
 3. 将`uuidvalue`以`UTF8`编码并且末尾无换行，然后计算其md5哈希值，并对得到的二进制结果进行base64编码。
@@ -410,6 +412,7 @@ flowchart LR
 ghost应当自身携带足够的信息，使应用可以在不联网的前提下计算出其uuid。为此：
 
 - 若ghost有metainfo文件夹，应当在ghost的descript.txt的`metainfo`中记录其url。
+- 若ghost没有metainfo文件夹但有`homeurl`，应当把`homeurl`直接写在ghost的descript.txt中。
 - 若metainfo的descript.txt中有`uuid_base`，应当在ghost的descript.txt中也以`uuid_base`的形式记录。
 
 ### 局限

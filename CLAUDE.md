@@ -42,6 +42,17 @@ metainfo-standard を更新するときは、[ukadoc-spec](https://github.com/uk
 
 ## 変更の記録
 
+### 2026-12-06（追加）: ゴーストの descript.txt に書く項目は据え置き、`homeurl` の直書きを足した
+
+- 「ゴーストの descript.txt に `metainfo` などを書くのがクリーンでない」という意見を検討した。3項目（`metainfo`・`githubrepo`・`uuid_base`）は、推奨のまま据え置く。理由は次のとおり。
+  - SSP 2.9.35 が、この3項目をゴースト・シェル・バルーンの descript.txt から読み、`uuid` プロパティをネットなしで計算している。廃止すると、出荷済みの SSP とずれる。SSP は変えない。
+  - 同梱した `.ukagaka` では代われない場面がある（同梱しないゴースト、同梱漏れ、既存ゴーストに後から UUID を足す経路、シェルとバルーン）。
+  - ukadoc-spec に、SSP が同梱の `.ukagaka` を読むという記述はない。
+- `.ukagaka/descript.txt` に、自分のネット上の URL を書く項目は足さない。したがって、同梱の `.ukagaka` とゴーストの descript.txt の URL が食い違う場面は生じない。
+- 「`homeurl` を持つゴーストは、`metainfo`（または `githubrepo`）か `homeurl` のいずれかを descript.txt に書く。両方書いてもよい。`homeurl` を持たないゴーストは、UUID が名前から作られるので、何も書かなくてよい」を、「ゴーストのdescript.txtに書く項目」の表と箇条書き、「ネットにつながずにUUIDを計算する」に足した。強さは推奨のまま。`githubrepo` は `metainfo` の仲間として扱う。あわせて「UUIDの作り方」の手順1を「ゴーストのdescript.txtに書かれたhomeurl」に直した。計算手順は変えていない。明確化である。
+- `homeurl` からネット上の metainfo フォルダ（`<homeurl>.ukagaka/`）を補完する規則は、標準に入れない。UUID を `homeurl` から直接作る既存の規則で足りるため。
+- ukadoc-spec への影響: `list/propertysystem/property-system/general-property/uuid.md` に、`homeurl` は descript.txt の値を使うとすでに書かれている。直していない。
+
 ### 2026-12-06（追加）: `languages` の値を、Unicode CLDR の英語の言語名に決めた
 
 - 以前は、値の形が定められていなかった（例の `Simplified Chinese` だけが手がかりだった）。

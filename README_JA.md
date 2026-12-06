@@ -356,6 +356,7 @@ tags,original,female,r15,ミニゲーム,ほのぼの
 |---|---|
 | `metainfo` | ネット上のmetainfoフォルダのURL。ゴーストがmetainfoフォルダを持つときに書く |
 | `githubrepo` | ゴーストのGitHubプロジェクトのURL。`metainfo` と同じ効果があり、両方を同時に書いてもよい |
+| `homeurl` | `homeurl` を持つゴーストが `metainfo` も `githubrepo` も書かないときに、直接書く。UUIDの元になる |
 | `uuid_base` | metainfoのdescript.txtに `uuid_base` を書いたときだけ、同じ値を書く |
 
 ```txt
@@ -368,6 +369,7 @@ uuid_base,（metainfoのdescript.txtと同じ値）
 ```
 
 - `githubrepo` だけが書かれているゴーストは、metainfoフォルダがプロジェクトのデフォルトブランチの `.ukagaka` にあるものとして扱われます。
+- `homeurl` を持つゴーストは `metainfo`（または `githubrepo`）か `homeurl` のいずれかを書きます。両方書いてもかまいません。`homeurl` を持たないゴーストは、UUIDが名前から作られるので、どれも書かなくてかまいません。
 - metainfoを持たないゴーストも、この項目を書けばmetainfoとUUIDを追加できます。
 - ゴーストのdescript.txtの文字コードとコメントの扱いは、ゴーストのdescript.txtの規則（`charset` など）に従います。
 
@@ -398,7 +400,7 @@ flowchart LR
 
 1. `uuidvalue` を決めます。
    - ゴーストがmetainfoフォルダを持つときは、そのURLを `uuidvalue` にします。
-   - metainfoフォルダを持たないときは、ゴーストのhomeurlを `uuidvalue` にします。
+   - metainfoフォルダを持たないときは、ゴーストのdescript.txtに書かれたhomeurlを `uuidvalue` にします。
    - homeurlも持たないときは、ゴーストの名前を `uuidvalue` にします。
 2. ゴーストが `uuid_base` を持つときは、その内容を `uuidvalue` の後ろに付け足します。
 3. `uuidvalue` を、末尾に改行を付けずに `UTF8` にします。MD5でハッシュ値を求め、結果のバイナリをbase64にします。
@@ -410,6 +412,7 @@ flowchart LR
 ゴーストは、アプリがネットにつながなくてもUUIDを計算できるだけの情報を、自分で持つべきです。そのために次のようにします。
 
 - ゴーストがmetainfoフォルダを持つときは、そのURLをゴーストのdescript.txtの `metainfo` に書きます。
+- ゴーストがmetainfoフォルダを持たず `homeurl` を持つときは、`homeurl` をゴーストのdescript.txtに直接書きます。
 - metainfoのdescript.txtに `uuid_base` があるときは、ゴーストのdescript.txtにも `uuid_base` として書きます。
 
 ### 制限事項
