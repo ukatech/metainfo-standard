@@ -132,7 +132,7 @@ languages,Simplified Chinese
 
 #### 5. 在ghost的descript.txt中写入url
 
-在`ghost/master/descript.txt`中，把步骤2的url写成`metainfo`项目。应用以此为线索找到网络上的metainfo文件夹，并计算uuid。
+在`ghost/master/descript.txt`中，把步骤2的url写成`metainfo`项目。应用以此为线索找到网络上的metainfo文件夹，并计算uuid。不写的话，应用会根据`homeurl`（没有则根据名称）计算uuid，与步骤3的uuid不一致。
 
 ```txt
 //...
@@ -149,7 +149,7 @@ metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
 
 #### 网络上没有存放位置的话
 
-即使省略步骤2、3、5，也可以把`.ukagaka`包含在ghost中。但由于没有url，uuid将由ghost的descript.txt中的`homeurl`生成（若也没有`homeurl`，则由名称生成）。
+即使省略步骤2、3、5，也可以把`.ukagaka`包含在ghost中。但由于没有url，uuid将由ghost的descript.txt中的`homeurl`生成（若也没有`homeurl`，则由名称生成）。有`homeurl`的ghost，请把它写在ghost的descript.txt中。
 
 ### 打包前的确认
 
@@ -342,14 +342,17 @@ tags,original,female,r15,ミニゲーム,ほのぼの
 
 ## 在ghost的descript.txt中写入的项目
 
-推荐ghost开发者在`ghost/master/descript.txt`中写入下面的项目。这样应用可以从ghost找到metainfo文件夹，也可以在不联网的情况下计算uuid。
+推荐ghost开发者在`ghost/master/descript.txt`中，写入作为uuid来源的项目这1行。这样应用可以在不联网的情况下计算uuid，也可以从ghost找到metainfo文件夹。最低限度只需这1行。
 
-| 项目 | 写入的内容 |
+| ghost的状态 | 写入的项目 |
 |---|---|
-| `metainfo` | 网络上的metainfo文件夹的url。ghost有metainfo文件夹时写入 |
-| `githubrepo` | ghost的GitHub项目的url。与`metainfo`效果相同，也可以同时写入 |
-| `homeurl` | 有`homeurl`的ghost在既不写`metainfo`也不写`githubrepo`时，直接写入。它是uuid的来源 |
-| `uuid_base` | 仅当在metainfo的descript.txt中写了`uuid_base`时，在这里写入相同的值 |
+| 把metainfo文件夹放在网络上 | `metainfo`（网络上的metainfo文件夹的url）或`githubrepo`（ghost的GitHub项目的url）。它是uuid的来源，优先于`homeurl` |
+| 没有metainfo文件夹，但有`homeurl` | `homeurl`。这是网络更新使用的项目，通常已经写好。它是uuid的来源 |
+| 两者都没有 | 什么都不用写。uuid由名称生成 |
+
+仅当在metainfo的descript.txt中写了`uuid_base`时，才在ghost的descript.txt中也以`uuid_base`的形式写入相同的值。它会附加在uuid的来源后面，不写的话uuid会不一致。
+
+下面是Claudia的示例。该ghost有metainfo文件夹，所以写了`metainfo`和`githubrepo`。
 
 ```txt
 //...
@@ -359,9 +362,9 @@ metainfo,https://ponadocs.shillest.net/claudia/.ukagaka/
 githubrepo,https://github.com/ponapalt/claudia
 ```
 
+- `metainfo`和`githubrepo`也可以两者都写。两者都有时，优先使用`metainfo`。
 - 只写了`githubrepo`的ghost，其metainfo文件夹会被视为位于项目默认分支的`.ukagaka`。
-- 有`homeurl`的ghost，应当在descript.txt中写入`metainfo`（或`githubrepo`）或`homeurl`中的任意一个，也可以两者都写。没有`homeurl`的ghost，其uuid由名称生成，所以什么都不写也可以。
-- 没有metainfo的ghost也可以通过写入这些项目来追加metainfo和uuid。
+- 没有metainfo的ghost，写入`metainfo`或`githubrepo`也可以追加metainfo和uuid。
 - ghost的descript.txt的字符编码和注释的处理，遵循ghost的descript.txt的规则（如`charset`）。
 
 ### 已废弃的写法
@@ -396,7 +399,7 @@ uuid可能因为metainfo文件夹的url或homeurl的追加或变更而变化，�
 
 ghost应当自身携带足够的信息，使应用可以在不联网的前提下计算出其uuid。为此：
 
-- 若ghost有metainfo文件夹，应当在ghost的descript.txt的`metainfo`中记录其url。
+- 若ghost有metainfo文件夹，应当在ghost的descript.txt的`metainfo`（或`githubrepo`）中记录其url。
 - 若ghost没有metainfo文件夹但有`homeurl`，应当把`homeurl`直接写在ghost的descript.txt中。
 - 若metainfo的descript.txt中有`uuid_base`，应当在ghost的descript.txt中也以`uuid_base`的形式记录。
 

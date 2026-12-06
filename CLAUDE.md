@@ -44,6 +44,14 @@ metainfo-standard を更新するときは、[ukadoc-spec](https://github.com/uk
 
 ## 変更の記録
 
+### 2026-12-06（追加）: 「ゴーストのdescript.txtに書く項目」を、最低限は1行の形に書き直した
+
+- 項目ごとの表をやめ、ゴーストの状態ごとに書く1行を示す表にした。metainfo フォルダをネット上に置くなら `metainfo` か `githubrepo`、置かず `homeurl` を持つなら `homeurl`、どちらも持たないなら何も書かない。強さは推奨のまま。
+- 「`homeurl` 以外は省略可」にはしなかった。ゴーストの descript.txt に `metainfo` がないと、SSP は metainfo フォルダの存在を知らず、`homeurl`（なければ名前）から UUID を計算する。metainfo の URL から作った `.ukagaka` の `uuid` と食い違い、UUID の検証に失敗するため。UUID の元は、今までどおり `metainfo` の URL が最優先である。
+- かんたんガイドの手順5に、書かないと手順3の UUID と一致しないことを足した。「ネット上に置き場所がない場合」に、`homeurl` を descript.txt に書くことを足した。
+- `uuid_base` は、metainfo の descript.txt に書いたときだけ、同じ値を書く。UUID の元の後ろに足されるので、書かないと UUID が食い違う。
+- ukadoc-spec への影響: 3項目は推奨のままなので、直していない。
+
 ### 2026-12-06（追加）: ゴーストの descript.txt に書く項目は据え置き、`homeurl` の直書きを足した
 
 - 「ゴーストの descript.txt に `metainfo` などを書くのがクリーンでない」という意見を検討した。3項目（`metainfo`・`githubrepo`・`uuid_base`）は、推奨のまま据え置く。理由は次のとおり。

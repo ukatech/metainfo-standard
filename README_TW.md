@@ -132,7 +132,7 @@ languages,Traditional Chinese
 
 #### 5. 在 ghost 的 descript.txt 中寫入 url
 
-在 `ghost/master/descript.txt` 中，把步驟 2 的 url 寫成 `metainfo` 項目。應用程式以此為線索找到網路上的 metainfo 資料夾，並計算 uuid。
+在 `ghost/master/descript.txt` 中，把步驟 2 的 url 寫成 `metainfo` 項目。應用程式以此為線索找到網路上的 metainfo 資料夾，並計算 uuid。不寫的話，應用程式會根據 `homeurl`（沒有則根據名稱）計算 uuid，與步驟 3 的 uuid 不一致。
 
 ```txt
 //...
@@ -149,7 +149,7 @@ metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
 
 #### 網路上沒有存放位置的話
 
-即使省略步驟 2、3、5，也可以把 `.ukagaka` 包含在 ghost 中。但由於沒有 url，uuid 將由 ghost 的 descript.txt 中的 `homeurl` 產生（若也沒有 `homeurl`，則由名稱產生）。
+即使省略步驟 2、3、5，也可以把 `.ukagaka` 包含在 ghost 中。但由於沒有 url，uuid 將由 ghost 的 descript.txt 中的 `homeurl` 產生（若也沒有 `homeurl`，則由名稱產生）。有 `homeurl` 的 ghost，請把它寫在 ghost 的 descript.txt 中。
 
 ### 打包前的確認
 
@@ -342,14 +342,17 @@ tags,original,female,r15,ミニゲーム,ほのぼの
 
 ## 在 ghost 的 descript.txt 中寫入的項目
 
-建議 ghost 開發者在 `ghost/master/descript.txt` 中寫入下面的項目。這樣應用程式可以從 ghost 找到 metainfo 資料夾，也可以在不連線的情況下計算 uuid。
+建議 ghost 開發者在 `ghost/master/descript.txt` 中，寫入作為 uuid 來源的項目這 1 行。這樣應用程式可以在不連線的情況下計算 uuid，也可以從 ghost 找到 metainfo 資料夾。最低限度只需這 1 行。
 
-| 項目 | 寫入的內容 |
+| ghost 的狀態 | 寫入的項目 |
 |---|---|
-| `metainfo` | 網路上的 metainfo 資料夾的 url。ghost 有 metainfo 資料夾時寫入 |
-| `githubrepo` | ghost 的 GitHub 專案的 url。與 `metainfo` 效果相同，也可以同時寫入 |
-| `homeurl` | 有 `homeurl` 的 ghost 在既不寫 `metainfo` 也不寫 `githubrepo` 時，直接寫入。它是 uuid 的來源 |
-| `uuid_base` | 僅當在 metainfo 的 descript.txt 中寫了 `uuid_base` 時，在這裡寫入相同的值 |
+| 把 metainfo 資料夾放在網路上 | `metainfo`（網路上的 metainfo 資料夾的 url）或 `githubrepo`（ghost 的 GitHub 專案的 url）。它是 uuid 的來源，優先於 `homeurl` |
+| 沒有 metainfo 資料夾，但有 `homeurl` | `homeurl`。這是網路更新使用的項目，通常已經寫好。它是 uuid 的來源 |
+| 兩者都沒有 | 什麼都不用寫。uuid 由名稱產生 |
+
+僅當在 metainfo 的 descript.txt 中寫了 `uuid_base` 時，才在 ghost 的 descript.txt 中也以 `uuid_base` 的形式寫入相同的值。它會附加在 uuid 的來源後面，不寫的話 uuid 會不一致。
+
+下面是 Claudia 的範例。該 ghost 有 metainfo 資料夾，所以寫了 `metainfo` 和 `githubrepo`。
 
 ```txt
 //...
@@ -359,9 +362,9 @@ metainfo,https://ponadocs.shillest.net/claudia/.ukagaka/
 githubrepo,https://github.com/ponapalt/claudia
 ```
 
+- `metainfo` 和 `githubrepo` 也可以兩者都寫。兩者都有時，優先使用 `metainfo`。
 - 只寫了 `githubrepo` 的 ghost，其 metainfo 資料夾會被視為位於專案預設分支的 `.ukagaka`。
-- 有 `homeurl` 的 ghost，應當在 descript.txt 中寫入 `metainfo`（或 `githubrepo`）或 `homeurl` 中的任一個，也可以兩者都寫。沒有 `homeurl` 的 ghost，其 uuid 由名稱產生，所以什麼都不寫也可以。
-- 沒有 metainfo 的 ghost 也可以透過寫入這些項目來追加 metainfo 和 uuid。
+- 沒有 metainfo 的 ghost，寫入 `metainfo` 或 `githubrepo` 也可以追加 metainfo 和 uuid。
 - ghost 的 descript.txt 的字元編碼和註解的處理，遵循 ghost 的 descript.txt 的規則（如 `charset`）。
 
 ### 已廢止的寫法
@@ -396,7 +399,7 @@ uuid 可能因為 metainfo 資料夾的 url 或 homeurl 的追加或變更而變
 
 ghost 應當自身攜帶足夠的資訊，使應用程式可以在不連線的前提下計算出其 uuid。為此：
 
-- 若 ghost 有 metainfo 資料夾，應當在 ghost 的 descript.txt 的 `metainfo` 中記錄其 url。
+- 若 ghost 有 metainfo 資料夾，應當在 ghost 的 descript.txt 的 `metainfo`（或 `githubrepo`）中記錄其 url。
 - 若 ghost 沒有 metainfo 資料夾但有 `homeurl`，應當把 `homeurl` 直接寫在 ghost 的 descript.txt 中。
 - 若 metainfo 的 descript.txt 中有 `uuid_base`，應當在 ghost 的 descript.txt 中也以 `uuid_base` 的形式記錄。
 

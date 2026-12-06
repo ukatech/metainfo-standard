@@ -132,7 +132,7 @@ languages,Japanese
 
 #### 5. ゴーストのdescript.txtにURLを書く
 
-`ghost/master/descript.txt` に、手順2のURLを `metainfo` 項目として書きます。アプリはこれを手がかりにして、ネット上のmetainfoフォルダにたどり着き、UUIDも計算します。
+`ghost/master/descript.txt` に、手順2のURLを `metainfo` 項目として書きます。アプリはこれを手がかりにして、ネット上のmetainfoフォルダにたどり着き、UUIDも計算します。書かないと、アプリは `homeurl`（なければ名前）からUUIDを計算するので、手順3のUUIDと一致しません。
 
 ```txt
 //...
@@ -149,7 +149,7 @@ GitHubに独立したプロジェクトがあり、metainfoフォルダも置い
 
 #### ネット上に置き場所がない場合
 
-手順2・3・5を省いても、`.ukagaka` をゴーストに含められます。ただしURLがないので、UUIDはゴーストのdescript.txtの `homeurl` から作ります（`homeurl` もなければ名前から作ります）。
+手順2・3・5を省いても、`.ukagaka` をゴーストに含められます。ただしURLがないので、UUIDはゴーストのdescript.txtの `homeurl` から作ります（`homeurl` もなければ名前から作ります）。`homeurl` を持つゴーストはこれをゴーストのdescript.txtに書いておきます。
 
 ### 同梱するときの確認
 
@@ -342,14 +342,17 @@ tags,original,female,r15,ミニゲーム,ほのぼの
 
 ## ゴーストのdescript.txtに書く項目
 
-ゴーストの開発者には `ghost/master/descript.txt` に次の項目を書くことを推奨します。アプリがゴーストからmetainfoフォルダにたどり着けるようになり、ネットにつながなくてもUUIDを計算できます。
+ゴーストの開発者には `ghost/master/descript.txt` に、UUIDの元にする項目を1行書くことを推奨します。アプリがネットにつながなくてもUUIDを計算でき、ゴーストからmetainfoフォルダにたどり着けます。最低限はこの1行です。
 
-| 項目 | 書く内容 |
+| ゴーストの状態 | 書く項目 |
 |---|---|
-| `metainfo` | ネット上のmetainfoフォルダのURL。ゴーストがmetainfoフォルダを持つときに書く |
-| `githubrepo` | ゴーストのGitHubプロジェクトのURL。`metainfo` と同じ効果があり、両方を同時に書いてもよい |
-| `homeurl` | `homeurl` を持つゴーストが `metainfo` も `githubrepo` も書かないときに、直接書く。UUIDの元になる |
-| `uuid_base` | metainfoのdescript.txtに `uuid_base` を書いたときだけ、同じ値を書く |
+| metainfoフォルダをネット上に置いている | `metainfo`（ネット上のmetainfoフォルダのURL）か `githubrepo`（ゴーストのGitHubプロジェクトのURL）。UUIDの元になり、`homeurl` より優先される |
+| metainfoフォルダを持たず、`homeurl` を持つ | `homeurl`。ネットワーク更新に使う項目で、たいていすでに書いてある。UUIDの元になる |
+| どちらも持たない | 何も書かなくてよい。UUIDは名前から作られる |
+
+metainfoのdescript.txtに `uuid_base` を書いたときだけは、同じ値をゴーストのdescript.txtにも `uuid_base` として書きます。UUIDの元の後ろに足される文字列なので、書かないとUUIDが食い違います。
+
+クローディアの例です。metainfoフォルダを持つので、`metainfo` と `githubrepo` を書いています。
 
 ```txt
 //...
@@ -359,9 +362,9 @@ metainfo,https://ponadocs.shillest.net/claudia/.ukagaka/
 githubrepo,https://github.com/ponapalt/claudia
 ```
 
+- `metainfo` と `githubrepo` は両方書いてもかまいません。両方あるときは `metainfo` が先に使われます。
 - `githubrepo` だけが書かれているゴーストは、metainfoフォルダがプロジェクトのデフォルトブランチの `.ukagaka` にあるものとして扱われます。
-- `homeurl` を持つゴーストは `metainfo`（または `githubrepo`）か `homeurl` のいずれかを書きます。両方書いてもかまいません。`homeurl` を持たないゴーストは、UUIDが名前から作られるので、どれも書かなくてかまいません。
-- metainfoを持たないゴーストも、この項目を書けばmetainfoとUUIDを追加できます。
+- metainfoを持たないゴーストも、`metainfo` か `githubrepo` を書けば、metainfoとUUIDを追加できます。
 - ゴーストのdescript.txtの文字コードとコメントの扱いは、ゴーストのdescript.txtの規則（`charset` など）に従います。
 
 ### 廃止した書き方
@@ -396,7 +399,7 @@ UUIDはmetainfoフォルダのURLやhomeurlを追加・変更すると変わる�
 
 ゴーストは、アプリがネットにつながなくてもUUIDを計算できるだけの情報を、自分で持つべきです。そのために次のようにします。
 
-- ゴーストがmetainfoフォルダを持つときは、そのURLをゴーストのdescript.txtの `metainfo` に書きます。
+- ゴーストがmetainfoフォルダを持つときは、そのURLをゴーストのdescript.txtの `metainfo`（または `githubrepo`）に書きます。
 - ゴーストがmetainfoフォルダを持たず `homeurl` を持つときは、`homeurl` をゴーストのdescript.txtに直接書きます。
 - metainfoのdescript.txtに `uuid_base` があるときは、ゴーストのdescript.txtにも `uuid_base` として書きます。
 

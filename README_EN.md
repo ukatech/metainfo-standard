@@ -132,7 +132,7 @@ Use `UTF8` as the encoding. The other fields are described in the [detailed refe
 
 #### 5. Write the URL in the ghost's descript.txt
 
-In `ghost/master/descript.txt`, write the URL from step 2 as the `metainfo` field. Apps use it to find the metainfo folder online and to compute the UUID.
+In `ghost/master/descript.txt`, write the URL from step 2 as the `metainfo` field. Apps use it to find the metainfo folder online and to compute the UUID. If you do not write it, apps compute the UUID from the `homeurl` (or from the name), which does not match the UUID from step 3.
 
 ```txt
 //...
@@ -149,7 +149,7 @@ If your ghost has its own project on GitHub and the project holds the metainfo f
 
 #### If there is no online location
 
-You can still include `.ukagaka` in the ghost without steps 2, 3 and 5. Since there is no URL, the UUID is made from the `homeurl` in the ghost's descript.txt (or from the name if there is no `homeurl` either).
+You can still include `.ukagaka` in the ghost without steps 2, 3 and 5. Since there is no URL, the UUID is made from the `homeurl` in the ghost's descript.txt (or from the name if there is no `homeurl` either). A ghost that has a `homeurl` writes it in the ghost's descript.txt.
 
 ### Checks before bundling
 
@@ -342,14 +342,17 @@ The rules that apps follow when comparing tags are in [For application developer
 
 ## Fields to write in the ghost descript.txt
 
-We recommend that ghost developers write the following fields in `ghost/master/descript.txt`. They let apps get from the ghost to the metainfo folder, and compute the UUID without a network connection.
+We recommend that ghost developers write one line in `ghost/master/descript.txt`: the field that the UUID is made from. This lets apps compute the UUID without a network connection and get from the ghost to the metainfo folder. This one line is the minimum.
 
-| Field | What to write |
+| State of the ghost | Field to write |
 |---|---|
-| `metainfo` | The URL of the online metainfo folder. Write it when the ghost has a metainfo folder |
-| `githubrepo` | The URL of the ghost's GitHub project. It has the same effect as `metainfo`, and both may be written together |
-| `homeurl` | Write it directly when the ghost has a `homeurl` and writes neither `metainfo` nor `githubrepo`. It is the source of the UUID |
-| `uuid_base` | Only if you wrote `uuid_base` in the metainfo descript.txt, write the same value here |
+| The metainfo folder is online | `metainfo` (the URL of the online metainfo folder) or `githubrepo` (the URL of the ghost's GitHub project). It is the source of the UUID and takes priority over `homeurl` |
+| No metainfo folder, but the ghost has a `homeurl` | `homeurl`. It is the field used by network update, so it is usually already there. It is the source of the UUID |
+| Neither | Nothing needs to be written. The UUID is made from the name |
+
+Only if you wrote `uuid_base` in the metainfo descript.txt, write the same value in the ghost's descript.txt as `uuid_base` too. It is appended to the source of the UUID, so without it the UUID will not match.
+
+Here is an example from Claudia. The ghost has a metainfo folder, so it writes `metainfo` and `githubrepo`.
 
 ```txt
 //...
@@ -359,9 +362,9 @@ metainfo,https://ponadocs.shillest.net/claudia/.ukagaka/
 githubrepo,https://github.com/ponapalt/claudia
 ```
 
+- You may write both `metainfo` and `githubrepo`. When both are present, `metainfo` is used first.
 - A ghost with only `githubrepo` is treated as having its metainfo folder in `.ukagaka` on the project's default branch.
-- A ghost that has a `homeurl` should write either `metainfo` (or `githubrepo`) or `homeurl` in its descript.txt. It may write both. A ghost without a `homeurl` does not have to write any of them, because its UUID is made from its name.
-- A ghost without metainfo can also add metainfo and a UUID by writing these fields.
+- A ghost without metainfo can also add metainfo and a UUID by writing `metainfo` or `githubrepo`.
 - The encoding and comments of the ghost's descript.txt follow the rules of the ghost's descript.txt (such as `charset`).
 
 ### Deprecated way of writing
@@ -396,7 +399,7 @@ For instance, the UUID made from `https://raw.githubusercontent.com/Taromati2/Ta
 
 A ghost should carry enough information for an app to compute its UUID without a network connection. To this end:
 
-- If the ghost has a metainfo folder, write its URL in the `metainfo` field of the ghost's descript.txt.
+- If the ghost has a metainfo folder, write its URL in the `metainfo` (or `githubrepo`) field of the ghost's descript.txt.
 - If the ghost has no metainfo folder but has a `homeurl`, write the `homeurl` directly in the ghost's descript.txt.
 - If the metainfo descript.txt has `uuid_base`, write it also in the ghost's descript.txt as `uuid_base`.
 
