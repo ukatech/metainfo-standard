@@ -197,7 +197,7 @@ metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
 | `icon.png` | 可省略 | ghost 的圖示圖片 |
 | `links` | 可省略 | 存放相關連結的資料夾，可擴充 |
 | `infos` | 可省略 | 存放提供給應用程式的其他資訊的資料夾，可擴充 |
-| `jump_to.txt` | 僅搬遷時 | 指向新 metainfo 資料夾的檔案。只在目前的資料夾廢棄時使用。放在網路上的資料夾中，讓應用程式能注意到搬遷 |
+| `jump_to.txt` | 僅搬遷時 | 指向新 metainfo 資料夾的檔案。只在目前的資料夾廢棄時使用。放在網路上的資料夾中，讓應用程式能注意到搬遷。也可以放在 ghost 內的 `.ukagaka` 中，但應用程式是在網路上的資料夾中確認搬遷的，所以意義不大 |
 
 ### metainfo 的 descript.txt
 
@@ -404,7 +404,7 @@ ghost 內的 `.ukagaka`，是與網路上的 `.ukagaka` 內容相同的副本。
 
 - 找不到優先讀取的一方時，可以使用另一方。
 - 網路上的 metainfo 資料夾，可以透過 ghost 的 descript.txt 中的 `metainfo`（或 `githubrepo`）找到。只寫了 `githubrepo` 時，視為 metainfo 資料夾位於專案預設分支的 `.ukagaka`。
-- `jump_to.txt` 只會放在網路上的 metainfo 資料夾中。
+- `jump_to.txt` 會放在網路上的 metainfo 資料夾中。ghost 內的 `.ukagaka` 中也可以有它，但搬遷的確認是在網路上的 metainfo 資料夾中進行的。
 - 整個 `preview` 資料夾的提供是可選的，其中的任何內容也都是可選的。
 
 ### 項目的採用順序

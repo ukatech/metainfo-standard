@@ -37,6 +37,11 @@ metainfo-standard を更新するときは、[ukadoc-spec](https://github.com/uk
 
 ## 変更の記録
 
+### 2026-12-06（追加）: `jump_to.txt` をゴーストの中の `.ukagaka` にも置いてよいことにした
+
+- `jump_to.txt` は、ネット上の metainfo フォルダに置く。ゴーストの中の `.ukagaka` に置いてもかまわないが、アプリが移転を確かめるのはネット上のフォルダなので、あまり意味はない。
+- ukadoc-spec の「規格」欄（`INDEX.md`、`oldstyle/templates/sidemenu.html`、`oldstyle/templates/menu-header.html`）に、SAORI/1.0 と同じ形で metainfo-standard への外部サイトリンクを加えた。
+
 ### 2026-12-06: `.ukagaka` の同梱を推奨し、`metainfo.` 接頭辞を廃止した
 
 - `.ukagaka` を、ネット上に置くだけでなく、ゴーストの配布物（NAR）とネットワーク更新にも含めることを推奨した。手元で動くアプリは同梱分を、Web サービスはネット上のものを先に読む。

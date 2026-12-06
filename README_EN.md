@@ -197,7 +197,7 @@ Only when the folder has moved, use this form:
 | `icon.png` | Optional | The ghost's icon image |
 | `links` | Optional | Folder for related links. Extensible |
 | `infos` | Optional | Folder for additional information for apps. Extensible |
-| `jump_to.txt` | Only when moved | A file that points to the new metainfo folder. Use it only when the current folder is no longer in use. Place it in the online folder so that apps can notice the move |
+| `jump_to.txt` | Only when moved | A file that points to the new metainfo folder. Use it only when the current folder is no longer in use. Place it in the online folder so that apps can notice the move. It may also be placed in the `.ukagaka` inside the ghost, but apps check for a move in the online folder, so this has little meaning |
 
 ### metainfo descript.txt
 
@@ -404,7 +404,7 @@ The `.ukagaka` inside the ghost is a copy of the same content as the `.ukagaka` 
 
 - If the one to read first cannot be found, you may use the other.
 - The online metainfo folder can be found from `metainfo` (or `githubrepo`) in the ghost's descript.txt. When only `githubrepo` is written, treat the metainfo folder as being in `.ukagaka` on the project's default branch.
-- `jump_to.txt` is placed only in the online metainfo folder.
+- `jump_to.txt` is placed in the online metainfo folder. It may also be present in the `.ukagaka` inside the ghost, but the check for a move is done in the online metainfo folder.
 - The `preview` folder itself is optional, and so is everything in it.
 
 ### Adopting fields
