@@ -239,7 +239,8 @@
 				"uuidvalue を、末尾に改行を付けずに UTF-8 にして、MD5 を求めます。",
 				"MD5 の結果（バイナリ）を base64 にします。これが UUID です。"
 			],
-			docLink: "metainfo標準の説明を読む"
+			docLink: "metainfo標準の説明を読む",
+			docUrl: "https://ukatech.shillest.net/metainfo-standard/README"
 		},
 		"en": {
 			pageTitle: "UUID Generator / metainfo-standard",
@@ -271,7 +272,8 @@
 				"Encode the uuidvalue in UTF-8 without a trailing newline, and compute its MD5.",
 				"Base64-encode the MD5 result (binary). That is the UUID."
 			],
-			docLink: "Read the metainfo standard"
+			docLink: "Read the metainfo standard",
+			docUrl: "https://ukatech.shillest.net/metainfo-standard/README_EN"
 		},
 		"zh": {
 			pageTitle: "UUID 生成器 / metainfo-standard",
@@ -303,7 +305,8 @@
 				"把 uuidvalue 以 UTF-8 编码（末尾不加换行），计算其 MD5。",
 				"对 MD5 的结果（二进制）进行 base64 编码，即为 uuid。"
 			],
-			docLink: "阅读 metainfo 标准的说明"
+			docLink: "阅读 metainfo 标准的说明",
+			docUrl: "https://ukatech.shillest.net/metainfo-standard/README_CN"
 		},
 		"zh-Hant": {
 			pageTitle: "UUID 產生器 / metainfo-standard",
@@ -335,7 +338,8 @@
 				"把 uuidvalue 以 UTF-8 編碼（結尾不加換行），計算其 MD5。",
 				"對 MD5 的結果（二進位）進行 base64 編碼，即為 uuid。"
 			],
-			docLink: "閱讀 metainfo 標準的說明"
+			docLink: "閱讀 metainfo 標準的說明",
+			docUrl: "https://ukatech.shillest.net/metainfo-standard/README_TW"
 		}
 	};
 
@@ -423,6 +427,7 @@
 			li.textContent = s;
 			list.appendChild(li);
 		});
+		$("docLink").href = t.docUrl;
 		$("lang").value = lang;
 		update();
 	}
