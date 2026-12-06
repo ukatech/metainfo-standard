@@ -1,32 +1,509 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
-	<title>UUID Generator</title>
-	<script src="https://cdn.jsdelivr.net/npm/darkreader@4.9.80/darkreader.min.js"></script>
-	<script>
-		DarkReader.setFetchMethod(window.fetch)
-		DarkReader.auto()
-	</script>
-	<script src="https://cdn.jsdelivr.net/gh/emn178/js-md5/build/md5.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>UUID ジェネレーター / metainfo-standard</title>
+<style>
+	:root {
+		--bg: #f4f6fb;
+		--card: #ffffff;
+		--text: #1f2937;
+		--muted: #5b6475;
+		--border: #d5dbe8;
+		--accent: #3b6fd4;
+		--accent-text: #ffffff;
+		--code-bg: #eef2fb;
+		--warn-bg: #fff6df;
+		--warn-border: #e8c46b;
+		--warn-text: #6b4a00;
+		--ok: #1c7c4a;
+		--shadow: 0 2px 12px rgba(30, 50, 100, .08);
+	}
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: #12151c;
+			--card: #1b202b;
+			--text: #e6e9f0;
+			--muted: #9aa3b5;
+			--border: #333b4d;
+			--accent: #6f9bf0;
+			--accent-text: #0e1522;
+			--code-bg: #11151e;
+			--warn-bg: #3a2f12;
+			--warn-border: #8a6d1f;
+			--warn-text: #f2d995;
+			--ok: #5bd18f;
+			--shadow: none;
+		}
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0;
+		background: var(--bg);
+		color: var(--text);
+		font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", "PingFang SC", "Microsoft JhengHei", sans-serif;
+		line-height: 1.7;
+	}
+	.wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+	header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+	h1 { font-size: 1.5rem; margin: 0; }
+	.lang { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; }
+	select, input[type=text] {
+		font: inherit;
+		color: var(--text);
+		background: var(--card);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 8px 10px;
+	}
+	select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible {
+		outline: 3px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.lead { color: var(--muted); margin: 0 0 20px; }
+	.card {
+		background: var(--card);
+		border: 1px solid var(--border);
+		border-radius: 14px;
+		padding: 20px;
+		box-shadow: var(--shadow);
+		margin-bottom: 16px;
+	}
+	.field + .field { margin-top: 18px; }
+	label, .label { display: block; font-weight: 600; margin-bottom: 4px; }
+	.hint { color: var(--muted); font-size: .88rem; margin: 4px 0 8px; }
+	input[type=text] { width: 100%; font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; font-size: .95rem; }
+	.kind { font-size: .85rem; color: var(--accent); min-height: 1.4em; margin-top: 6px; }
+	.warn {
+		background: var(--warn-bg);
+		border: 1px solid var(--warn-border);
+		color: var(--warn-text);
+		border-radius: 8px;
+		padding: 8px 12px;
+		margin: 10px 0 0;
+		font-size: .9rem;
+	}
+	.result-title { font-size: 1.05rem; margin: 0 0 8px; }
+	.empty { color: var(--muted); margin: 0; }
+	.uuid-row { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+	.uuid {
+		flex: 1 1 260px;
+		font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: .02em;
+		background: var(--code-bg);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 10px 12px;
+		word-break: break-all;
+	}
+	button {
+		font: inherit;
+		cursor: pointer;
+		border: 1px solid var(--accent);
+		background: var(--accent);
+		color: var(--accent-text);
+		border-radius: 8px;
+		padding: 8px 16px;
+		font-weight: 600;
+	}
+	button.secondary { background: transparent; color: var(--accent); }
+	button:hover { filter: brightness(1.08); }
+	.status { color: var(--ok); font-size: .88rem; min-height: 1.4em; margin: 6px 0 0; }
+	.sub { margin-top: 18px; }
+	.sub h3 { font-size: .95rem; margin: 0 0 6px; }
+	pre {
+		margin: 0;
+		background: var(--code-bg);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 10px 12px;
+		overflow-x: auto;
+		font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+		font-size: .9rem;
+		white-space: pre-wrap;
+		word-break: break-all;
+	}
+	details { margin-bottom: 16px; }
+	summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+	details ol { margin: 8px 0 0; padding-left: 1.4em; }
+	details li + li { margin-top: 4px; }
+	footer { color: var(--muted); font-size: .9rem; }
+	a { color: var(--accent); }
+	[hidden] { display: none !important; }
+</style>
 </head>
 <body>
-	<label for="metainfoUrl">Metainfo URL|Home URL|Name:</label><br>
-	<input type="text" id="metainfoUrl" name="metainfoUrl"><br>
-	<label for="uuidBase">uuidBase:</label><br>
-	<input type="text" id="uuidBase" name="uuidBase"><br>
-	<button onclick="generateUUID()">Generate UUID</button>
-	<script>
-		function generateUUID() {
-			var metainfoUrl = document.getElementById('metainfoUrl').value;
-			var uuidBase = document.getElementById('uuidBase').value;
+<div class="wrap">
+	<header>
+		<h1 data-i18n="title">UUID ジェネレーター</h1>
+		<div class="lang">
+			<label for="lang" data-i18n="langLabel" style="margin:0;font-weight:400">言語</label>
+			<select id="lang">
+				<option value="ja">日本語</option>
+				<option value="en">English</option>
+				<option value="zh">简体中文</option>
+				<option value="zh-Hant">繁體中文</option>
+			</select>
+		</div>
+	</header>
 
-			var uuidvalue = metainfoUrl + uuidBase;
+	<p class="lead" data-i18n="lead"></p>
+	<noscript><p class="warn">JavaScript is required. / JavaScript を有効にしてください。</p></noscript>
 
-			var uuid = md5.base64(uuidvalue);
+	<section class="card" aria-labelledby="inputTitle">
+		<div class="field">
+			<label for="source" id="inputTitle" data-i18n="sourceLabel"></label>
+			<p class="hint" id="sourceHint" data-i18n="sourceHint"></p>
+			<input type="text" id="source" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="sourceHint kind">
+			<div class="kind" id="kind"></div>
+		</div>
+		<div class="field">
+			<label for="base" data-i18n="baseLabel"></label>
+			<p class="hint" id="baseHint" data-i18n="baseHint"></p>
+			<input type="text" id="base" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="baseHint">
+		</div>
+		<div id="warnings" aria-live="polite"></div>
+	</section>
 
-			document.getElementById('result').innerText = 'UUID: ' + uuid;
+	<section class="card" aria-labelledby="resultTitle" aria-live="polite">
+		<h2 class="result-title" id="resultTitle">UUID</h2>
+		<p class="empty" id="empty" data-i18n="empty"></p>
+		<div id="result" hidden>
+			<div class="uuid-row">
+				<div class="uuid" id="uuid"></div>
+				<button type="button" id="copyUuid" data-i18n="copy"></button>
+			</div>
+			<p class="status" id="status" role="status"></p>
+
+			<div class="sub">
+				<h3 data-i18n="lineTitle"></h3>
+				<pre id="lines"></pre>
+				<p class="hint" data-i18n="lineHint"></p>
+				<button type="button" class="secondary" id="copyLines" data-i18n="copyLines"></button>
+			</div>
+
+			<div class="sub">
+				<h3 data-i18n="valueTitle"></h3>
+				<pre id="value"></pre>
+			</div>
+		</div>
+	</section>
+
+	<details>
+		<summary data-i18n="howTitle"></summary>
+		<ol id="howList"></ol>
+	</details>
+
+	<footer>
+		<a id="docLink" href="https://ukatech.shillest.net/metainfo-standard/" data-i18n="docLink"></a>
+	</footer>
+</div>
+
+<script>
+(function () {
+	"use strict";
+
+	// ---- 文言 ----------------------------------------------------------
+	var I18N = {
+		"ja": {
+			pageTitle: "UUID ジェネレーター / metainfo-standard",
+			title: "UUID ジェネレーター",
+			langLabel: "言語",
+			lead: "伺かの metainfo 標準で使う、ゴーストのUUIDを作ります。入力した内容はこのページの中だけで処理し、どこにも送信しません。",
+			sourceLabel: "metainfoフォルダのURL、homeurl、または名前",
+			sourceHint: "ゴーストにmetainfoフォルダがあれば、そのURLを入れます。なければhomeurl、それもなければゴーストの名前を入れます。ゴーストの descript.txt の metainfo と、一字一句同じ形で入れてください。",
+			sourcePlaceholder: "https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/",
+			kindUrl: "URLとして扱っています（metainfoフォルダのURLまたはhomeurl）",
+			kindName: "名前として扱っています",
+			baseLabel: "uuid_base（省略できます）",
+			baseHint: "UUIDが他のゴーストと重ならないよう、上の文字列の後ろに足す文字列です。使っていなければ空のままにします。",
+			empty: "上の欄に入力すると、ここにUUIDが表示されます。",
+			copy: "コピー",
+			copyLines: "この行をコピー",
+			copied: "コピーしました。",
+			copyFailed: "コピーできませんでした。手動で選択してコピーしてください。",
+			lineTitle: "descript.txt に書く行",
+			lineHint: "metainfoフォルダの descript.txt に、次の行を書きます。uuid_base を使うときは、ゴーストの descript.txt にも同じ値を書きます。",
+			valueTitle: "UUIDの元になった文字列",
+			warnSpace: "入力の前後に空白があります。空白もそのままUUIDに反映されます。",
+			warnGithubPage: "GitHubのページのURLが入力されています。metainfoフォルダのURLは、https://raw.githubusercontent.com/（ユーザー名）/（リポジトリ名）/（ブランチ名）/.ukagaka/ の形で書きます。",
+			warnSlash: "末尾に / がありません。ゴーストの descript.txt の metainfo と同じ形になっているか確かめてください。",
+			howTitle: "UUIDのしくみ",
+			how: [
+				"上の欄の文字列を uuidvalue とします。",
+				"uuid_base があれば、uuidvalue の後ろにそのまま足します。",
+				"uuidvalue を、末尾に改行を付けずに UTF-8 にして、MD5 を求めます。",
+				"MD5 の結果（バイナリ）を base64 にします。これが UUID です。"
+			],
+			docLink: "metainfo標準の説明を読む"
+		},
+		"en": {
+			pageTitle: "UUID Generator / metainfo-standard",
+			title: "UUID Generator",
+			langLabel: "Language",
+			lead: "Makes the UUID of a ghost for the Ukagaka metainfo standard. What you type is processed only in this page and is never sent anywhere.",
+			sourceLabel: "metainfo folder URL, homeurl, or name",
+			sourceHint: "If the ghost has a metainfo folder, enter its URL. If not, enter the homeurl, or the ghost's name if there is no homeurl either. Enter it exactly as in the ghost's descript.txt (the metainfo field).",
+			sourcePlaceholder: "https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/",
+			kindUrl: "Treated as a URL (metainfo folder URL or homeurl)",
+			kindName: "Treated as a name",
+			baseLabel: "uuid_base (optional)",
+			baseHint: "A string appended after the text above so that UUIDs do not collide with other ghosts. Leave it empty if you do not use it.",
+			empty: "Enter text above and the UUID will appear here.",
+			copy: "Copy",
+			copyLines: "Copy these lines",
+			copied: "Copied.",
+			copyFailed: "Could not copy. Please select and copy it manually.",
+			lineTitle: "Lines to write in descript.txt",
+			lineHint: "Write this line in the descript.txt of the metainfo folder. If you use uuid_base, write the same value in the ghost's descript.txt too.",
+			valueTitle: "The string the UUID was made from",
+			warnSpace: "There is whitespace before or after the input. It is included in the UUID as it is.",
+			warnGithubPage: "This looks like a GitHub page URL. The URL of the metainfo folder is written in the form https://raw.githubusercontent.com/(user)/(repository)/(branch)/.ukagaka/",
+			warnSlash: "There is no trailing /. Check that it is exactly the same as the metainfo field in the ghost's descript.txt.",
+			howTitle: "How the UUID is made",
+			how: [
+				"Take the text in the first box as the uuidvalue.",
+				"If there is a uuid_base, append it as it is after the uuidvalue.",
+				"Encode the uuidvalue in UTF-8 without a trailing newline, and compute its MD5.",
+				"Base64-encode the MD5 result (binary). That is the UUID."
+			],
+			docLink: "Read the metainfo standard"
+		},
+		"zh": {
+			pageTitle: "UUID 生成器 / metainfo-standard",
+			title: "UUID 生成器",
+			langLabel: "语言",
+			lead: "生成伪春菜 metainfo 标准中使用的 ghost 的 uuid。输入的内容只在本页面内处理，不会发送到任何地方。",
+			sourceLabel: "metainfo文件夹的url、homeurl 或名称",
+			sourceHint: "若ghost有metainfo文件夹，请填入其url；没有的话填入homeurl；若也没有homeurl，则填入ghost的名称。请与ghost的descript.txt中的metainfo完全一致。",
+			sourcePlaceholder: "https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/",
+			kindUrl: "按url处理（metainfo文件夹的url或homeurl）",
+			kindName: "按名称处理",
+			baseLabel: "uuid_base（可省略）",
+			baseHint: "为防止uuid与其他ghost重复，附加在上面字符串后面的字符串。不使用的话请留空。",
+			empty: "在上面输入后，这里会显示uuid。",
+			copy: "复制",
+			copyLines: "复制这些行",
+			copied: "已复制。",
+			copyFailed: "复制失败，请手动选择并复制。",
+			lineTitle: "要写入descript.txt的行",
+			lineHint: "请把下面的行写入metainfo文件夹的descript.txt。使用uuid_base时，也要在ghost的descript.txt中写入相同的值。",
+			valueTitle: "生成uuid所用的字符串",
+			warnSpace: "输入的前后有空白。空白也会原样反映到uuid中。",
+			warnGithubPage: "输入的似乎是GitHub页面的url。metainfo文件夹的url请写成 https://raw.githubusercontent.com/（用户名）/（仓库名）/（分支名）/.ukagaka/ 的形式。",
+			warnSlash: "末尾没有 /。请确认它与ghost的descript.txt中的metainfo完全一致。",
+			howTitle: "uuid的原理",
+			how: [
+				"把第一个输入框中的字符串作为 uuidvalue。",
+				"若有 uuid_base，原样附加在 uuidvalue 后面。",
+				"把 uuidvalue 以 UTF-8 编码（末尾不加换行），计算其 MD5。",
+				"对 MD5 的结果（二进制）进行 base64 编码，即为 uuid。"
+			],
+			docLink: "阅读 metainfo 标准的说明"
+		},
+		"zh-Hant": {
+			pageTitle: "UUID 產生器 / metainfo-standard",
+			title: "UUID 產生器",
+			langLabel: "語言",
+			lead: "產生偽春菜 metainfo 標準中使用的 ghost 的 uuid。輸入的內容只在本頁面內處理，不會傳送到任何地方。",
+			sourceLabel: "metainfo 資料夾的 url、homeurl 或名稱",
+			sourceHint: "若 ghost 有 metainfo 資料夾，請填入其 url；沒有的話填入 homeurl；若也沒有 homeurl，則填入 ghost 的名稱。請與 ghost 的 descript.txt 中的 metainfo 完全一致。",
+			sourcePlaceholder: "https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/",
+			kindUrl: "以 url 處理（metainfo 資料夾的 url 或 homeurl）",
+			kindName: "以名稱處理",
+			baseLabel: "uuid_base（可省略）",
+			baseHint: "為防止 uuid 與其他 ghost 重複，附加在上面字串後面的字串。不使用的話請留空。",
+			empty: "在上面輸入後，這裡會顯示 uuid。",
+			copy: "複製",
+			copyLines: "複製這些行",
+			copied: "已複製。",
+			copyFailed: "複製失敗，請手動選取並複製。",
+			lineTitle: "要寫入 descript.txt 的行",
+			lineHint: "請把下面的行寫入 metainfo 資料夾的 descript.txt。使用 uuid_base 時，也要在 ghost 的 descript.txt 中寫入相同的值。",
+			valueTitle: "產生 uuid 所用的字串",
+			warnSpace: "輸入的前後有空白。空白也會原樣反映到 uuid 中。",
+			warnGithubPage: "輸入的似乎是 GitHub 頁面的 url。metainfo 資料夾的 url 請寫成 https://raw.githubusercontent.com/（使用者名稱）/（儲存庫名稱）/（分支名稱）/.ukagaka/ 的形式。",
+			warnSlash: "結尾沒有 /。請確認它與 ghost 的 descript.txt 中的 metainfo 完全一致。",
+			howTitle: "uuid 的原理",
+			how: [
+				"把第一個輸入框中的字串作為 uuidvalue。",
+				"若有 uuid_base，原樣附加在 uuidvalue 後面。",
+				"把 uuidvalue 以 UTF-8 編碼（結尾不加換行），計算其 MD5。",
+				"對 MD5 的結果（二進位）進行 base64 編碼，即為 uuid。"
+			],
+			docLink: "閱讀 metainfo 標準的說明"
 		}
-	</script>
-	<p id="result"></p>
+	};
+
+	// ---- MD5（外部ライブラリなし）-----------------------------------------
+	function md5(bytes) {
+		var S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+		var K = new Uint32Array(64);
+		for (var i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0;
+		var len = bytes.length;
+		var total = (((len + 8) >>> 6) + 1) << 6;
+		var buf = new Uint8Array(total);
+		buf.set(bytes);
+		buf[len] = 0x80;
+		var dv = new DataView(buf.buffer);
+		var bits = len * 8;
+		dv.setUint32(total - 8, bits >>> 0, true);
+		dv.setUint32(total - 4, Math.floor(bits / 4294967296), true);
+		var a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+		var M = new Uint32Array(16);
+		for (var off = 0; off < total; off += 64) {
+			for (var j = 0; j < 16; j++) M[j] = dv.getUint32(off + j * 4, true);
+			var A = a0, B = b0, C = c0, D = d0;
+			for (var n = 0; n < 64; n++) {
+				var F, g;
+				if (n < 16) { F = (B & C) | (~B & D); g = n; }
+				else if (n < 32) { F = (D & B) | (~D & C); g = (5 * n + 1) % 16; }
+				else if (n < 48) { F = B ^ C ^ D; g = (3 * n + 5) % 16; }
+				else { F = C ^ (B | ~D); g = (7 * n) % 16; }
+				F = (F + A + K[n] + M[g]) >>> 0;
+				A = D; D = C; C = B;
+				var s = S[(n >> 4) * 4 + (n % 4)];
+				B = (B + ((F << s) | (F >>> (32 - s)))) >>> 0;
+			}
+			a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+		}
+		var out = new Uint8Array(16);
+		var odv = new DataView(out.buffer);
+		odv.setUint32(0, a0, true); odv.setUint32(4, b0, true); odv.setUint32(8, c0, true); odv.setUint32(12, d0, true);
+		return out;
+	}
+
+	function uuidOf(text) {
+		var bytes = new TextEncoder().encode(text);
+		var h = md5(bytes);
+		var bin = "";
+		for (var i = 0; i < h.length; i++) bin += String.fromCharCode(h[i]);
+		return btoa(bin);
+	}
+
+	// ---- 画面 ------------------------------------------------------------
+	var $ = function (id) { return document.getElementById(id); };
+	var lang = "ja";
+
+	function detectLang() {
+		var q = new URLSearchParams(location.search).get("lang");
+		if (q && I18N[q]) return q;
+		try {
+			var saved = localStorage.getItem("uuid-genner-lang");
+			if (saved && I18N[saved]) return saved;
+		} catch (e) { /* 保存できなくてもよい */ }
+		var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+		for (var i = 0; i < list.length; i++) {
+			var l = String(list[i]).toLowerCase();
+			if (l.indexOf("ja") === 0) return "ja";
+			if (l.indexOf("zh") === 0) return /hant|tw|hk|mo/.test(l) ? "zh-Hant" : "zh";
+			if (l.indexOf("en") === 0) return "en";
+		}
+		return "en";
+	}
+
+	function applyLang() {
+		var t = I18N[lang];
+		document.documentElement.lang = lang;
+		document.title = t.pageTitle;
+		var nodes = document.querySelectorAll("[data-i18n]");
+		for (var i = 0; i < nodes.length; i++) {
+			var key = nodes[i].getAttribute("data-i18n");
+			if (t[key] !== undefined) nodes[i].textContent = t[key];
+		}
+		$("source").placeholder = t.sourcePlaceholder;
+		var list = $("howList");
+		list.textContent = "";
+		t.how.forEach(function (s) {
+			var li = document.createElement("li");
+			li.textContent = s;
+			list.appendChild(li);
+		});
+		$("lang").value = lang;
+		update();
+	}
+
+	function addWarn(box, text) {
+		var p = document.createElement("p");
+		p.className = "warn";
+		p.textContent = text;
+		box.appendChild(p);
+	}
+
+	function update() {
+		var t = I18N[lang];
+		var src = $("source").value;
+		var base = $("base").value;
+		var warn = $("warnings");
+		warn.textContent = "";
+		$("status").textContent = "";
+
+		if (src === "") {
+			$("kind").textContent = "";
+			$("empty").hidden = false;
+			$("result").hidden = true;
+			return;
+		}
+		var isUrl = /^https?:\/\//i.test(src.trim());
+		$("kind").textContent = isUrl ? t.kindUrl : t.kindName;
+
+		if (src !== src.trim() || base !== base.trim()) addWarn(warn, t.warnSpace);
+		if (isUrl && /github\.com\/[^\/]+\/[^\/]+\/(tree|blob)\//i.test(src)) addWarn(warn, t.warnGithubPage);
+		else if (isUrl && src.indexOf(".ukagaka") >= 0 && src.charAt(src.length - 1) !== "/") addWarn(warn, t.warnSlash);
+
+		var value = src + base;
+		var uuid = uuidOf(value);
+		$("uuid").textContent = uuid;
+		var lines = "uuid," + uuid;
+		if (base !== "") lines += "\nuuid_base," + base;
+		$("lines").textContent = lines;
+		$("value").textContent = value;
+		$("empty").hidden = true;
+		$("result").hidden = false;
+	}
+
+	function copyText(text) {
+		var t = I18N[lang];
+		var done = function (ok) { $("status").textContent = ok ? t.copied : t.copyFailed; };
+		if (navigator.clipboard && window.isSecureContext) {
+			navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback()); });
+		} else {
+			done(fallback());
+		}
+		function fallback() {
+			var ta = document.createElement("textarea");
+			ta.value = text;
+			ta.style.position = "fixed";
+			ta.style.opacity = "0";
+			document.body.appendChild(ta);
+			ta.select();
+			var ok = false;
+			try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+			document.body.removeChild(ta);
+			return ok;
+		}
+	}
+
+	$("source").addEventListener("input", update);
+	$("base").addEventListener("input", update);
+	$("copyUuid").addEventListener("click", function () { copyText($("uuid").textContent); });
+	$("copyLines").addEventListener("click", function () { copyText($("lines").textContent); });
+	$("lang").addEventListener("change", function () {
+		lang = this.value;
+		try { localStorage.setItem("uuid-genner-lang", lang); } catch (e) { /* 保存できなくてもよい */ }
+		applyLang();
+	});
+
+	// テスト用に公開する（画面の動作には使わない）
+	window.__uuidOf = uuidOf;
+
+	lang = detectLang();
+	applyLang();
+})();
+</script>
 </body>
 </html>

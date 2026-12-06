@@ -72,7 +72,7 @@ metainfo 就是為了解決這些問題而誕生的。
    tags,original,female,r15,ほのぼの
    ```
 
-3. 在 [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) 的第一個輸入框中填入 ghost 的 descript.txt 裡的 `homeurl` 來產生 uuid，並寫在 `uuid` 這一行。若沒有 `homeurl`，則填入 ghost 的名稱。
+3. 在 [uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/) 的第一個輸入框中填入 ghost 的 descript.txt 裡的 `homeurl` 來產生 uuid，並寫在 `uuid` 這一行。若沒有 `homeurl`，則填入 ghost 的名稱。
 4. 把 `.ukagaka` 包含在 ghost 的 nar 和網路更新中。是否已經包含，請參照[打包前的確認](#打包前的確認)檢查。
 
 寫入推薦標籤的話，應用程式可以依使用者的語言顯示對應的顯示名稱。標籤的寫法和推薦標籤詳見[標籤](#標籤)。年齡分級標籤（`all-ages`、`r15`、`r18`）只寫一個。
@@ -113,7 +113,7 @@ metainfo 就是為了解決這些問題而誕生的。
 
 #### 3. 產生 uuid
 
-把步驟 2 的 url 填入 [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/)，即可得到 uuid。原理見 [uuid](#uuid) 一節。
+把步驟 2 的 url 填入 [uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/)，即可得到 uuid。原理見 [uuid](#uuid) 一節。
 
 #### 4. 編寫 metainfo 的 descript.txt
 
@@ -359,7 +359,7 @@ uuid 可能因為 metainfo 資料夾的 url 或 homeurl 的追加或變更而變
 
 ### uuid 的產生
 
-若你對 uuid 原理不關心，可以直接使用 [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) 產生 uuid。原理如下：
+若你對 uuid 原理不關心，可以直接使用 [uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/) 產生 uuid。原理如下：
 
 ```mermaid
 flowchart LR

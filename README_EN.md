@@ -72,7 +72,7 @@ To write tags, all you need is one file: `.ukagaka/descript.txt`. Images and an 
    tags,original,female,r15,ほのぼの
    ```
 
-3. Enter the `homeurl` from the ghost's descript.txt in the first box of [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) to make the UUID, and write it on the `uuid` line. If there is no `homeurl`, enter the ghost's name.
+3. Enter the `homeurl` from the ghost's descript.txt in the first box of [uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/) to make the UUID, and write it on the `uuid` line. If there is no `homeurl`, enter the ghost's name.
 4. Include `.ukagaka` in the ghost's NAR and network update. See [Checks before bundling](#checks-before-bundling) to confirm that it is included.
 
 If you write recommended tags, apps may display them with the name in the user's language. How to write tags and the recommended tags are in [Tags](#tags). Write only one age rating tag (`all-ages`, `r15` or `r18`).
@@ -113,7 +113,7 @@ The URL of this location becomes the URL of the metainfo folder. On GitHub, writ
 
 #### 3. Make the UUID
 
-Enter the URL from step 2 into [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) to get the UUID. How it works is explained in the [UUID](#uuid) section.
+Enter the URL from step 2 into [uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/) to get the UUID. How it works is explained in the [UUID](#uuid) section.
 
 #### 4. Write the metainfo descript.txt
 
@@ -359,7 +359,7 @@ A UUID may change when the URL of the metainfo folder or the homeurl is added or
 
 ### How to make a UUID
 
-If you are not interested in how it works, you can make a UUID with [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/). This is how it works:
+If you are not interested in how it works, you can make a UUID with [uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/). This is how it works:
 
 ```mermaid
 flowchart LR

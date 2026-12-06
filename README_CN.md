@@ -72,7 +72,7 @@ metainfo就是为了解决这些问题而诞生的。
    tags,original,female,r15,ほのぼの
    ```
 
-3. 在[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/)的第一个输入框中填入ghost的descript.txt里的`homeurl`来生成uuid，并写在`uuid`这一行。若没有`homeurl`，则填入ghost的名称。
+3. 在[uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/)的第一个输入框中填入ghost的descript.txt里的`homeurl`来生成uuid，并写在`uuid`这一行。若没有`homeurl`，则填入ghost的名称。
 4. 把`.ukagaka`包含在ghost的nar和网络更新中。是否已经包含，请参照[打包前的确认](#打包前的确认)检查。
 
 写入推荐标签的话，应用可以按用户的语言显示对应的显示名称。标签的写法和推荐标签详见[标签](#标签)。年龄分级标签（`all-ages`、`r15`、`r18`）只写一个。
@@ -113,7 +113,7 @@ metainfo就是为了解决这些问题而诞生的。
 
 #### 3. 生成uuid
 
-把步骤2的url填入[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/)，即可得到uuid。原理见[uuid](#uuid)一节。
+把步骤2的url填入[uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/)，即可得到uuid。原理见[uuid](#uuid)一节。
 
 #### 4. 编写metainfo的descript.txt
 
@@ -359,7 +359,7 @@ uuid可能因为metainfo文件夹的url或homeurl的追加或变更而变化，�
 
 ### uuid的生成
 
-若你对uuid原理不关心，可以直接使用[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/)生成uuid。原理如下：
+若你对uuid原理不关心，可以直接使用[uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/)生成uuid。原理如下：
 
 ```mermaid
 flowchart LR

@@ -72,7 +72,7 @@ metainfoはこれらの問題を解決するために作られました。
    tags,original,female,r15,ほのぼの
    ```
 
-3. [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) の最初の欄に、ゴーストのdescript.txtの `homeurl` を入れてUUIDを作り、`uuid` の行に書きます。`homeurl` がなければ、ゴーストの名前を入れます。
+3. [uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/) の最初の欄に、ゴーストのdescript.txtの `homeurl` を入れてUUIDを作り、`uuid` の行に書きます。`homeurl` がなければ、ゴーストの名前を入れます。
 4. `.ukagaka` を、ゴーストのNARとネットワーク更新に含めます。含まれているかは[同梱するときの確認](#同梱するときの確認)で確かめます。
 
 推奨タグは、アプリによっては利用者の言語に合わせた表示名で表示されます。タグの書き方と推奨タグは[タグ](#タグ)にあります。年齢区分のタグ（`all-ages`、`r15`、`r18`）は1つだけ書きます。
@@ -113,7 +113,7 @@ GitHubにゴーストのプロジェクトがあるなら、プロジェクト�
 
 #### 3. UUIDを作る
 
-[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) に手順2のURLを入れると、UUIDができます。しくみは[UUID](#uuid)の節にあります。
+[uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/) に手順2のURLを入れると、UUIDができます。しくみは[UUID](#uuid)の節にあります。
 
 #### 4. metainfoのdescript.txtを書く
 
@@ -359,7 +359,7 @@ UUIDはmetainfoフォルダのURLやhomeurlを追加・変更すると変わる�
 
 ### UUIDの作り方
 
-しくみに興味がなければ、[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) でUUIDを作れます。しくみは次のとおりです。
+しくみに興味がなければ、[uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/) でUUIDを作れます。しくみは次のとおりです。
 
 ```mermaid
 flowchart LR
