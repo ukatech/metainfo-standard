@@ -56,6 +56,10 @@ metainfo 就是為了解決這些問題而誕生的。
 
 只想寫標籤的話，只需要 `.ukagaka/descript.txt` 這一個檔案。圖片和網路上的存放位置都不是必須的。
 
+如果知道 ghost 的 `homeurl`，用 [descript.txt 產生頁面](https://ukatech.shillest.net/metainfo-standard/descript-maker/?lang=zh-Hant)最簡單。輸入 `homeurl`，就會讀取 `ghost/master/descript.txt`，並產生 `.ukagaka/descript.txt` 的草稿。標籤也可以在該頁面中選擇。有些伺服器無法讀取，這時請貼上 `ghost/master/descript.txt` 的內容。
+
+自己編寫的話，步驟如下。
+
 1. 在 ghost 資料夾的正下方建立 `.ukagaka` 資料夾，並在其中建立 `descript.txt`。
 2. 依下面的方式書寫。`tags` 這一行是標籤，其餘各行是必須的項目。
 
@@ -117,7 +121,7 @@ metainfo 就是為了解決這些問題而誕生的。
 
 #### 4. 編寫 metainfo 的 descript.txt
 
-依下面的方式編寫 `.ukagaka/descript.txt`。這是只含必須項目的最小範例。第一行的 `//meta info` 是必須的。
+也可以用 [descript.txt 產生頁面](https://ukatech.shillest.net/metainfo-standard/descript-maker/?lang=zh-Hant)，根據 `homeurl` 產生草稿。自己編寫的話，依下面的方式編寫 `.ukagaka/descript.txt`。這是只含必須項目的最小範例。第一行的 `//meta info` 是必須的。
 
 ```txt
 //meta info

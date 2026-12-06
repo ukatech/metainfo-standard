@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>metainfo の descript.txt を作る / metainfo-standard</title>
+<style>
+	:root {
+		--bg: #f4f6fb;
+		--card: #ffffff;
+		--text: #1f2937;
+		--muted: #5b6475;
+		--border: #d5dbe8;
+		--accent: #3b6fd4;
+		--accent-text: #ffffff;
+		--code-bg: #eef2fb;
+		--warn-bg: #fff6df;
+		--warn-border: #e8c46b;
+		--warn-text: #6b4a00;
+		--err-bg: #fdecec;
+		--err-border: #e49a9a;
+		--err-text: #7a1f1f;
+		--ok: #1c7c4a;
+		--chip-on: #dbe7ff;
+		--shadow: 0 2px 12px rgba(30, 50, 100, .08);
+	}
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: #12151c;
+			--card: #1b202b;
+			--text: #e6e9f0;
+			--muted: #9aa3b5;
+			--border: #333b4d;
+			--accent: #6f9bf0;
+			--accent-text: #0e1522;
+			--code-bg: #11151e;
+			--warn-bg: #3a2f12;
+			--warn-border: #8a6d1f;
+			--warn-text: #f2d995;
+			--err-bg: #3a1a1a;
+			--err-border: #8a3b3b;
+			--err-text: #f4b8b8;
+			--ok: #5bd18f;
+			--chip-on: #25396b;
+			--shadow: none;
+		}
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0;
+		background: var(--bg);
+		color: var(--text);
+		font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", "PingFang SC", "Microsoft JhengHei", sans-serif;
+		line-height: 1.7;
+	}
+	.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+	header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+	h1 { font-size: 1.5rem; margin: 0; }
+	h2 { font-size: 1.1rem; margin: 0 0 4px; }
+	.lang { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; }
+	select, input[type=text], textarea {
+		font: inherit;
+		color: var(--text);
+		background: var(--card);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 8px 10px;
+	}
+	:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+	.lead { color: var(--muted); margin: 0 0 20px; }
+	.card {
+		background: var(--card);
+		border: 1px solid var(--border);
+		border-radius: 14px;
+		padding: 20px;
+		box-shadow: var(--shadow);
+		margin-bottom: 16px;
+	}
+	.field + .field { margin-top: 16px; }
+	label, .label { display: block; font-weight: 600; margin-bottom: 4px; }
+	.hint { color: var(--muted); font-size: .88rem; margin: 4px 0 8px; }
+	input[type=text], textarea { width: 100%; font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; font-size: .95rem; }
+	textarea { min-height: 140px; resize: vertical; }
+	.row { display: flex; gap: 8px; flex-wrap: wrap; }
+	.row > input { flex: 1 1 260px; width: auto; }
+	.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 16px; }
+	.grid .field + .field { margin-top: 0; }
+	button {
+		font: inherit;
+		cursor: pointer;
+		border: 1px solid var(--accent);
+		background: var(--accent);
+		color: var(--accent-text);
+		border-radius: 8px;
+		padding: 8px 16px;
+		font-weight: 600;
+	}
+	button.secondary { background: transparent; color: var(--accent); }
+	button:hover { filter: brightness(1.08); }
+	button:disabled { opacity: .6; cursor: progress; }
+	.notice { border-radius: 8px; padding: 8px 12px; margin: 10px 0 0; font-size: .9rem; border: 1px solid var(--border); }
+	.notice.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+	.notice.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+	.notice.ok { color: var(--ok); }
+	.notice ul { margin: 4px 0 0; padding-left: 1.3em; }
+	fieldset { border: 1px solid var(--border); border-radius: 10px; margin: 12px 0 0; padding: 8px 12px 10px; }
+	legend { font-weight: 600; padding: 0 6px; font-size: .92rem; }
+	.chips { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+	.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 999px; padding: 2px 12px; cursor: pointer; font-weight: 400; margin: 0; font-size: .92rem; }
+	.chip:has(input:checked) { background: var(--chip-on); border-color: var(--accent); }
+	.chip input { margin: 0; }
+	pre {
+		margin: 0;
+		background: var(--code-bg);
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		padding: 12px;
+		overflow-x: auto;
+		font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+		font-size: .9rem;
+		white-space: pre-wrap;
+		word-break: break-all;
+	}
+	.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+	.status { color: var(--ok); font-size: .88rem; min-height: 1.4em; }
+	details { margin-top: 14px; }
+	summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+	footer { color: var(--muted); font-size: .9rem; display: flex; gap: 16px; flex-wrap: wrap; }
+	a { color: var(--accent); }
+	[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+	<header>
+		<h1 data-i18n="title"></h1>
+		<div class="lang">
+			<label for="lang" data-i18n="langLabel" style="margin:0;font-weight:400"></label>
+			<select id="lang">
+				<option value="ja">日本語</option>
+				<option value="en">English</option>
+				<option value="zh">简体中文</option>
+				<option value="zh-Hant">繁體中文</option>
+			</select>
+		</div>
+	</header>
+	<p class="lead" data-i18n="lead"></p>
+	<noscript><p class="notice err">JavaScript is required. / JavaScript を有効にしてください。</p></noscript>
+
+	<section class="card" aria-labelledby="s1">
+		<h2 id="s1" data-i18n="step1"></h2>
+		<p class="hint" data-i18n="step1Hint"></p>
+		<div class="row">
+			<input type="text" id="homeurl" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="homeurl">
+			<button type="button" id="load" data-i18n="load"></button>
+		</div>
+		<div id="loadMsg" aria-live="polite"></div>
+		<details id="manual">
+			<summary data-i18n="manualTitle"></summary>
+			<p class="hint" data-i18n="manualHint"></p>
+			<textarea id="paste" spellcheck="false" aria-label="descript.txt"></textarea>
+			<div class="actions">
+				<button type="button" class="secondary" id="parsePaste" data-i18n="parsePaste"></button>
+				<label class="secondary" for="file" style="margin:0;font-weight:400;color:var(--muted)" data-i18n="orFile"></label>
+				<input type="file" id="file" accept=".txt,text/plain">
+			</div>
+		</details>
+	</section>
+
+	<section class="card" aria-labelledby="s2">
+		<h2 id="s2" data-i18n="step2"></h2>
+		<p class="hint" data-i18n="step2Hint"></p>
+		<div class="grid">
+			<div class="field"><label for="f_name">name</label><input type="text" id="f_name" data-f="name"></div>
+			<div class="field"><label for="f_sakura">sakura.name</label><input type="text" id="f_sakura" data-f="sakura"></div>
+			<div class="field"><label for="f_kero">kero.name <span class="hint" data-i18n="optional"></span></label><input type="text" id="f_kero" data-f="kero"></div>
+			<div class="field"><label for="f_craftman">craftman</label><input type="text" id="f_craftman" data-f="craftman"></div>
+			<div class="field"><label for="f_craftmanurl">craftmanurl</label><input type="text" id="f_craftmanurl" data-f="craftmanurl"></div>
+			<div class="field"><label for="f_homeurl">homeurl <span class="hint" data-i18n="optional"></span></label><input type="text" id="f_homeurl" data-f="homeurl"></div>
+		</div>
+		<fieldset>
+			<legend data-i18n="languagesLegend"></legend>
+			<div class="chips" id="langChips"></div>
+			<div class="field" style="margin-top:10px">
+				<label for="f_langother" style="font-weight:400" data-i18n="langOther"></label>
+				<input type="text" id="f_langother" data-f="langother">
+			</div>
+		</fieldset>
+	</section>
+
+	<section class="card" aria-labelledby="s3">
+		<h2 id="s3" data-i18n="step3"></h2>
+		<p class="hint" data-i18n="step3Hint"></p>
+		<div class="grid">
+			<div class="field"><label for="f_uuidsrc" data-i18n="uuidSource"></label><input type="text" id="f_uuidsrc" data-f="uuidsrc"></div>
+			<div class="field"><label for="f_uuidbase">uuid_base <span class="hint" data-i18n="optional"></span></label><input type="text" id="f_uuidbase" data-f="uuidbase"></div>
+		</div>
+		<p class="hint" id="uuidWhy" style="margin-top:8px"></p>
+	</section>
+
+	<section class="card" aria-labelledby="s4">
+		<h2 id="s4" data-i18n="step4"></h2>
+		<p class="hint" data-i18n="step4Hint"></p>
+		<div id="tagBox"></div>
+		<div class="field" style="margin-top:12px">
+			<label for="f_customtags" data-i18n="customTags"></label>
+			<input type="text" id="f_customtags" data-f="customtags" placeholder="tag1,tag2">
+		</div>
+	</section>
+
+	<section class="card" aria-labelledby="s5">
+		<h2 id="s5" data-i18n="step5"></h2>
+		<div id="issues" aria-live="polite"></div>
+		<pre id="out" style="margin-top:10px"></pre>
+		<div class="actions">
+			<button type="button" id="copy" data-i18n="copy"></button>
+			<button type="button" class="secondary" id="download" data-i18n="download"></button>
+			<span class="status" id="status" role="status"></span>
+		</div>
+		<p class="hint" data-i18n="saveHint" style="margin-top:10px"></p>
+	</section>
+
+	<footer>
+		<a id="docLink" href="https://ukatech.shillest.net/metainfo-standard/" data-i18n="docLink"></a>
+		<a id="genLink" href="../uuid-genner/" data-i18n="genLink"></a>
+	</footer>
+</div>
+
+<script>
+(function () {
+	"use strict";
+
+	var BASE = "https://ukatech.shillest.net/metainfo-standard/";
+
+	// ---- 文言 ----------------------------------------------------------
+	var I18N = {
+		"ja": {
+			pageTitle: "metainfo の descript.txt を作る / metainfo-standard",
+			title: "metainfo の descript.txt を作る",
+			langLabel: "言語",
+			lead: "ゴーストの homeurl を入れると、ghost/master/descript.txt を読み取って、metainfo 用の descript.txt を作ります。入力した URL にだけアクセスし、入力内容をどこにも送信しません。",
+			step1: "1. ゴーストの homeurl を入れる",
+			step1Hint: "ゴーストの descript.txt に書かれた homeurl（ネットワーク更新の URL）です。ここから ghost/master/descript.txt を読み込みます。",
+			load: "読み込む",
+			loading: "読み込んでいます…",
+			loaded: "ghost/master/descript.txt を読み込みました。文字コード: ",
+			loadedPaste: "descript.txt を読み取りました。",
+			needHttps: "http で始まる URL は、この https のページからは読み込めません。下の「自分で読み込ませる」を使ってください。",
+			badUrl: "URL の形が正しくありません。http:// か https:// で始まる URL を入れてください。",
+			loadFailed: "読み込めませんでした。サーバーが他のサイトからの読み込みを許可していない、URL が違う、などの理由が考えられます。下の「自分で読み込ませる」を開いて、ghost/master/descript.txt の中身を貼り付けるか、ファイルを選んでください。",
+			parseEmpty: "descript.txt の項目が読み取れませんでした。",
+			manualTitle: "自分で読み込ませる",
+			manualHint: "ghost/master/descript.txt の中身を貼り付けるか、ファイルを選んでください。",
+			parsePaste: "貼り付けた内容を読み取る",
+			orFile: "またはファイル:",
+			step2: "2. ゴーストの情報を確かめる",
+			step2Hint: "読み取った内容です。足りないところは入力し、違うところは直してください。",
+			optional: "（なければ空のまま）",
+			languagesLegend: "languages（ゴーストが対応する言語）",
+			langOther: "ほかの言語（, で区切る）",
+			step3: "3. UUID の元を確かめる",
+			step3Hint: "ゴーストを見分ける UUID の元になる文字列です。自動で入れています。",
+			uuidSource: "UUID の元（metainfo フォルダの URL、homeurl、または名前）",
+			why_metainfo: "ゴーストの descript.txt の metainfo の URL を使っています。",
+			why_github: "ゴーストの descript.txt の githubrepo から、metainfo フォルダの URL を導きました（既定ブランチは master とみなしています）。",
+			why_homeurl: "metainfo フォルダの URL がないので、homeurl を使っています。",
+			why_name: "metainfo フォルダの URL も homeurl もないので、名前を使っています。",
+			why_manual: "入力された文字列を使っています。",
+			step4: "4. タグを選ぶ（省略できます）",
+			step4Hint: "ゴーストの特徴を表すタグです。年齢区分は1つだけ選びます。",
+			rating: "年齢区分",
+			ratingNone: "指定しない",
+			cat: { warning: "注意書き", origin: "出自", character: "キャラクター", mood: "雰囲気・世界観", feature: "機能", status: "状態" },
+			customTags: "ほかのタグ（, で区切る）",
+			tagsUnavailable: "推奨タグの一覧を読み込めなかったので、下の欄にタグを直接書いてください。",
+			step5: "5. できあがった descript.txt",
+			copy: "コピー",
+			download: "descript.txt として保存",
+			copied: "コピーしました。",
+			copyFailed: "コピーできませんでした。手動で選択してコピーしてください。",
+			saveHint: "ゴーストのフォルダの直下に .ukagaka フォルダを作り、その中に descript.txt として保存します。",
+			issuesTitle: "確認してください",
+			issueMissing: "次の項目が空です。出力の TODO を書き換えてください: ",
+			issueRating: "年齢区分のタグ（all-ages、r15、r18）が選ばれていません。書かないと「不明」として扱われ、全年齢向けとはみなされません。",
+			issueTags: "タグは、1つ32文字まで、20個までを目安にします。超えた分はアプリに無視されることがあります。",
+			issueTagChars: "タグに // を含めることはできません。",
+			issueHomeurlDiff: "ghost/master/descript.txt の homeurl と、入力した homeurl が違います。UUID の元には、ghost/master/descript.txt の homeurl を使っています。",
+			docLink: "metainfo標準の説明を読む",
+			genLink: "UUID ジェネレーター"
+		},
+		"en": {
+			pageTitle: "Make a metainfo descript.txt / metainfo-standard",
+			title: "Make a metainfo descript.txt",
+			langLabel: "Language",
+			lead: "Enter the homeurl of a ghost and this page reads its ghost/master/descript.txt and makes a descript.txt for metainfo. It accesses only the URL you enter and sends what you type nowhere.",
+			step1: "1. Enter the ghost's homeurl",
+			step1Hint: "The homeurl (the network update URL) written in the ghost's descript.txt. ghost/master/descript.txt is read from there.",
+			load: "Load",
+			loading: "Loading…",
+			loaded: "Loaded ghost/master/descript.txt. Encoding: ",
+			loadedPaste: "Read the descript.txt.",
+			needHttps: "A URL starting with http cannot be read from this https page. Use \"Load it yourself\" below.",
+			badUrl: "The URL is not valid. Enter a URL starting with http:// or https://.",
+			loadFailed: "Could not load it. Possible reasons: the server does not allow other sites to read it, or the URL is wrong. Open \"Load it yourself\" below and paste the contents of ghost/master/descript.txt, or choose the file.",
+			parseEmpty: "No fields could be read from the descript.txt.",
+			manualTitle: "Load it yourself",
+			manualHint: "Paste the contents of ghost/master/descript.txt, or choose the file.",
+			parsePaste: "Read the pasted text",
+			orFile: "or a file:",
+			step2: "2. Check the ghost's information",
+			step2Hint: "This is what was read. Fill in what is missing and correct what is wrong.",
+			optional: "(leave empty if none)",
+			languagesLegend: "languages (languages the ghost supports)",
+			langOther: "Other languages (separate with ,)",
+			step3: "3. Check the source of the UUID",
+			step3Hint: "The string the UUID that identifies the ghost is made from. It is filled in automatically.",
+			uuidSource: "Source of the UUID (metainfo folder URL, homeurl, or name)",
+			why_metainfo: "Using the metainfo URL in the ghost's descript.txt.",
+			why_github: "Derived the metainfo folder URL from githubrepo in the ghost's descript.txt (the default branch is assumed to be master).",
+			why_homeurl: "There is no metainfo folder URL, so the homeurl is used.",
+			why_name: "There is neither a metainfo folder URL nor a homeurl, so the name is used.",
+			why_manual: "Using the string you entered.",
+			step4: "4. Choose tags (optional)",
+			step4Hint: "Tags that describe the ghost. Choose only one age rating.",
+			rating: "Age rating",
+			ratingNone: "Not specified",
+			cat: { warning: "Content warnings", origin: "Origin", character: "Characters", mood: "Mood and setting", feature: "Features", status: "Status" },
+			customTags: "Other tags (separate with ,)",
+			tagsUnavailable: "The list of recommended tags could not be loaded. Write the tags directly in the box below.",
+			step5: "5. The finished descript.txt",
+			copy: "Copy",
+			download: "Save as descript.txt",
+			copied: "Copied.",
+			copyFailed: "Could not copy. Please select and copy it manually.",
+			saveHint: "Create a .ukagaka folder directly inside the ghost folder and save this in it as descript.txt.",
+			issuesTitle: "Please check",
+			issueMissing: "These fields are empty. Replace TODO in the output: ",
+			issueRating: "No age rating tag (all-ages, r15 or r18) is selected. If none is written, the age rating is \"unknown\" and apps must not treat it as all ages.",
+			issueTags: "As a guideline, a tag is at most 32 characters and there are at most 20 tags. Apps may ignore anything beyond that.",
+			issueTagChars: "A tag cannot contain //.",
+			issueHomeurlDiff: "The homeurl in ghost/master/descript.txt differs from the homeurl you entered. The homeurl in ghost/master/descript.txt is used as the source of the UUID.",
+			docLink: "Read the metainfo standard",
+			genLink: "UUID Generator"
+		},
+		"zh": {
+			pageTitle: "生成metainfo的descript.txt / metainfo-standard",
+			title: "生成metainfo的descript.txt",
+			langLabel: "语言",
+			lead: "输入ghost的homeurl，就会读取其ghost/master/descript.txt，并生成metainfo用的descript.txt。只会访问你输入的url，输入的内容不会发送到任何地方。",
+			step1: "1. 输入ghost的homeurl",
+			step1Hint: "ghost的descript.txt中写的homeurl（网络更新的url）。将从这里读取ghost/master/descript.txt。",
+			load: "读取",
+			loading: "正在读取…",
+			loaded: "已读取ghost/master/descript.txt。字符编码：",
+			loadedPaste: "已读取descript.txt。",
+			needHttps: "以http开头的url无法从这个https页面读取。请使用下面的“自行读取”。",
+			badUrl: "url的格式不正确。请输入以http://或https://开头的url。",
+			loadFailed: "读取失败。可能是服务器不允许其他网站读取，或url有误。请打开下面的“自行读取”，粘贴ghost/master/descript.txt的内容，或选择该文件。",
+			parseEmpty: "未能从descript.txt中读取到项目。",
+			manualTitle: "自行读取",
+			manualHint: "请粘贴ghost/master/descript.txt的内容，或选择该文件。",
+			parsePaste: "读取粘贴的内容",
+			orFile: "或选择文件：",
+			step2: "2. 确认ghost的信息",
+			step2Hint: "这是读取到的内容。请补充缺少的部分，修改有误的部分。",
+			optional: "（没有就留空）",
+			languagesLegend: "languages（ghost支持的语言）",
+			langOther: "其他语言（用,分隔）",
+			step3: "3. 确认uuid的来源",
+			step3Hint: "用来生成区分ghost的uuid的字符串。已自动填入。",
+			uuidSource: "uuid的来源（metainfo文件夹的url、homeurl或名称）",
+			why_metainfo: "使用的是ghost的descript.txt中metainfo的url。",
+			why_github: "根据ghost的descript.txt中的githubrepo推导出了metainfo文件夹的url（默认分支视为master）。",
+			why_homeurl: "没有metainfo文件夹的url，所以使用homeurl。",
+			why_name: "既没有metainfo文件夹的url也没有homeurl，所以使用名称。",
+			why_manual: "使用的是你输入的字符串。",
+			step4: "4. 选择标签（可省略）",
+			step4Hint: "描述ghost特征的标签。年龄分级只选一个。",
+			rating: "年龄分级",
+			ratingNone: "不指定",
+			cat: { warning: "内容提示", origin: "出处", character: "角色", mood: "氛围与世界观", feature: "功能", status: "状态" },
+			customTags: "其他标签（用,分隔）",
+			tagsUnavailable: "未能读取推荐标签的列表，请在下面的输入框中直接写入标签。",
+			step5: "5. 生成的descript.txt",
+			copy: "复制",
+			download: "保存为descript.txt",
+			copied: "已复制。",
+			copyFailed: "复制失败，请手动选择并复制。",
+			saveHint: "在ghost文件夹的正下方创建.ukagaka文件夹，并以descript.txt为名保存在其中。",
+			issuesTitle: "请确认",
+			issueMissing: "以下项目为空。请改写输出中的TODO：",
+			issueRating: "没有选择年龄分级标签（all-ages、r15、r18）。不写的话，年龄分级为“未知”，应用不得将其视为全年龄。",
+			issueTags: "以每个标签32个字符以内、标签数量20个以内为准。超出的部分应用可能会忽略。",
+			issueTagChars: "标签中不能包含//。",
+			issueHomeurlDiff: "ghost/master/descript.txt中的homeurl与你输入的homeurl不同。uuid的来源使用的是ghost/master/descript.txt中的homeurl。",
+			docLink: "阅读metainfo标准的说明",
+			genLink: "uuid生成器"
+		},
+		"zh-Hant": {
+			pageTitle: "產生 metainfo 的 descript.txt / metainfo-standard",
+			title: "產生 metainfo 的 descript.txt",
+			langLabel: "語言",
+			lead: "輸入 ghost 的 homeurl，就會讀取其 ghost/master/descript.txt，並產生 metainfo 用的 descript.txt。只會存取你輸入的 url，輸入的內容不會傳送到任何地方。",
+			step1: "1. 輸入 ghost 的 homeurl",
+			step1Hint: "ghost 的 descript.txt 中寫的 homeurl（網路更新的 url）。將從這裡讀取 ghost/master/descript.txt。",
+			load: "讀取",
+			loading: "正在讀取…",
+			loaded: "已讀取 ghost/master/descript.txt。字元編碼：",
+			loadedPaste: "已讀取 descript.txt。",
+			needHttps: "以 http 開頭的 url 無法從這個 https 頁面讀取。請使用下面的「自行讀取」。",
+			badUrl: "url 的格式不正確。請輸入以 http:// 或 https:// 開頭的 url。",
+			loadFailed: "讀取失敗。可能是伺服器不允許其他網站讀取，或 url 有誤。請打開下面的「自行讀取」，貼上 ghost/master/descript.txt 的內容，或選擇該檔案。",
+			parseEmpty: "未能從 descript.txt 中讀取到項目。",
+			manualTitle: "自行讀取",
+			manualHint: "請貼上 ghost/master/descript.txt 的內容，或選擇該檔案。",
+			parsePaste: "讀取貼上的內容",
+			orFile: "或選擇檔案：",
+			step2: "2. 確認 ghost 的資訊",
+			step2Hint: "這是讀取到的內容。請補充缺少的部分，修改有誤的部分。",
+			optional: "（沒有就留空）",
+			languagesLegend: "languages（ghost 支援的語言）",
+			langOther: "其他語言（用 , 分隔）",
+			step3: "3. 確認 uuid 的來源",
+			step3Hint: "用來產生區分 ghost 的 uuid 的字串。已自動填入。",
+			uuidSource: "uuid 的來源（metainfo 資料夾的 url、homeurl 或名稱）",
+			why_metainfo: "使用的是 ghost 的 descript.txt 中 metainfo 的 url。",
+			why_github: "根據 ghost 的 descript.txt 中的 githubrepo 推導出了 metainfo 資料夾的 url（預設分支視為 master）。",
+			why_homeurl: "沒有 metainfo 資料夾的 url，所以使用 homeurl。",
+			why_name: "既沒有 metainfo 資料夾的 url 也沒有 homeurl，所以使用名稱。",
+			why_manual: "使用的是你輸入的字串。",
+			step4: "4. 選擇標籤（可省略）",
+			step4Hint: "描述 ghost 特徵的標籤。年齡分級只選一個。",
+			rating: "年齡分級",
+			ratingNone: "不指定",
+			cat: { warning: "內容提示", origin: "出處", character: "角色", mood: "氛圍與世界觀", feature: "功能", status: "狀態" },
+			customTags: "其他標籤（用 , 分隔）",
+			tagsUnavailable: "未能讀取推薦標籤的清單，請在下面的輸入框中直接寫入標籤。",
+			step5: "5. 產生的 descript.txt",
+			copy: "複製",
+			download: "儲存為 descript.txt",
+			copied: "已複製。",
+			copyFailed: "複製失敗，請手動選取並複製。",
+			saveHint: "在 ghost 資料夾的正下方建立 .ukagaka 資料夾，並以 descript.txt 為名儲存在其中。",
+			issuesTitle: "請確認",
+			issueMissing: "以下項目為空。請改寫輸出中的 TODO：",
+			issueRating: "沒有選擇年齡分級標籤（all-ages、r15、r18）。不寫的話，年齡分級為「未知」，應用程式不得將其視為全年齡。",
+			issueTags: "以每個標籤 32 個字元以內、標籤數量 20 個以內為準。超出的部分應用程式可能會忽略。",
+			issueTagChars: "標籤中不能包含 //。",
+			issueHomeurlDiff: "ghost/master/descript.txt 中的 homeurl 與你輸入的 homeurl 不同。uuid 的來源使用的是 ghost/master/descript.txt 中的 homeurl。",
+			docLink: "閱讀 metainfo 標準的說明",
+			genLink: "uuid 產生器"
+		}
+	};
+	var DOC_PAGE = { "ja": "README_JA", "en": "README_EN", "zh": "README_CN", "zh-Hant": "README_TW" };
+	var LANG_CHOICES = ["Japanese", "English", "Simplified Chinese", "Traditional Chinese"];
+
+	// ---- MD5（uuid-genner と同じ実装。外部ライブラリなし）--------------------
+	function md5(bytes) {
+		var S = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
+		var K = new Uint32Array(64);
+		for (var i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0;
+		var len = bytes.length;
+		var total = (((len + 8) >>> 6) + 1) << 6;
+		var buf = new Uint8Array(total);
+		buf.set(bytes);
+		buf[len] = 0x80;
+		var dv = new DataView(buf.buffer);
+		var bits = len * 8;
+		dv.setUint32(total - 8, bits >>> 0, true);
+		dv.setUint32(total - 4, Math.floor(bits / 4294967296), true);
+		var a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+		var M = new Uint32Array(16);
+		for (var off = 0; off < total; off += 64) {
+			for (var j = 0; j < 16; j++) M[j] = dv.getUint32(off + j * 4, true);
+			var A = a0, B = b0, C = c0, D = d0;
+			for (var n = 0; n < 64; n++) {
+				var F, g;
+				if (n < 16) { F = (B & C) | (~B & D); g = n; }
+				else if (n < 32) { F = (D & B) | (~D & C); g = (5 * n + 1) % 16; }
+				else if (n < 48) { F = B ^ C ^ D; g = (3 * n + 5) % 16; }
+				else { F = C ^ (B | ~D); g = (7 * n) % 16; }
+				F = (F + A + K[n] + M[g]) >>> 0;
+				A = D; D = C; C = B;
+				var s = S[(n >> 4) * 4 + (n % 4)];
+				B = (B + ((F << s) | (F >>> (32 - s)))) >>> 0;
+			}
+			a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+		}
+		var out = new Uint8Array(16);
+		var odv = new DataView(out.buffer);
+		odv.setUint32(0, a0, true); odv.setUint32(4, b0, true); odv.setUint32(8, c0, true); odv.setUint32(12, d0, true);
+		return out;
+	}
+	function uuidOf(text) {
+		var h = md5(new TextEncoder().encode(text));
+		var bin = "";
+		for (var i = 0; i < h.length; i++) bin += String.fromCharCode(h[i]);
+		return btoa(bin);
+	}
+
+	// ---- descript.txt の読み取り -------------------------------------------
+	function decodeDescript(buf) {
+		var bytes = new Uint8Array(buf);
+		var head = "";
+		for (var i = 0; i < Math.min(bytes.length, 2048); i++) head += String.fromCharCode(bytes[i]);
+		var m = /(^|[\r\n])charset\s*,\s*([A-Za-z0-9_\-]+)/i.exec(head);
+		var label = m ? m[2] : "";
+		var norm = label.toLowerCase().replace(/_/g, "-");
+		var map = { "shift-jis": "shift_jis", "sjis": "shift_jis", "x-sjis": "shift_jis", "windows-31j": "shift_jis", "cp932": "shift_jis", "ms932": "shift_jis",
+			"utf-8": "utf-8", "utf8": "utf-8", "euc-jp": "euc-jp", "gb2312": "gbk", "gbk": "gbk", "gb18030": "gb18030", "big5": "big5" };
+		var enc = map[norm];
+		if (enc) {
+			try { return { text: new TextDecoder(enc).decode(bytes), charset: label }; } catch (e) { /* 下で続ける */ }
+		}
+		if (!label) {
+			try { return { text: new TextDecoder("utf-8", { fatal: true }).decode(bytes), charset: "UTF-8" }; } catch (e) { /* Shift_JIS とみなす */ }
+			return { text: new TextDecoder("shift_jis").decode(bytes), charset: "Shift_JIS" };
+		}
+		try { return { text: new TextDecoder(norm).decode(bytes), charset: label }; } catch (e) {
+			return { text: new TextDecoder("utf-8").decode(bytes), charset: label + "?" };
+		}
+	}
+	function parseDescript(text) {
+		var map = {};
+		text.replace(/^﻿/, "").split(/\r\n|\r|\n/).forEach(function (line) {
+			if (line === "" || line.indexOf("//") === 0) return;
+			var i = line.indexOf(",");
+			if (i < 0) return;
+			var key = line.slice(0, i).trim();
+			if (key === "") return;
+			map[key] = line.slice(i + 1).trim();
+		});
+		return map;
+	}
+
+	// ---- 状態と画面 --------------------------------------------------------
+	var $ = function (id) { return document.getElementById(id); };
+	var lang = "ja";
+	var tagList = null;            // 推奨タグ（読み込めなければ null）
+	var selectedTags = {};         // id -> true
+	var rating = "";
+	var langSel = {};              // 言語名 -> true
+	var uuidWhyKey = "why_name";
+	var uuidManual = false;
+
+	function T() { return I18N[lang]; }
+
+	function detectLang() {
+		var q = new URLSearchParams(location.search).get("lang");
+		if (q && I18N[q]) return q;
+		try {
+			var saved = localStorage.getItem("uuid-genner-lang");
+			if (saved && I18N[saved]) return saved;
+		} catch (e) { /* 保存できなくてもよい */ }
+		var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+		for (var i = 0; i < list.length; i++) {
+			var l = String(list[i]).toLowerCase();
+			if (l.indexOf("ja") === 0) return "ja";
+			if (l.indexOf("zh") === 0) return /hant|tw|hk|mo/.test(l) ? "zh-Hant" : "zh";
+			if (l.indexOf("en") === 0) return "en";
+		}
+		return "en";
+	}
+
+	function msg(kind, text) {
+		var box = $("loadMsg");
+		box.textContent = "";
+		if (!text) return;
+		var p = document.createElement("p");
+		p.className = "notice " + kind;
+		p.textContent = text;
+		box.appendChild(p);
+	}
+
+	function fieldVal(f) { return $("f_" + f).value; }
+	function setField(f, v) { $("f_" + f).value = v; }
+
+	// 取り込んだ descript.txt の内容をフォームに入れる
+	var lastParsed = {};
+	function applyParsed(map, charset) {
+		lastParsed = map;
+		var any = Object.keys(map).length > 0;
+		if (!any) { msg("err", T().parseEmpty); $("manual").open = true; return; }
+		setField("name", map["name"] || "");
+		setField("sakura", map["sakura.name"] || "");
+		setField("kero", map["kero.name"] || "");
+		setField("craftman", map["craftman"] || map["craftmanw"] || "");
+		setField("craftmanurl", map["craftmanurl"] || "");
+		var hu = map["homeurl"] || $("homeurl").value.trim();
+		setField("homeurl", hu);
+		setField("uuidbase", map["uuid_base"] || "");
+		uuidManual = false;
+		autoUuidSource();
+		msg("ok", charset ? T().loaded + charset : T().loadedPaste);
+		render();
+	}
+
+	function githubRaw(url) {
+		var m = /^https?:\/\/github\.com\/([^\/\s]+)\/([^\/\s#?]+?)(?:\.git)?\/?$/i.exec(url || "");
+		return m ? "https://raw.githubusercontent.com/" + m[1] + "/" + m[2] + "/master/.ukagaka/" : "";
+	}
+	function autoUuidSource() {
+		if (uuidManual) return;
+		var m = lastParsed;
+		var v = "", why = "why_name";
+		if (m["metainfo"]) { v = m["metainfo"]; why = "why_metainfo"; }
+		else if (githubRaw(m["githubrepo"])) { v = githubRaw(m["githubrepo"]); why = "why_github"; }
+		else if (fieldVal("homeurl")) { v = fieldVal("homeurl"); why = "why_homeurl"; }
+		else if (fieldVal("name")) { v = fieldVal("name"); why = "why_name"; }
+		setField("uuidsrc", v);
+		uuidWhyKey = why;
+	}
+
+	function load() {
+		var raw = $("homeurl").value.trim();
+		msg("", "");
+		if (!/^https?:\/\//i.test(raw)) { msg("err", T().badUrl); return; }
+		if (location.protocol === "https:" && /^http:\/\//i.test(raw)) { msg("err", T().needHttps); $("manual").open = true; return; }
+		var base = raw.charAt(raw.length - 1) === "/" ? raw : raw + "/";
+		var btn = $("load");
+		btn.disabled = true;
+		msg("", T().loading);
+		var ctl = typeof AbortController === "function" ? new AbortController() : null;
+		var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
+		fetch(base + "ghost/master/descript.txt", { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+			.then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+			.then(function (buf) {
+				var d = decodeDescript(buf);
+				applyParsed(parseDescript(d.text), d.charset);
+				var gh = lastParsed["homeurl"];
+				if (gh && gh !== raw && gh !== base) {
+					var p = document.createElement("p");
+					p.className = "notice warn";
+					p.textContent = T().issueHomeurlDiff;
+					$("loadMsg").appendChild(p);
+				}
+			})
+			.catch(function () { msg("err", T().loadFailed); $("manual").open = true; })
+			.then(function () { btn.disabled = false; if (timer) clearTimeout(timer); });
+	}
+
+	// ---- タグ --------------------------------------------------------------
+	function loadTags() {
+		return fetch("../recommended_tags.csv", { cache: "no-cache" })
+			.then(function (r) { if (!r.ok) throw new Error(); return r.text(); })
+			.then(function (csv) {
+				var lines = csv.replace(/^﻿/, "").split(/\r\n|\r|\n/).filter(function (l) { return l !== ""; });
+				var head = lines.shift().split(",");
+				tagList = lines.map(function (l) {
+					var c = l.split(","), o = {};
+					head.forEach(function (h, i) { o[h] = c[i] || ""; });
+					return o;
+				});
+			})
+			.catch(function () { tagList = null; });
+	}
+	function tagName(t) { return lang === "ja" ? t.ja : (lang === "en" ? t.en : t.zh); }
+
+	function chip(type, name, value, label, checked, onchange) {
+		var l = document.createElement("label");
+		l.className = "chip";
+		var i = document.createElement("input");
+		i.type = type; i.name = name; i.value = value; i.checked = checked;
+		i.addEventListener("change", onchange);
+		l.appendChild(i);
+		l.appendChild(document.createTextNode(label));
+		return l;
+	}
+	function buildTags() {
+		var box = $("tagBox");
+		box.textContent = "";
+		if (!tagList) {
+			var p = document.createElement("p");
+			p.className = "notice warn";
+			p.textContent = T().tagsUnavailable;
+			box.appendChild(p);
+			return;
+		}
+		var fs = document.createElement("fieldset");
+		var lg = document.createElement("legend");
+		lg.textContent = T().rating;
+		fs.appendChild(lg);
+		var row = document.createElement("div");
+		row.className = "chips";
+		row.appendChild(chip("radio", "rating", "", T().ratingNone, rating === "", function () { rating = ""; render(); }));
+		tagList.filter(function (t) { return t.category === "rating"; }).forEach(function (t) {
+			row.appendChild(chip("radio", "rating", t.id, tagName(t), rating === t.id, function () { rating = t.id; render(); }));
+		});
+		fs.appendChild(row);
+		box.appendChild(fs);
+		["warning", "origin", "character", "mood", "feature", "status"].forEach(function (cat) {
+			var items = tagList.filter(function (t) { return t.category === cat; });
+			if (!items.length) return;
+			var f = document.createElement("fieldset");
+			var l = document.createElement("legend");
+			l.textContent = T().cat[cat];
+			f.appendChild(l);
+			var r = document.createElement("div");
+			r.className = "chips";
+			items.forEach(function (t) {
+				r.appendChild(chip("checkbox", "tag", t.id, tagName(t), !!selectedTags[t.id], function () {
+					if (this.checked) selectedTags[t.id] = true; else delete selectedTags[t.id];
+					render();
+				}));
+			});
+			f.appendChild(r);
+			box.appendChild(f);
+		});
+	}
+	function buildLangChips() {
+		var r = $("langChips");
+		r.textContent = "";
+		LANG_CHOICES.forEach(function (n) {
+			r.appendChild(chip("checkbox", "lang", n, n, !!langSel[n], function () {
+				if (this.checked) langSel[n] = true; else delete langSel[n];
+				render();
+			}));
+		});
+	}
+
+	// ---- 出力 --------------------------------------------------------------
+	function splitList(s) {
+		return s.split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x !== ""; });
+	}
+	function render() {
+		var t = T();
+		var missing = [];
+		function need(label, v) { if (v === "") { missing.push(label); return "TODO"; } return v; }
+		var name = need("name", fieldVal("name").trim());
+		var sakura = need("sakura.name", fieldVal("sakura").trim());
+		var kero = fieldVal("kero").trim();
+		var craftman = need("craftman", fieldVal("craftman").trim());
+		var craftmanurl = need("craftmanurl", fieldVal("craftmanurl").trim());
+		var homeurl = fieldVal("homeurl").trim();
+		var langs = LANG_CHOICES.filter(function (n) { return langSel[n]; }).concat(splitList(fieldVal("langother")));
+		var languages = need("languages", langs.join(","));
+		var src = fieldVal("uuidsrc");
+		var base = fieldVal("uuidbase");
+		var uuid = "TODO";
+		if (src !== "") uuid = uuidOf(src + base); else missing.push("uuid");
+
+		var tags = [];
+		if (rating) tags.push(rating);
+		if (tagList) tagList.forEach(function (x) { if (selectedTags[x.id]) tags.push(x.id); });
+		splitList(fieldVal("customtags")).forEach(function (x) { if (tags.indexOf(x) < 0) tags.push(x); });
+
+		var lines = ["//meta info", "type,ghost", "name," + name, "uuid," + uuid, "sakura.name," + sakura];
+		if (kero) lines.push("kero.name," + kero);
+		lines.push("craftman," + craftman, "craftmanurl," + craftmanurl);
+		if (homeurl) lines.push("homeurl," + homeurl);
+		if (base) lines.push("uuid_base," + base);
+		lines.push("languages," + languages);
+		if (tags.length) lines.push("tags," + tags.join(","));
+		$("out").textContent = lines.join("\n") + "\n";
+
+		var why = t[uuidWhyKey] || "";
+		$("uuidWhy").textContent = uuidManual ? t.why_manual : why;
+
+		var box = $("issues");
+		box.textContent = "";
+		var items = [];
+		if (missing.length) items.push(t.issueMissing + missing.join(", "));
+		if (!rating) items.push(t.issueRating);
+		if (tags.length > 20 || tags.some(function (x) { return x.length > 32; })) items.push(t.issueTags);
+		if (tags.some(function (x) { return x.indexOf("//") >= 0; })) items.push(t.issueTagChars);
+		if (items.length) {
+			var d = document.createElement("div");
+			d.className = "notice warn";
+			var b = document.createElement("strong");
+			b.textContent = t.issuesTitle;
+			d.appendChild(b);
+			var ul = document.createElement("ul");
+			items.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
+			d.appendChild(ul);
+			box.appendChild(d);
+		}
+	}
+
+	function applyLang() {
+		var t = T();
+		document.documentElement.lang = lang;
+		document.title = t.pageTitle;
+		var nodes = document.querySelectorAll("[data-i18n]");
+		for (var i = 0; i < nodes.length; i++) {
+			var key = nodes[i].getAttribute("data-i18n");
+			if (typeof t[key] === "string") nodes[i].textContent = t[key];
+		}
+		$("homeurl").placeholder = "https://raw.githubusercontent.com/Taromati2/stable-mirror/master/Taromati2/";
+		$("docLink").href = BASE + DOC_PAGE[lang];
+		$("genLink").href = "../uuid-genner/?lang=" + lang;
+		$("lang").value = lang;
+		buildTags();
+		buildLangChips();
+		render();
+	}
+
+	function copyText(text) {
+		var t = T();
+		var done = function (ok) { $("status").textContent = ok ? t.copied : t.copyFailed; };
+		function fallback() {
+			var ta = document.createElement("textarea");
+			ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+			document.body.appendChild(ta); ta.select();
+			var ok = false;
+			try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+			document.body.removeChild(ta);
+			return ok;
+		}
+		if (navigator.clipboard && window.isSecureContext) {
+			navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallback()); });
+		} else { done(fallback()); }
+	}
+
+	function download(text) {
+		var blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+		var a = document.createElement("a");
+		a.href = URL.createObjectURL(blob);
+		a.download = "descript.txt";
+		document.body.appendChild(a);
+		a.click();
+		document.body.removeChild(a);
+		setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+	}
+
+	// ---- イベント ----------------------------------------------------------
+	$("load").addEventListener("click", load);
+	$("homeurl").addEventListener("keydown", function (e) { if (e.key === "Enter") load(); });
+	$("parsePaste").addEventListener("click", function () {
+		applyParsed(parseDescript($("paste").value), "");
+	});
+	$("file").addEventListener("change", function () {
+		var f = this.files && this.files[0];
+		if (!f) return;
+		var rd = new FileReader();
+		rd.onload = function () {
+			var d = decodeDescript(rd.result);
+			applyParsed(parseDescript(d.text), d.charset);
+		};
+		rd.readAsArrayBuffer(f);
+	});
+	var inputs = document.querySelectorAll("[data-f]");
+	for (var k = 0; k < inputs.length; k++) {
+		inputs[k].addEventListener("input", function () {
+			if (this.getAttribute("data-f") === "uuidsrc") uuidManual = true;
+			else if (this.getAttribute("data-f") === "homeurl" || this.getAttribute("data-f") === "name") autoUuidSource();
+			render();
+		});
+	}
+	$("copy").addEventListener("click", function () { copyText($("out").textContent); });
+	$("download").addEventListener("click", function () { download($("out").textContent); });
+	$("lang").addEventListener("change", function () {
+		lang = this.value;
+		try { localStorage.setItem("uuid-genner-lang", lang); } catch (e) { /* 保存できなくてもよい */ }
+		applyLang();
+	});
+
+	window.__test = { uuidOf: uuidOf, decodeDescript: decodeDescript, parseDescript: parseDescript };
+
+	lang = detectLang();
+	applyLang();
+	loadTags().then(function () { buildTags(); render(); });
+})();
+</script>
+</body>
+</html>

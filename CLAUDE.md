@@ -11,6 +11,7 @@
 | `README_TW.md` | 繁体字中国語版 |
 | `recommended_tags.csv` | 推奨タグの一覧（`id` `category` `ja` `zh` `en` `aliases`） |
 | `uuid-genner/index.html` | UUID を作るページ。https://ukatech.shillest.net/metainfo-standard/uuid-genner/ で公開。外部ライブラリなしの1ファイルで、日本語・英語・簡体字・繁体字の文言と MD5 の実装を中に持つ |
+| `descript-maker/index.html` | ゴーストの homeurl から ghost/master/descript.txt を読み取り、metainfo の descript.txt の下書きを作るページ。https://ukatech.shillest.net/metainfo-standard/descript-maker/ で公開。外部ライブラリなしの1ファイルで、4言語の文言を中に持ち、タグの選択肢は公開先の `recommended_tags.csv` を読む |
 
 ## 文書を直すとき
 
@@ -20,6 +21,7 @@
 - 日本語版は、非技術者にもわかる書き方にしてある。直したら yomiyasu スキルで推敲する。
 - 文中の2つの `descript.txt` は、最後まで「ゴーストの descript.txt」（`ghost/master/descript.txt`）と「metainfo の descript.txt」（`.ukagaka/descript.txt`）に呼び分ける。
 - 「必須」「推奨」「許可」の強さを変えない。「すべき」「してかまわない」「してはいけない」を言い換えるときは、強さを保つ。
+- 必須項目や書式を変えたら、`descript-maker/index.html` の出力と、4言語の文言も直す。UUID の手順を変えたら、`uuid-genner` と `descript-maker` の両方の計算を直す。
 - UUID の手順を変えたら、`uuid-genner/index.html` の計算と、4言語の文言（`I18N`）も直す。MD5 の実装は、既知の組（`https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/` → `R5dVNluBvKjtQqjP0dAuoA==`）で確かめられる。
 - `recommended_tags.csv` を直したら、README の「推奨タグ」の説明（列の名前、`category` の値）と食い違わないか確かめる。
 

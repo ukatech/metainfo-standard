@@ -56,6 +56,10 @@ metainfoはこれらの問題を解決するために作られました。
 
 タグを書くだけなら、必要なのは `.ukagaka/descript.txt` の1ファイルだけです。画像や、ネット上の置き場所はなくてもかまいません。
 
+ゴーストの `homeurl` がわかるなら、[descript.txt を作るページ](https://ukatech.shillest.net/metainfo-standard/descript-maker/?lang=ja)がかんたんです。`homeurl` を入れると `ghost/master/descript.txt` を読み取って `.ukagaka/descript.txt` の下書きができ、タグもそのページで選べます。サーバーによっては読み取れないので、そのときは `ghost/master/descript.txt` の中身を貼り付けてください。
+
+自分で書く場合は次の手順です。
+
 1. ゴーストのフォルダの直下に `.ukagaka` フォルダを作り、その中に `descript.txt` を作ります。
 2. 次のように書きます。`tags` の行がタグで、ほかの行は必須の項目です。
 
@@ -117,7 +121,7 @@ GitHubにゴーストのプロジェクトがあるなら、プロジェクト�
 
 #### 4. metainfoのdescript.txtを書く
 
-`.ukagaka/descript.txt` を次のように書きます。必須の項目だけの最小の例です。1行目の `//meta info` は必須です。
+[descript.txt を作るページ](https://ukatech.shillest.net/metainfo-standard/descript-maker/?lang=ja)で、`homeurl` から下書きを作ることもできます。自分で書く場合は `.ukagaka/descript.txt` を次のように書きます。必須の項目だけの最小の例です。1行目の `//meta info` は必須です。
 
 ```txt
 //meta info

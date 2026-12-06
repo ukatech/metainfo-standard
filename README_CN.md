@@ -56,6 +56,10 @@ metainfo就是为了解决这些问题而诞生的。
 
 只想写标签的话，只需要`.ukagaka/descript.txt`这一个文件。图片和网络上的存放位置都不是必须的。
 
+如果知道ghost的`homeurl`，用[descript.txt生成页面](https://ukatech.shillest.net/metainfo-standard/descript-maker/?lang=zh)最简单。输入`homeurl`，就会读取`ghost/master/descript.txt`，并生成`.ukagaka/descript.txt`的草稿。标签也可以在该页面中选择。有些服务器无法读取，这时请粘贴`ghost/master/descript.txt`的内容。
+
+自己编写的话，步骤如下。
+
 1. 在ghost文件夹的正下方创建`.ukagaka`文件夹，并在其中创建`descript.txt`。
 2. 按下面的方式书写。`tags`这一行是标签，其余各行是必须的项目。
 
@@ -117,7 +121,7 @@ metainfo就是为了解决这些问题而诞生的。
 
 #### 4. 编写metainfo的descript.txt
 
-按下面的方式编写`.ukagaka/descript.txt`。这是只含必须项目的最小示例。第一行的`//meta info`是必须的。
+也可以用[descript.txt生成页面](https://ukatech.shillest.net/metainfo-standard/descript-maker/?lang=zh)，根据`homeurl`生成草稿。自己编写的话，按下面的方式编写`.ukagaka/descript.txt`。这是只含必须项目的最小示例。第一行的`//meta info`是必须的。
 
 ```txt
 //meta info

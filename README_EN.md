@@ -56,6 +56,10 @@ metainfo was created to solve these problems.
 
 To write tags, all you need is one file: `.ukagaka/descript.txt`. Images and an online location are not required.
 
+If you know the ghost's `homeurl`, [the descript.txt maker](https://ukatech.shillest.net/metainfo-standard/descript-maker/?lang=en) is the easy way. Enter the `homeurl` and it reads `ghost/master/descript.txt` and makes a draft of `.ukagaka/descript.txt`. You can choose tags there too. Some servers cannot be read; in that case, paste the contents of `ghost/master/descript.txt`.
+
+To write it yourself, follow these steps.
+
 1. Create a `.ukagaka` folder directly inside the ghost folder, and create `descript.txt` in it.
 2. Write it as follows. The `tags` line holds the tags, and the other lines are required fields.
 
@@ -117,7 +121,7 @@ Enter the URL from step 2 into [uuid-genner](https://ukatech.shillest.net/metain
 
 #### 4. Write the metainfo descript.txt
 
-Write `.ukagaka/descript.txt` as follows. This is a minimal example with only the required fields. The first line, `//meta info`, is required.
+You can also make a draft from the `homeurl` with [the descript.txt maker](https://ukatech.shillest.net/metainfo-standard/descript-maker/?lang=en). To write it yourself, write `.ukagaka/descript.txt` as follows. This is a minimal example with only the required fields. The first line, `//meta info`, is required.
 
 ```txt
 //meta info
