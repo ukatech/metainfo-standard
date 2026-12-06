@@ -1,72 +1,207 @@
-# 伪春菜用metainfo标准  
+[![English](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/United-Kingdom.png)](./README_EN.md)
+[![简体中文](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/China.png)](./README_CN.md)
+[![繁體中文](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/Taiwan.png)](./README_TW.md)
+[![日本語](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/Japan.png)](./README.md)
 
-## 什么是metainfo？  
+________
 
-metainfo是一种用于描述伪春菜的可扩展标准，它包含了web应用所需要的基本信息  
+# 伪春菜用metainfo标准
 
-## 为什么用metainfo？  
+## 什么是metainfo？
 
-以GCS为例
-考虑现版本的GCS所需求的信息架构，当你需要客制化GCS中你的ghost的预览图时，你需要在`shell/master`存放一或两个用户根本用不到的apng文件  
-这不仅扰乱了项目布局，也让不同用处的文件混在一起，不利于项目维护  
-再考虑现有版本的GCS所提供的跳转功能，它只能跳转至作者的主页，缺乏自定义和客制化的功能  
-metainfo的出现就是为了解决这些问题  
+metainfo是用固定格式写下ghost“名片”信息的标准，其中包含ghost的名称、作者、预览图、描述特征的标签等。介绍ghost的网站，以及管理本地ghost的工具（本文称为“应用”）读取它，就能正确地处理ghost的信息。
 
-## metainfo的结构标准  
+metainfo本身是一个名为`.ukagaka`的文件夹（以下称为“metainfo文件夹”）。文件夹中放着写有信息的`descript.txt`，以及按需要放入的图片等文件。
 
-### 存储位置  
+我们推荐把同一个metainfo文件夹放在两个地方：
 
-我们推荐将metainfo文件夹存放在任何非本地ghost文件夹内的云存储目录中用于随时更新相关信息并且不占据用户本地存储空间  
-如果你的ghost在github上有单独的项目，我们推荐将metainfo文件夹存放在项目的默认分支的根目录下  
-例如`https://github.com/Taromati2/Taromati2`，按照标准，metainfo文件夹应该存放在`https://github.com/Taromati2/Taromati2/tree/master/.ukagaka`（这里的`master`是默认分支）  
+- 放进ghost本身：包含在ghost的发布包（nar）和网络更新中
+- 同时放在GitHub等网络上
 
-### GitHub topic  
+```mermaid
+flowchart LR
+    A["ghost作者"] -->|"创建"| B[".ukagaka文件夹"]
+    B -->|"包含在nar和网络更新中"| C["ghost内的.ukagaka"]
+    B -->|"放到GitHub等处"| D["网络上的.ukagaka"]
+    C -->|"读取"| E["本地运行的应用<br>（ghost管理工具等）"]
+    D -->|"读取"| F["web服务<br>（ghost介绍网站等）"]
+```
 
-如果你的ghost在github上有单独的项目，并且设立了metainfo文件夹，我们推荐给项目添加`ukagaka-ghost` topic以便一些web应用能够识别到你的ghost  
-（这里说的是GitHub仓库的topic，与下文的[标签](#标签)不同）  
+## 为什么用metainfo？
 
-### 文件结构  
+以GCS（[Ghost Captor Sakura](http://buynowforsale.shillest.net/ghosts/)）为例。现版本的GCS中，要自定义ghost的预览图，你需要在`shell/master`存放一或两个用户根本用不到的apng文件。这不仅扰乱了项目布局，也让不同用处的文件混在一起，不利于项目维护。此外，GCS所提供的跳转链接只能跳转至作者的主页，无法自定义。
+
+metainfo就是为了解决这些问题而诞生的。
+
+## 本文档的读法
+
+| 你是 | 请阅读 |
+|---|---|
+| 只想写标签的ghost作者 | [只想写标签的人](#只想写标签的人) |
+| 想先试试metainfo的ghost作者 | [快速指南](#快速指南) |
+| 想详细了解文件和项目的写法 | [详细说明](#详细说明) |
+| 想了解uuid是什么 | [uuid](#uuid) |
+| 正在开发读取metainfo的应用 | [面向应用开发者](#面向应用开发者) |
+
+### 术语
+
+- ghost的descript.txt：ghost文件夹中的`ghost/master/descript.txt`。ghost用来写自身设置的文件。
+- metainfo的descript.txt：`.ukagaka/descript.txt`。名称相同，但与ghost的descript.txt是不同的文件。本文从头到尾都会区分这两个文件。
+- url：网络上的地址。
+- uuid：用来区分ghost的识别字符串。
+- nar：发布ghost时打包成的文件。
+- 网络更新：利用网络上的文件，把已安装的ghost更新到最新的机制。
+
+## 只想写标签的人
+
+只想写标签的话，只需要`.ukagaka/descript.txt`这一个文件。图片和网络上的存放位置都不是必须的。
+
+1. 在ghost文件夹的正下方创建`.ukagaka`文件夹，并在其中创建`descript.txt`。
+2. 按下面的方式书写。`tags`这一行是标签，其余各行是必须的项目。
+
+   ```txt
+   //meta info
+   type,ghost
+   name,示例ghost
+   uuid,（步骤3中生成的uuid）
+   sakura.name,さくら
+   kero.name,うにゅう
+   craftman,作者名
+   craftmanurl,https://example.com/
+   languages,Simplified Chinese
+   tags,original,female,r15,ほのぼの
+   ```
+
+3. 在[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/)的第一个输入框中填入ghost的descript.txt里的`homeurl`来生成uuid，并写在`uuid`这一行。若没有`homeurl`，则填入ghost的名称。
+4. 把`.ukagaka`包含在ghost的nar和网络更新中。是否已经包含，请参照[打包前的确认](#打包前的确认)检查。
+
+写入推荐标签的话，应用可以按用户的语言显示对应的显示名称。标签的写法和推荐标签详见[标签](#标签)。年龄分级标签（`all-ages`、`r15`、`r18`）只写一个。
+
+之后如果确定了网络上的存放位置，并开始使用metainfo文件夹的url，uuid就会变化。这时请按照[快速指南](#快速指南)的步骤重新生成uuid。
+
+## 快速指南
+
+这是ghost作者准备并发布metainfo的流程。
+
+### 完成后的样子
 
 ```filetree
-/.ukagaka
+(ghost文件夹)
+    ├── ghost
+    ├── shell
+    └── .ukagaka               ← 新建这个
+        ├── descript.txt
+        ├── preview
+        │   ├── sakura.png
+        │   └── kero.png
+        └── icon.png
+```
+
+`preview`和`icon.png`不是必须的，只有`descript.txt`是必须的。
+
+### 步骤
+
+#### 1. 创建`.ukagaka`
+
+在ghost文件夹的正下方（与`ghost`和`shell`同一层）创建名为`.ukagaka`的文件夹。
+
+#### 2. 决定网络上的存放位置
+
+如果ghost在GitHub上有单独的项目，就把同样的`.ukagaka`文件夹放在项目默认分支的根目录下。例如`https://github.com/Taromati2/Taromati2`，应放在`https://github.com/Taromati2/Taromati2/tree/master/.ukagaka`（这里的`master`是默认分支）。不使用GitHub的话，云存储的文件夹也可以。
+
+这个存放位置的url就是metainfo文件夹的url。在GitHub上，写成`https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/`的形式。包括末尾的`/`在内，哪怕有一个字符不同，也会被当作不同的url，uuid也会随之变化。
+
+#### 3. 生成uuid
+
+把步骤2的url填入[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/)，即可得到uuid。原理见[uuid](#uuid)一节。
+
+#### 4. 编写metainfo的descript.txt
+
+按下面的方式编写`.ukagaka/descript.txt`。这是只含必须项目的最小示例。第一行的`//meta info`是必须的。
+
+```txt
+//meta info
+type,ghost
+name,示例ghost
+uuid,（步骤3中生成的uuid）
+sakura.name,さくら
+kero.name,うにゅう
+craftman,作者名
+craftmanurl,https://example.com/
+languages,Simplified Chinese
+```
+
+编码使用`UTF8`。其他项目见[详细说明](#metainfo的descripttxt)。
+
+#### 5. 在ghost的descript.txt中写入url
+
+在`ghost/master/descript.txt`中，把步骤2的url写成`metainfo`项目。应用以此为线索找到网络上的metainfo文件夹，并计算uuid。
+
+```txt
+//...
+metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
+```
+
+#### 6. 包含在nar和网络更新中
+
+把`.ukagaka`包含在ghost的nar和网络更新中。它可能会被漏掉，所以请用下面的“打包前的确认”检查。
+
+#### 7.（使用GitHub的话）添加topic
+
+如果ghost在GitHub上有单独的项目，并且项目中设立了metainfo文件夹，我们推荐给项目添加`ukagaka-ghost` topic，以便一些web应用能够识别到你的ghost。这里说的是GitHub仓库的topic，与[标签](#标签)不同。
+
+#### 网络上没有存放位置的话
+
+即使省略步骤2、3、5，也可以把`.ukagaka`包含在ghost中。但由于没有url，uuid将由ghost的descript.txt中的`homeurl`生成（若也没有`homeurl`，则由名称生成）。
+
+### 打包前的确认
+
+如果ghost中带有`.ukagaka`，应用即使不联网也能读取ghost的信息。通过网络更新，它也会与其他文件一起保持最新。放入图片会让ghost的发布包变大，所以`preview`中的图片和`icon.png`请尽量做小。
+
+请确认`.ukagaka`没有被发布包或更新文件漏掉：
+
+- `.narignore`和`.updateignore`中，是否有排除`.ukagaka`的行？像`.*`这样把以`.`开头的名称一并排除的写法也算。
+- `developer_options.txt`的排除设置中，是否包含`.ukagaka`？
+- 如果使用`.narinclude`和`.updateinclude`，是否已把`.ukagaka`加进去？
+- 在Windows中，是否给`.ukagaka`设置了隐藏属性？SSP的“创建更新文件”不会把隐藏文件放进更新文件。
+- 创建nar和更新文件（`updates2.dau`）之后，其中是否包含`.ukagaka`的内容？
+
+这些设置文件的详细说明见[ukadoc的说明](https://ukatech.shillest.net/ukadoc-spec/descript_install.html#narignore-updateignore-narinclude-updateinclude)，ghost文件夹整体的结构见[ukadoc的“全体的构成”](https://ukatech.shillest.net/ukadoc-spec/manual_directory.html)（日文，另有机器翻译版）。
+
+## 详细说明
+
+### metainfo文件夹的内容
+
+```filetree
+.ukagaka
     ├── descript.txt
-    ├── /preview
+    ├── preview
     │   ├── sakura.png
     │   └── kero.png
     ├── icon.png
-    ├── /links
-    └── /infos
+    ├── links
+    └── infos
 ```
 
-或
+只有在文件夹搬迁时，才使用下面的形式：
 
 ```filetree
-/.ukagaka
+.ukagaka
     └── jump_to.txt
 ```
 
-#### 文件介绍  
+| 文件・文件夹 | 是否必须 | 作用 |
+|---|---|---|
+| `descript.txt` | 必须 | 写有ghost基础信息的文件 |
+| `preview` | 可省略 | 预览图文件夹 |
+| `icon.png` | 可省略 | ghost的图标图片 |
+| `links` | 可省略 | 存放相关链接的文件夹，可拓展 |
+| `infos` | 可省略 | 存放提供给应用的其他信息的文件夹，可拓展 |
+| `jump_to.txt` | 仅搬迁时 | 指向新metainfo文件夹的文件。只在当前文件夹废弃时使用。放在网络上的文件夹中，让应用能注意到搬迁 |
 
-- `descript.txt`：ghost的描述文件，用于在web应用中提供基础信息  
-- `preview`：ghost的预览图文件夹，用于在web应用中提供预览图（不强制要求）  
-- `icon.png`：ghost的图标文件，用于在web应用中提供图标（不强制要求）  
-- `links`：ghost的链接文件夹，用于在web应用中提供可拓展的相关链接信息（不强制要求）
-- `infos`：ghost的信息文件夹，用于在web应用中提供可拓展的其他信息（不强制要求）
-- `jump_to.txt`：元信息文件夹跳转文件，用于重定向到新的元信息文件夹（只在当前文件夹废弃时使用）  
+### metainfo的descript.txt
 
-#### 文件内容介绍
-
-##### `preview`
-
-在`preview`文件夹中，你可以存放任意数量的png文件，但是我们推荐你至少存放两个png文件，分别命名为`sakura.png`和`kero.png`  
-如果你想提供动态预览图，你可以将动态预览图存放在`preview`文件夹中，分别命名为`sakura.apng`和`kero.apng`  
-如果你的ghost有多个kero，你可以这样追加命名：`kero1.png`、`kero2.png`、`kero3.png`等等  
-
-对于web应用开发者来说，你需要注意的是整个`preview`文件夹的提供是可选的，其中的任何内容也都是可选的  
-
-##### `descript.txt`
-
-`descript.txt`文件的内容是强制要求的，它的内容应该是`UTF8`编码，并遵循这样的格式：  
+`descript.txt`文件是必须的，编码使用`UTF8`。
 
 ```txt
 //meta info
@@ -84,38 +219,50 @@ languages,Simplified Chinese	//,Japanese,English may be available in future
 tags,original,female,ほのぼの
 ```
 
-任何非`://`开头的`//`直至行尾都会被视为注释，不应被解析  
-`//meta info`作为开头是必须的  
-以下选项必须：  
-`type`：类型（以便日后标准拓展），必须为`ghost`  
-`name`：名称  
-`craftman`：制作者  
-`craftmanurl`：制作者链接  
-`uuid`：唯一标识符，详见[UUID标准](#uuid)  
-`languages`：ghost支持的自然语言，如有多个，用`,`分隔  
-当`type`为`ghost`时，以下选项必须：  
-`sakura.name`：使魔`\0`的名称  
-考虑到ghost不一定有使仆，所以`kero.name`可选（非必须）：  
-`kero.name`：使仆`\1`的名称（若有多个使仆，可以用`kero1.name`、`kero2.name`等等来区分）  
+书写规则如下：
 
-非必须：
-`has_terms`：是否有条款([`terms.txt`](https://ssp.shillest.net/ukadoc/manual/manual_directory.html))（0为否，1为是，不写默认0）  
-`icon`：图标链接（不写默认为metainfo文件夹中的`icon.png`（若文件存在））  
-`uuid_base`：用于防止uuid碰撞的uuid基础（详见[UUID标准](#uuid)）  
-`tags`：描述ghost特征的标签，如有多个，用`,`分隔（详见[标签](#标签)）  
+- 每行写一个项目，格式为`项目名,值`。
+- 文件的第一行必须是`//meta info`。
+- 任何非`://`开头的`//`直至行尾都会被视为注释，应用不应解析注释。
 
-##### `links`
+项目一览：
 
-在`links`文件夹中，你可以存放任意数量的txt文件来存放相关链接信息，标准中规定（但非必须）的文件有：
+| 项目 | 是否必须 | 含义 |
+|---|---|---|
+| `type` | 必须 | 类型（以便日后标准拓展），必须为`ghost` |
+| `name` | 必须 | ghost的名称 |
+| `craftman` | 必须 | 制作者 |
+| `craftmanurl` | 必须 | 制作者链接 |
+| `uuid` | 必须 | ghost的识别字符串，详见[uuid](#uuid) |
+| `languages` | 必须 | ghost支持的自然语言，如有多个，用`,`分隔 |
+| `sakura.name` | `type`为`ghost`时必须 | 使魔`\0`的名称 |
+| `kero.name` | 可省略 | 使仆`\1`的名称。考虑到ghost不一定有使仆，所以不是必须的。若有多个使仆，可以用`kero1.name`、`kero2.name`等等来区分 |
+| `has_terms` | 可省略 | 是否有条款（[`terms.txt`](https://ukatech.shillest.net/ukadoc-spec/manual_directory.html)）。0为否，1为是，不写默认0 |
+| `icon` | 可省略 | 图标链接。不写则默认为metainfo文件夹中的`icon.png`（若文件存在） |
+| `homeurl` | 可省略 | 与ghost的descript.txt中的`homeurl`含义相同的值 |
+| `uuid_base` | 可省略 | 为防止uuid碰撞，附加在url后面的字符串，详见[uuid](#uuid) |
+| `tags` | 可省略 | 描述ghost特征的标签，如有多个，用`,`分隔，详见[标签](#标签) |
 
-- `mirror_repo.txt`：若你的ghost的文件内容不在此仓库进行更新，你可以在此文件中写入你的镜像仓库链接  
-  链接应该是一个github仓库链接  
-- `nar_release_repo.txt`：若你的ghost的nar文件不在此仓库进行发布，你可以在此文件中写入你的nar发布仓库链接  
-  链接应该是一个github仓库链接
+### preview
 
-以上文件的内容可以是单个url配上多个空行结尾，如这样  
+`preview`文件夹中可以存放任意数量的图片。推荐按下面的方式命名：
 
-**nar_release_repo.txt**
+- 至少存放两张图片：使魔用的`sakura.png`和使仆用的`kero.png`。
+- 如果想提供动态预览图，请分别命名为`sakura.apng`和`kero.apng`。
+- 如果ghost有多个使仆，可以这样追加命名：`kero1.png`、`kero2.png`、`kero3.png`等等。
+
+致应用开发者：整个`preview`文件夹的提供是可选的，其中的任何内容也都是可选的。
+
+### links
+
+`links`文件夹中可以存放任意数量的txt文件，用来写相关链接信息。标准中规定的文件有以下两个，均非必须：
+
+- `mirror_repo.txt`：若ghost的文件内容不在此仓库进行更新，可以在此文件中写入镜像仓库链接。链接应该是一个GitHub仓库链接。
+- `nar_release_repo.txt`：若ghost的nar文件不在此仓库进行发布，可以在此文件中写入nar发布仓库的链接。链接应该是一个GitHub仓库链接。
+
+这些文件的内容可以是单个url，后面可以有任意数量的空行，如这样：
+
+`nar_release_repo.txt`
 
 ```txt
 https://github.com/Taromati2/package-factory
@@ -123,10 +270,9 @@ https://github.com/Taromati2/package-factory
 
 ```
 
-也可以是更为复杂的内容，带有更多的信息以及可选的注释  
-在这种情况下，以上文件的内容都应该是`UTF8`编码并且任何非`://`开头的`//`直至行尾都会被视为注释，不应被解析  
+也可以写入更多的信息以及注释。这种情况下，文件的编码使用`UTF8`，并且任何非`://`开头的`//`直至行尾都会被视为注释，应用不应解析。
 
-**nar_release_repo.txt**
+`nar_release_repo.txt`
 
 ```txt
 //a info file to tell the web app where to find the nar release repo
@@ -135,21 +281,17 @@ nar_file_name, Taromati2.nar  //the nar file name
 
 ```
 
-在这种情况下，`link`字段是必须的，而其他字段是可选的。  
-`nar_file_name`字段在`nar_release_repo.txt`中用于告知web应用应该将repo的release中的哪个nar文件视为ghost的nar文件，这在一个release中有多个nar文件的情况下非常有用  
+这种形式中，`link`是必须的，其他项目可省略。`nar_file_name`是`nar_release_repo.txt`中的项目，在一个release中有多个nar文件时，用来告知应用应该将哪个nar文件视为ghost的nar文件。
 
-其余的文件留给第三方进行标准拓展，日后不排除新增标准规定文件的可能性  
-推荐第三方拓展的文件若不是通用的，应该在文件名中加入web应用的名字或缩写，如`GCS_link.txt`
+其余的文件留给第三方进行标准拓展，日后不排除新增标准规定文件的可能性。对于不通用的第三方拓展文件，推荐在文件名中加入应用的名字或缩写，如`GCS_link.txt`。
 
-##### `infos`
+### infos
 
-在`infos`文件夹中，你可以存放任意数量的txt文件来存放web应用需要的相关信息  
+`infos`文件夹中可以存放任意数量的txt文件，用来写应用需要的相关信息。
 
 ## 标签
 
-你可以在metainfo的`descript.txt`的`tags`字段中写入描述ghost特征的标签  
-web应用可以用它来搜索、筛选和列出ghost  
-没有metainfo文件夹的ghost也可以在`ghost/descript.txt`中以`metainfo.tags`的形式写入（详见[在ghost/descript.txt中写入metainfo字段](#在ghostdescripttxt中写入metainfo字段)）  
+可以在metainfo的descript.txt的`tags`项目中写入描述ghost特征的标签。应用可以用它来搜索、筛选和列出ghost。
 
 ### 写法
 
@@ -157,37 +299,37 @@ web应用可以用它来搜索、筛选和列出ghost
 tags,original,female,r15,ミニゲーム,ほのぼの
 ```
 
-- 用`,`分隔各个标签。每个标签前后的空白会被忽略，空标签也会被忽略
-- 标签中不能包含`,`和`//`
-- 每个标签以32个字符以内、标签数量以20个以内为准。超出的部分应用可以忽略
-- 标签是作者的自我申报
+- 用`,`分隔各个标签。每个标签前后的空白会被忽略，空标签也会被忽略。
+- 标签中不能包含`,`和`//`。
+- 以每个标签32个字符以内、标签数量20个以内为准。超出的部分应用可以忽略。
+- 标签是作者的自我申报。
 
 ### 推荐标签
 
-常用的标签整理在[`recommended_tags.csv`](./recommended_tags.csv)中
+常用的标签整理在[`recommended_tags.csv`](./recommended_tags.csv)中。
 
-- `id`列是推荐标签的ID。`ja`、`zh`、`en`列是各语言的显示名称，`aliases`列是视为同一标签的别名（用`|`分隔）
-- `category`列是分类（`rating`：年龄分级，`warning`：内容提示，`origin`：出处，`character`：角色，`mood`：氛围与世界观，`feature`：功能，`status`：状态）
-- 推荐写ID，但也可以写显示名称或别名，应用会将它们视为同一标签
-- 也可以自由写入列表中没有的标签
-- 语言、角色人数、SHIORI种类等可以从其他字段或ghost文件得知的信息，不应写成标签
+- `id`列是推荐标签的ID。`ja`、`zh`、`en`列是各语言的显示名称，`aliases`列是视为同一标签的别名（用`|`分隔）。
+- `category`列是分类（`rating`：年龄分级，`warning`：内容提示，`origin`：出处，`character`：角色，`mood`：氛围与世界观，`feature`：功能，`status`：状态）。
+- 推荐写ID，但也可以写显示名称或别名，应用会将它们视为同一标签。
+- 也可以自由写入列表中没有的标签。
+- 语言、角色人数、SHIORI种类等可以从其他项目或ghost文件得知的信息，不应写成标签。
 
-年龄分级标签（`all-ages`、`r15`、`r18`）只写一个
+年龄分级标签（`all-ages`、`r15`、`r18`）只写一个。
 
-- 若写了多个，应用应采用最严格的那个
-- 若一个都没写，年龄分级为"未知"，应用不得将其视为全年龄
+- 若写了多个，应用应采用最严格的那个。
+- 若一个都没写，年龄分级为“未知”，应用不得将其视为全年龄。
 
-### web应用的规则
+应用比较标签时的规则，见[面向应用开发者](#标签的处理)。
 
-- 比较标签时，去除前后空白，以NFKC进行规范化，不区分英文字母大小写以及平假名与片假名。在此基础上，推荐标签的显示名称和别名应视为与其ID相同的标签
-- 推荐标签可以按照用户的语言显示对应的显示名称，其他标签按原样显示
-- 应用自行添加的标签（如管理员添加的标签）应与作者写入的标签区分显示
+## 在ghost的descript.txt中写入的项目
 
-## 通过ghost定向到metainfo文件夹  
+推荐ghost开发者在`ghost/master/descript.txt`中写入下面的项目。这样应用可以从ghost找到metainfo文件夹，也可以在不联网的情况下计算uuid。
 
-鼓励ghost开发者在`ghost/descript.txt`中写入`metainfo`字段并后附metainfo文件夹的url，以便特定应用可以通过ghost定向到metainfo文件夹
-也可在`ghost/descript.txt`中写入`githubrepo`字段并后附github项目的url，对于web应用来说两者效果相等且可同时存在  
-例子：
+| 项目 | 写入的内容 |
+|---|---|
+| `metainfo` | 网络上的metainfo文件夹的url。ghost有metainfo文件夹时写入 |
+| `githubrepo` | ghost的GitHub项目的url。与`metainfo`效果相同，也可以同时写入 |
+| `uuid_base` | 仅当在metainfo的descript.txt中写了`uuid_base`时，在这里写入相同的值 |
 
 ```txt
 //...
@@ -195,70 +337,98 @@ mousecursor.grip,./img/curs/hand_grip.cur
 //
 metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
 githubrepo,https://github.com/Taromati2/Taromati2
+uuid_base,（与metainfo的descript.txt中相同的值）
 ```
 
-没有metainfo的ghost可以通过这种方式追加metainfo和uuid
+- 只写了`githubrepo`的ghost，其metainfo文件夹会被视为位于项目默认分支的`.ukagaka`。
+- 没有metainfo的ghost也可以通过写入这些项目来追加metainfo和uuid。
+- ghost的descript.txt的字符编码和注释的处理，遵循ghost的descript.txt的规则（如`charset`）。
 
-### 在ghost/descript.txt中写入metainfo字段
+### 已废弃的写法
 
-metainfo的`descript.txt`中可以写的字段，也可以加上`metainfo.`前缀写在`ghost/descript.txt`中  
-ghost的`descript.txt`中原本没有的字段（如`tags`、`languages`、`uuid_base`）也可以这样写。没有metainfo文件夹的ghost也可以使用  
-例子：
+标准以前规定，metainfo的descript.txt中可以写的项目，也可以加上`metainfo.`前缀写在ghost的descript.txt中（如`metainfo.tags`、`metainfo.languages`、`metainfo.uuid_base`）。这种写法已废弃。只要把`.ukagaka`放进ghost里，就可以从metainfo的descript.txt中读取同样的信息。
 
-```txt
-//...
-metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
-metainfo.tags,original,female,ほのぼの
-metainfo.languages,Simplified Chinese
-```
-
-- 没有前缀的`metainfo`字段与以往相同，是metainfo文件夹的url，与以`metainfo.`开头的字段不同
-- 同一字段写在多处时，应用按以下顺序采用
-  1. metainfo文件夹的`descript.txt`中的`<字段名>`
-  2. `ghost/descript.txt`中的`metainfo.<字段名>`
-  3. `ghost/descript.txt`中的`<字段名>`（仅限`name`、`sakura.name`、`kero.name`、`craftman`、`craftmanurl`、`homeurl`等ghost的`descript.txt`中原本就有且含义相同的字段）
-- `icon`在ghost的`descript.txt`中是任务栏托盘图标文件，在metainfo中是图片链接，含义不同。不得用ghost的`icon`代替metainfo的`icon`，可以使用`metainfo.icon`
-- `ghost/descript.txt`的字符编码和注释的处理遵循ghost的`descript.txt`的规则（如`charset`）。请不要在值的中间写`//`
+- 请不要再新写。应用不必读取这些项目。
+- 请把`metainfo.uuid_base`改写为`uuid_base`。
 
 ## uuid
 
-考虑到同名ghost或同ghost的不同分支版本可能会存在，所以uuid是必须的  
-web应用可以通过uuid来区分实际上不同的同名ghost  
+考虑到同名ghost、或同一ghost的不同版本和不同分支可能会存在，所以uuid是必要的。应用可以通过uuid来区分实际上不同的同名ghost。
 
-考虑到uuid可能因为metainfo文件夹地址或homeurl的追加或变更而变化，同一个ghost可能有多个历史uuid。  
+uuid可能因为metainfo文件夹的url或homeurl的追加或变更而变化，所以同一个ghost可能有多个历史uuid。
 
-### uuid生成  
+### uuid的生成
 
-若你对uuid原理不关心，可以直接使用[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/)生成uuid。  
-生成UUID的方法：
+若你对uuid原理不关心，可以直接使用[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/)生成uuid。原理如下：
 
-1. 若ghost有metainfo文件夹，将其url作为`uuidvalue`  
-  若ghost没有metainfo文件夹，将其homeurl作为`uuidvalue`  
-  若ghost没有homeurl，将其名称作为`uuidvalue`  
-2. 若ghost有`uuid_base`字段，将其内容附加在现有的`uuidvalue`后  
-3. 将`uuidvalue`以`UTF8`编码并且末尾无换行，然后计算其md5哈希值，并对得到的二进制结果进行base64编码  
+```mermaid
+flowchart LR
+    A["确定uuidvalue"] --> B["若有uuid_base<br>则附加在后面"]
+    B --> C["以UTF8编码<br>并计算MD5"]
+    C --> D["base64编码"]
+    D --> E["uuid"]
+```
 
-如`https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/`所生成的uuid为`R5dVNluBvKjtQqjP0dAuoA==`  
+1. 确定`uuidvalue`。
+   - 若ghost有metainfo文件夹，将其url作为`uuidvalue`。
+   - 若ghost没有metainfo文件夹，将其homeurl作为`uuidvalue`。
+   - 若ghost也没有homeurl，将其名称作为`uuidvalue`。
+2. 若ghost有`uuid_base`，将其内容附加在`uuidvalue`后。
+3. 将`uuidvalue`以`UTF8`编码并且末尾无换行，然后计算其md5哈希值，并对得到的二进制结果进行base64编码。
 
-### uuid的本地完备性  
+如`https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/`所生成的uuid为`R5dVNluBvKjtQqjP0dAuoA==`。
 
-ghost应当自身携带足够的信息以使得应用可以在不联网的前提下计算出其uuid  
-为此，进行以下倡议：  
-若ghost有metainfo文件夹，应当在其`descript.txt`中记录其url  
-若ghost的metainfo有uuid_base字段，应当在其`descript.txt`中以`metainfo.uuid_base`的形式记录（应用也应接受旧写法`uuid_base`）  
+### 不联网计算uuid
 
-### uuid校验  
+ghost应当自身携带足够的信息，使应用可以在不联网的前提下计算出其uuid。为此：
 
-web应用应当在捕获到或接收到新的ghost时，对其uuid进行校验以检查信息合法性以避免任何混淆不同ghost的可能  
-对uuid的校验应当访问metainfo文件夹并检查是否有`jump_to.txt`文件，若有则应用需要更新此ghost的metainfo文件夹的url和其uuid  
-考虑到uuid可能因为metainfo文件夹地址的变更而变化，同一个ghost可能有多个历史uuid。  
-应用对应用的特定ghost相关请求和逻辑构建中不应使用uuid来区分ghost，而是应当包含metainfo文件夹的url，以便uuid校验可以以最新的信息为准  
-允许应用缓存ghost过去的uuid来实现快速ghost匹配，但应当在匹配失败时更新缓存内容  
-若校验失败，应用应当拒绝此ghost的相关注册  
+- 若ghost有metainfo文件夹，应当在ghost的descript.txt的`metainfo`中记录其url。
+- 若metainfo的descript.txt中有`uuid_base`，应当在ghost的descript.txt中也以`uuid_base`的形式记录。
 
-**重要：** 没有metainfo文件夹地址的ghost不应和同名的有metainfo文件夹地址的ghost定义为同一个ghost，直到其通过homeurl或metainfo字段指定了metainfo文件夹地址  
-向已存在的ghost追加uuid的方法详见[通过ghost定向到metainfo文件夹](#通过ghost定向到metainfo文件夹)  
+### 局限
 
-### 缺点
+uuid能保护已有homeurl的ghost不被混淆或顶替，但无法保护历史中没有homeurl的ghost不被顶替。
 
-uuid只能保护已有homeurl的ghost不被混淆或顶替，但无法保护历史中的无homeurl的ghost不被顶替  
+## 面向应用开发者
+
+这是写给开发读取metainfo的应用的人的规则汇总。
+
+### 读取哪个metainfo
+
+ghost内的`.ukagaka`，是与网络上的`.ukagaka`内容相同的副本。根据应用的种类，优先读取的一方不同。
+
+| 应用的种类 | 优先读取 | 另一方 |
+|---|---|---|
+| 在用户本地运行的应用（ghost管理工具等） | ghost内的`.ukagaka` | 网络上的`.ukagaka` |
+| web服务（ghost介绍网站等） | 网络上的`.ukagaka` | ghost内的`.ukagaka` |
+
+- 找不到优先读取的一方时，可以使用另一方。
+- 网络上的metainfo文件夹，可以通过ghost的descript.txt中的`metainfo`（或`githubrepo`）找到。只写了`githubrepo`时，视为metainfo文件夹位于项目默认分支的`.ukagaka`。
+- `jump_to.txt`只会放在网络上的metainfo文件夹中。
+- 整个`preview`文件夹的提供是可选的，其中的任何内容也都是可选的。
+
+### 项目的采用顺序
+
+同样内容的项目写在多处时，按以下顺序采用：
+
+1. metainfo的descript.txt中的`<项目名>`
+2. ghost的descript.txt中的`<项目名>`（仅限`name`、`sakura.name`、`kero.name`、`craftman`、`craftmanurl`、`homeurl`等ghost的descript.txt中原本就有且含义相同的项目）
+
+`icon`的含义不同：在ghost的descript.txt中是任务栏托盘图标文件，在metainfo中是图片链接。不得用ghost的`icon`代替metainfo的`icon`。
+
+### 标签的处理
+
+- 比较标签时，去除前后空白，以NFKC进行规范化，不区分英文字母大小写以及平假名与片假名。在此基础上，推荐标签的显示名称和别名应视为与其ID相同的标签。
+- 推荐标签可以按照用户的语言显示对应的显示名称，其他标签按原样显示。
+- 应用自行添加的标签（如管理员添加的标签）应与作者写入的标签区分显示。
+
+### uuid校验
+
+- 应用应当在捕获到或接收到新的ghost时，对其uuid进行校验以检查信息合法性，避免任何混淆不同ghost的可能。
+- 校验时，访问网络上的metainfo文件夹并检查是否有`jump_to.txt`文件。若有，则应用需要更新此ghost的metainfo文件夹的url和其uuid。
+- 考虑到uuid可能因为metainfo文件夹地址的变更而变化，同一个ghost可能有多个历史uuid。
+- 应用在构建与特定ghost相关的请求和逻辑时，不应使用uuid来区分ghost，而是应当包含metainfo文件夹的url，以便uuid校验可以以最新的信息为准。
+- 允许应用缓存ghost过去的uuid来实现快速匹配，但应当在匹配失败时更新缓存内容。
+- 若校验失败，应用应当拒绝此ghost的相关注册。
+
+**重要：** 没有metainfo文件夹地址的ghost，不应和同名的有metainfo文件夹地址的ghost视为同一个ghost，直到其通过homeurl或`metainfo`项目指定了metainfo文件夹地址。向已存在的ghost追加uuid的方法，详见[在ghost的descript.txt中写入的项目](#在ghost的descripttxt中写入的项目)。

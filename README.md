@@ -1,5 +1,6 @@
 [![English](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/United-Kingdom.png)](./README_EN.md)
-[![中文](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/China.png)](./README_CN.md)
+[![简体中文](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/China.png)](./README_CN.md)
+[![繁體中文](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/Taiwan.png)](./README_TW.md)
 [![日本語](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/Japan.png)](./README.md)
 
 ________
@@ -8,71 +9,199 @@ ________
 
 ## metainfoとは？
 
-metainfoは伺かを記述するための拡張可能な標準規格で、Webアプリケーションに必要な基本情報を含みます。  
+metainfoはゴーストの「名刺」にあたる情報を、決まった形でまとめて書いておくための標準です。ゴーストの名前、作者、紹介用の画像、特徴を表すタグなどを入れます。ゴーストを紹介するWebサイトや、手元のゴーストを管理するツール（この文書では「アプリ」と呼びます）が、これを読んでゴーストの情報を正しく扱えるようになります。
 
-## なぜ metainfo を使うのか？
+metainfoの実体は `.ukagaka` という名前のフォルダ（以下「metainfoフォルダ」）です。中には情報を書いた `descript.txt` と、必要に応じて画像などのファイルを入れます。
 
-[ゴーストキャプターさくら](http://buynowforsale.shillest.net/ghosts/)(GCS)を例に考えてみましょう。
-現在のGCSでゴーストのプレビュー画像をカスタマイズするには、ユーザーが使うことのないapngファイルを1つか2つ、`shell/master` に置かなければなりません。  
-これではプロジェクトのレイアウトが乱れるうえ、用途の違うファイルが混ざるので、プロジェクトの保守がしにくくなります。  
-また、現在のGCSが提供するリンク先は作者のホームページだけで、自由に設定することができません。  
-metainfoはこれらの問題を解決するために作られました。  
+metainfoフォルダは次の2か所に同じ内容で置くことを推奨します。
 
-## metainfoの構造  
+- ゴーストの配布物（NAR）とネットワーク更新に含めて、ゴーストの中に置く
+- GitHubなどのネット上にも置く
 
-### 保管場所  
+```mermaid
+flowchart LR
+    A["ゴーストの作者"] -->|"作る"| B[".ukagaka フォルダ"]
+    B -->|"NARとネットワーク更新に含める"| C["ゴーストの中の .ukagaka"]
+    B -->|"GitHubなどに置く"| D["ネット上の .ukagaka"]
+    C -->|"読む"| E["手元で動くアプリ<br>（ゴースト管理ツールなど）"]
+    D -->|"読む"| F["Webサービス<br>（ゴースト紹介サイトなど）"]
+```
 
-metainfoフォルダーは、ローカルのゴーストフォルダーの中ではなく、クラウドストレージのディレクトリに置くことをおすすめします。そうすれば常に最新の状態を保つことができ、ユーザーのローカルのストレージも占有しません。  
-ゴーストがgithub上に独立したプロジェクトを持っている場合は、プロジェクトのデフォルトブランチのルートにmetainfoフォルダを置くことを推奨します。  
-例えば `https://github.com/Taromati2/Taromati2` の場合、標準ではmetainfo フォルダを `https://github.com/Taromati2/Taromati2/tree/master/.ukagaka` に置きます (ここで `master` はデフォルトのブランチです)  
+## なぜmetainfoを使うのか？
 
-### GitHub トピック  
+[ゴーストキャプターさくら](http://buynowforsale.shillest.net/ghosts/)（GCS）を例に考えてみましょう。現在のGCSでゴーストの紹介画像を自分で決めるには、ユーザーが使うことのないapngファイルを1つか2つ、`shell/master` に置かなければなりません。これではプロジェクトの中身が乱れるうえ、用途の違うファイルが混ざるので、保守がしにくくなります。また、GCSが用意するリンク先は作者のホームページだけで、自由に設定できません。
 
-ゴーストがgithub上に独立したプロジェクトを持ち、metainfoフォルダも置いているなら、一部のウェブアプリケーションがゴーストを見つけられるように、プロジェクトに `ukagaka-ghost` トピックを付けることをお勧めします。  
-（これは GitHub のリポジトリに付けるトピックの話で、下の [タグ](#タグ) とは別のものです。）  
+metainfoはこれらの問題を解決するために作られました。
 
-### ファイル構成  
+## この文書の読み方
+
+| あなたは | 読むところ |
+|---|---|
+| ゴーストの作者で、タグだけ書きたい | [タグだけ書きたい方へ](#タグだけ書きたい方へ) |
+| ゴーストの作者で、まず使ってみたい | [かんたんガイド](#かんたんガイド) |
+| ファイルや項目の書き方を詳しく知りたい | [書き方の詳細](#書き方の詳細) |
+| UUIDとは何かを知りたい | [UUID](#uuid) |
+| metainfoを読むアプリを作っている | [アプリ開発者向け](#アプリ開発者向け) |
+
+### 用語
+
+- ゴーストのdescript.txt: ゴーストのフォルダにある `ghost/master/descript.txt` です。ゴーストの設定を書くファイルです。
+- metainfoのdescript.txt: `.ukagaka/descript.txt` です。名前は同じですが、ゴーストのdescript.txtとは別のファイルです。この文書では最後まで、2つを呼び分けます。
+- URL: ネット上の住所です。
+- UUID: ゴーストを見分けるための識別用の文字列です。
+- NAR: ゴーストを配布するときにまとめるファイルです。
+- ネットワーク更新: ネット上のファイルを使って、導入済みのゴーストを最新にする仕組みです。
+
+## タグだけ書きたい方へ
+
+タグを書くだけなら、必要なのは `.ukagaka/descript.txt` の1ファイルだけです。画像や、ネット上の置き場所はなくてもかまいません。
+
+1. ゴーストのフォルダの直下に `.ukagaka` フォルダを作り、その中に `descript.txt` を作ります。
+2. 次のように書きます。`tags` の行がタグで、ほかの行は必須の項目です。
+
+   ```txt
+   //meta info
+   type,ghost
+   name,サンプルゴースト
+   uuid,（手順3で作ったUUID）
+   sakura.name,さくら
+   kero.name,うにゅう
+   craftman,作者名
+   craftmanurl,https://example.com/
+   languages,Japanese
+   tags,original,female,r15,ほのぼの
+   ```
+
+3. [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) の最初の欄に、ゴーストのdescript.txtの `homeurl` を入れてUUIDを作り、`uuid` の行に書きます。`homeurl` がなければ、ゴーストの名前を入れます。
+4. `.ukagaka` を、ゴーストのNARとネットワーク更新に含めます。含まれているかは[同梱するときの確認](#同梱するときの確認)で確かめます。
+
+推奨タグは、アプリによっては利用者の言語に合わせた表示名で表示されます。タグの書き方と推奨タグは[タグ](#タグ)にあります。年齢区分のタグ（`all-ages`、`r15`、`r18`）は1つだけ書きます。
+
+あとからネット上の置き場所を決めてmetainfoフォルダのURLを使うようになると、UUIDが変わります。そのときは[かんたんガイド](#かんたんガイド)の手順に沿って、UUIDを作り直してください。
+
+## かんたんガイド
+
+ゴーストの作者がmetainfoを用意して配布するまでの流れです。
+
+### できあがりの形
 
 ```filetree
-/.ukagaka
+(ゴーストのフォルダ)
+    ├── ghost
+    ├── shell
+    └── .ukagaka               ← これを新しく作る
+        ├── descript.txt
+        ├── preview
+        │   ├── sakura.png
+        │   └── kero.png
+        └── icon.png
+```
+
+`preview` と `icon.png` はなくてもかまいません。必要なのは `descript.txt` だけです。
+
+### 手順
+
+#### 1. `.ukagaka` を作る
+
+ゴーストのフォルダの直下（`ghost` や `shell` と同じ階層）に、`.ukagaka` というフォルダを作ります。
+
+#### 2. ネット上の置き場所を決める
+
+GitHubにゴーストのプロジェクトがあるなら、プロジェクトのデフォルトブランチのルートに、同じ `.ukagaka` フォルダを置きます。例えば `https://github.com/Taromati2/Taromati2` の場合は `https://github.com/Taromati2/Taromati2/tree/master/.ukagaka` です（`master` がデフォルトブランチのとき）。GitHubを使わない場合は、クラウドストレージのフォルダでもかまいません。
+
+この置き場所のURLが、metainfoフォルダのURLになります。GitHubの場合は `https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/` の形で書きます。末尾の `/` を含めて1文字でも違えば別のURLになり、UUIDも変わります。
+
+#### 3. UUIDを作る
+
+[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) に手順2のURLを入れると、UUIDができます。しくみは[UUID](#uuid)の節にあります。
+
+#### 4. metainfoのdescript.txtを書く
+
+`.ukagaka/descript.txt` を次のように書きます。必須の項目だけの最小の例です。1行目の `//meta info` は必須です。
+
+```txt
+//meta info
+type,ghost
+name,サンプルゴースト
+uuid,（手順3で作ったUUID）
+sakura.name,さくら
+kero.name,うにゅう
+craftman,作者名
+craftmanurl,https://example.com/
+languages,Japanese
+```
+
+文字コードは `UTF8` にします。ほかの項目は[書き方の詳細](#metainfoのdescripttxt)にあります。
+
+#### 5. ゴーストのdescript.txtにURLを書く
+
+`ghost/master/descript.txt` に、手順2のURLを `metainfo` 項目として書きます。アプリはこれを手がかりにして、ネット上のmetainfoフォルダにたどり着き、UUIDも計算します。
+
+```txt
+//...
+metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
+```
+
+#### 6. NARとネットワーク更新に含める
+
+`.ukagaka` を、ゴーストのNARとネットワーク更新に含めます。含まれていないことがあるので、次の「同梱するときの確認」で確かめてください。
+
+#### 7. （GitHubを使う場合）トピックを付ける
+
+GitHubに独立したプロジェクトがあり、metainfoフォルダも置いているなら、一部のWebアプリがゴーストを見つけられるように、プロジェクトに `ukagaka-ghost` トピックを付けることをお勧めします。これはGitHubのリポジトリに付けるトピックのことで、[タグ](#タグ)とは別のものです。
+
+#### ネット上に置き場所がない場合
+
+手順2・3・5を省いても、`.ukagaka` をゴーストに含められます。ただしURLがないので、UUIDはゴーストのdescript.txtの `homeurl` から作ります（`homeurl` もなければ名前から作ります）。
+
+### 同梱するときの確認
+
+`.ukagaka` をゴーストの中に入れておくと、アプリがネットにつながなくてもゴーストの情報を読めます。ネットワーク更新でも、ほかのファイルと一緒に最新になります。画像を入れるとゴーストの配布物が大きくなるので、`preview` の画像と `icon.png` はなるべく小さくしてください。
+
+`.ukagaka` が配布物や更新ファイルから漏れないよう、次を確かめてください。
+
+- `.narignore` と `.updateignore` に、`.ukagaka` を除外する行がないか。`.*` のように、`.` で始まる名前をまとめて除外するパターンも対象です。
+- `developer_options.txt` の除外設定に、`.ukagaka` が入っていないか。
+- `.narinclude` と `.updateinclude` を使っているなら、`.ukagaka` を書き足したか。
+- Windowsで `.ukagaka` に隠し属性を付けていないか。SSPの「更新ファイル作成」は隠しファイルを更新ファイルに入れません。
+- NARと更新ファイル（`updates2.dau`）を作ったあとで、`.ukagaka` の中身が入っているか。
+
+これらの設定ファイルの詳細は[ukadocの説明](https://ukatech.shillest.net/ukadoc-spec/descript_install.html#narignore-updateignore-narinclude-updateinclude)に、ゴーストのフォルダ全体の構成は[ukadocの「全体の構成」](https://ukatech.shillest.net/ukadoc-spec/manual_directory.html)にあります。
+
+## 書き方の詳細
+
+### metainfoフォルダの中身
+
+```filetree
+.ukagaka
     ├── descript.txt
-    ├── /preview
+    ├── preview
     │   ├── sakura.png
     │   └── kero.png
     ├── icon.png
-    ├── /links
-    └── /infos
+    ├── links
+    └── infos
 ```
 
-または
+フォルダを移したときだけ、次の形にします。
 
 ```filetree
-/.ukagaka
+.ukagaka
     └── jump_to.txt
 ```
 
-#### ファイルの説明  
+| ファイル・フォルダ | 必須か | 役割 |
+|---|---|---|
+| `descript.txt` | 必須 | ゴーストの基本情報を書いたファイル |
+| `preview` | 省略できる | 紹介用の画像のフォルダ |
+| `icon.png` | 省略できる | ゴーストのアイコン画像 |
+| `links` | 省略できる | 関連リンクを書くフォルダ。拡張できる |
+| `infos` | 省略できる | アプリ向けの追加の情報を書くフォルダ。拡張できる |
+| `jump_to.txt` | 移転のときだけ | 新しいmetainfoフォルダへ案内するファイル。今のフォルダを使わなくなったときにだけ使う。ネット上のフォルダに置いて、アプリが移転に気づけるようにする |
 
-- `descript.txt`: ゴーストの説明ファイルです。ウェブアプリケーションに基本情報を提供します。 
-- `preview`: ゴーストのプレビューのフォルダです。ウェブアプリケーションにプレビュー画像を提供します (必須ではありません)  
-- `icon.png`: ゴーストのアイコンファイルです。ウェブアプリケーションにアイコンを提供します (必須ではありません)  
-- `links`: ゴーストのリンクのフォルダです。ウェブアプリケーションに、拡張できる関連リンクの情報を提供します（必須ではありません）。
-- `infos`: ゴーストの情報のフォルダです。ウェブアプリケーションに、拡張できる追加の情報を提供します (必須ではありません)
-- `jump_to.txt`: 新しいmetainfoフォルダへ移動させるためのファイルです（今のフォルダを使わなくなった場合にだけ使います）。  
+### metainfoのdescript.txt
 
-#### 各ファイルの内容
-
-##### `preview`
-
-`preview`フォルダにはpngファイルをいくつでも置けますが、少なくとも2つのpngファイル（`sakura.png` と `kero.png`）を置くことを推奨します。  
-動くプレビューを提供したい場合は、`preview` フォルダに `sakura.apng` と `kero.apng` という名前で保存しておくとよいでしょう。  
-ゴーストに複数の相方がいる場合は、`kero1.png`, `kero2.png`, `kero3.png` のように名前を付けて追加できます。  
-
-Webアプリケーションの開発者は、`preview`フォルダそのものも、その中のファイルも、なくてもよいものであることに注意してください。  
-
-##### `descript.txt`
-
-`descript.txt` は必須のファイルで、`UTF8` でエンコードし、次の形式に従わなければなりません。  
+`descript.txt` は必須のファイルです。文字コードは `UTF8` にします。
 
 ```txt
 //meta info
@@ -90,38 +219,50 @@ languages,Simplified Chinese	//,Japanese,English may be available in future
 tags,original,female,ほのぼの
 ```
 
-`://` の一部ではない `//` から行末まではコメントとして扱い、解析しません。  
-ファイルの先頭には `//meta info` が必要です。  
-次の項目は必須です。  
-`type`: 種類 (今後の標準の拡張に備えたもの)、`ghost` でなければならない  
-`name`: 名前  
-`craftman`: 製作者  
-`craftmanurl`: 製作者へのリンク  
-`uuid`: 一意な識別子、詳しくは [UUID規格](#uuid) を参照  
-`languages`: ゴーストが対応する言語。複数ある場合は `,` で区切る。  
-`type` が `ghost` である場合は、次の項目も必須です。  
-`sakura.name`: メインキャラ（`\0`）の名前  
-ゴーストに相方がいるとは限らないので、`kero.name`は省略できます（必須ではありません）。  
-`kero.name`: 相方（`\1`）の名前 (相方が複数いる場合は `kero1.name`, `kero2.name` などで区別できる)  
+書き方の決まりは次のとおりです。
 
-次の項目は省略できます。  
-`has_terms`: 利用規約([`terms.txt`](https://ssp.shillest.net/ukadoc/manual/manual_directory.html))があるかどうか (ない場合は 0、ある場合は 1、書かれていない場合は 0)  
-`icon`: アイコンのリンク (書かれていない場合は、metainfo フォルダにある `icon.png` (ファイルがある場合))  
-`uuid_base`: uuidの衝突を防ぐためのuuidベース (詳細は [UUID標準](#uuid) を参照)  
-`tags`: ゴーストの特徴を表すタグ。複数ある場合は `,` で区切る (詳細は [タグ](#タグ) を参照)  
+- 1行に1項目、`項目名,値` の形で書きます。
+- ファイルの先頭の行は `//meta info` にします。必須です。
+- `://` の一部ではない `//` から行末まではコメントとして扱います。アプリはコメントを読み取るべきではありません。
 
-##### `links`
+項目の一覧です。
 
-`links`フォルダには、関連するリンクの情報を書いたtxtファイルをいくつでも置くことができます。標準では次のファイルを定めています（どれも必須ではありません）。
+| 項目 | 必須か | 意味 |
+|---|---|---|
+| `type` | 必須 | 種類。今後の標準の拡張に備えた項目で、`ghost` でなければならない |
+| `name` | 必須 | ゴーストの名前 |
+| `craftman` | 必須 | 制作者 |
+| `craftmanurl` | 必須 | 制作者へのリンク |
+| `uuid` | 必須 | ゴーストの識別用の文字列。詳しくは[UUID](#uuid)を参照 |
+| `languages` | 必須 | ゴーストが対応する言語。複数あるときは `,` で区切る |
+| `sakura.name` | `type` が `ghost` のとき必須 | メインキャラ（`\0`）の名前 |
+| `kero.name` | 省略できる | 相方（`\1`）の名前。相方がいないゴーストもあるので、必須ではない。相方が複数いるときは `kero1.name`、`kero2.name` のように書いて区別する |
+| `has_terms` | 省略できる | 利用規約（[`terms.txt`](https://ukatech.shillest.net/ukadoc-spec/manual_directory.html)）があるか。ないときは `0`、あるときは `1`。書かなければ `0` |
+| `icon` | 省略できる | アイコン画像のリンク。書かなければ、metainfoフォルダの `icon.png`（ファイルがあるとき）を使う |
+| `homeurl` | 省略できる | ゴーストのdescript.txtの `homeurl` と同じ意味の値 |
+| `uuid_base` | 省略できる | UUIDが重ならないよう、URLの後ろに足す文字列。詳しくは[UUID](#uuid)を参照 |
+| `tags` | 省略できる | ゴーストの特徴を表すタグ。複数あるときは `,` で区切る。詳しくは[タグ](#タグ)を参照 |
 
-- `mirror_repo.txt`: ゴーストのファイルをこのリポジトリで更新していない場合は、ミラーリポジトリへのリンクをこのファイルに書くことができます。 
-  リンクは github リポジトリのリンクである必要があります。  
-- `nar_release_repo.txt`: ゴーストのnarファイルをこのリポジトリでリリースしていない場合は、narをリリースしているリポジトリへのリンクをこのファイルに書くことができます。  
-  リンクは github リポジトリのリンクである必要があります。
+### preview
 
-これらのファイルには、次のようにURLを1つだけ書くことができます（末尾に空行がいくつあってもかまいません）。  
+`preview` フォルダには画像を何枚でも置けます。次のように名前を付けることを推奨します。
 
-**nar_release_repo.txt**
+- 少なくとも、メインキャラの `sakura.png` と相方の `kero.png` の2枚を置きます。
+- 動くプレビューを提供したいときは、`sakura.apng` と `kero.apng` の名前で置きます。
+- 相方が複数いるときは、`kero1.png`、`kero2.png`、`kero3.png` のように名前を付けて足します。
+
+アプリの開発者の方へ。`preview` フォルダそのものも、その中のファイルも、なくてよいものです。
+
+### links
+
+`links` フォルダには関連するリンクの情報を書いたtxtファイルをいくつでも置けます。標準では次の2つのファイルを定めています。どちらも必須ではありません。
+
+- `mirror_repo.txt`: ゴーストのファイルをこのリポジトリで更新していないときに、ミラーリポジトリへのリンクを書きます。リンクはGitHubのリポジトリのリンクにします。
+- `nar_release_repo.txt`: ゴーストのNARをこのリポジトリでリリースしていないときに、NARをリリースしているリポジトリへのリンクを書きます。リンクはGitHubのリポジトリのリンクにします。
+
+これらのファイルには次のようにURLを1つだけ書けます。末尾に空行がいくつあってもかまいません。
+
+`nar_release_repo.txt`
 
 ```txt
 https://github.com/Taromati2/package-factory
@@ -129,10 +270,9 @@ https://github.com/Taromati2/package-factory
 
 ```
 
-もっと多くの情報やコメントを含む、複雑な内容にすることもできます。  
-この場合、ファイルは `UTF8` でエンコードすべきです。また、`://` の一部ではない `//` から行末まではコメントとみなし、解析すべきではありません。  
+もっと多くの情報やコメントを書くこともできます。その場合、ファイルの文字コードは `UTF8` にします。`://` の一部ではない `//` から行末まではコメントとして扱い、アプリは読み取るべきではありません。
 
-**nar_release_repo.txt**
+`nar_release_repo.txt`
 
 ```txt
 //a info file to tell the web app where to find the nar release repo
@@ -141,21 +281,17 @@ nar_file_name, Taromati2.nar  //the nar file name
 
 ```
 
-この場合、`link` フィールドは必須で、ほかのフィールドは省略できます。  
-`nar_file_name` フィールドは `nar_release_repo.txt` で使います。リポジトリのリリースにあるnarファイルのうち、どれをゴーストの nar ファイルとみなすかをウェブアプリケーションに伝えます。  
+この形のときは `link` が必須で、ほかの項目は省略できます。`nar_file_name` は `nar_release_repo.txt` で使う項目です。リポジトリのリリースにNARが複数あるときに、どれをゴーストのNARとみなすかをアプリに伝えます。
 
-ほかのファイルはサードパーティによる拡張に任せます。今後、この標準で新しいファイルを定める可能性もあります。  
-汎用ではないサードパーティの拡張では、ファイル名にウェブアプリケーションの名前か略称を含めるべきです（例：`GCS_link.txt`）。
+ほかのファイルは第三者による拡張に任せます。今後、この標準で新しいファイルを定める可能性もあります。汎用ではない第三者の拡張では、ファイル名にアプリの名前か略称を含めることを推奨します（例: `GCS_link.txt`）。
 
-##### `infos`
+### infos
 
-`infos`フォルダには、Webアプリケーション向けの関連情報を書いたtxtファイルを、必要なだけ置くことができます。 
+`infos` フォルダにはアプリ向けの関連情報を書いたtxtファイルを必要なだけ置けます。
 
 ## タグ
 
-metainfo の `descript.txt` の `tags` 項目に、ゴーストの特徴を表すタグを書くことができます。  
-ウェブアプリケーションはこれをゴーストの検索・絞り込み・一覧表示に使うことができます。  
-metainfo フォルダを持たないゴーストも、`ghost/descript.txt` に `metainfo.tags` として書くことができます（[ghost/descript.txt に metainfo の項目を書く](#ghostdescripttxt-に-metainfo-の項目を書く) を参照）。  
+metainfoのdescript.txtの `tags` 項目に、ゴーストの特徴を表すタグを書けます。アプリはこれを、ゴーストの検索、絞り込み、一覧表示に使えます。
 
 ### 書き方
 
@@ -163,37 +299,37 @@ metainfo フォルダを持たないゴーストも、`ghost/descript.txt` に `
 tags,original,female,r15,ミニゲーム,ほのぼの
 ```
 
-- タグを `,` で区切って並べます。各タグの前後の空白は無視され、空のタグも無視されます。
+- タグを `,` で区切って並べます。各タグの前後の空白は無視し、空のタグも無視します。
 - タグに `,` と `//` を含めることはできません。
-- 1つのタグは32文字まで、タグの数は20個までを目安とします。アプリケーションはこれを超えた分を無視してかまいません。
+- 1つのタグは32文字まで、タグの数は20個までを目安にします。アプリはこれを超えた分を無視してかまいません。
 - タグは作者の自己申告です。
 
 ### 推奨タグ
 
-よく使われそうなタグを [`recommended_tags.csv`](./recommended_tags.csv) にまとめています。  
+よく使われそうなタグを [`recommended_tags.csv`](./recommended_tags.csv) にまとめています。
 
-- `id` 列が推奨タグのIDです。`ja`・`zh`・`en` 列は各言語での表示名、`aliases` 列は同じタグとみなす別名（`|` 区切り）です。
+- `id` 列が推奨タグのIDです。`ja`、`zh`、`en` 列は各言語での表示名で、`aliases` 列は同じタグとみなす別名（`|` 区切り）です。
 - `category` 列は分類です（`rating`: 年齢区分、`warning`: 注意書き、`origin`: 出自、`character`: キャラクター、`mood`: 雰囲気・世界観、`feature`: 機能、`status`: 状態）。
-- タグにはIDを書くことを推奨しますが、表示名や別名で書いてもかまいません。アプリケーションはそれらを同じタグとして扱います。
-- 一覧にないタグも自由に書くことができます。
-- 言語・キャラクターの人数・SHIORI の種類のように、ほかの項目やゴーストのファイルからわかることはタグにしません。
+- タグにはIDを書くことを推奨します。表示名や別名で書いてもかまいません。アプリはそれらを同じタグとして扱います。
+- 一覧にないタグも自由に書けます。
+- 言語、キャラクターの人数、SHIORIの種類のように、ほかの項目やゴーストのファイルからわかることはタグにしません。
 
-年齢区分のタグ（`all-ages`、`r15`、`r18`）は1つだけ書きます。  
+年齢区分のタグ（`all-ages`、`r15`、`r18`）は1つだけ書きます。
 
-- 複数書かれていた場合、アプリケーションはいちばん厳しいものを採用します。
-- どれも書かれていない場合、年齢区分は「不明」です。アプリケーションはこれを全年齢向けとみなしてはいけません。
+- 複数書かれていたときは、アプリはいちばん厳しいものを採用します。
+- どれも書かれていないときは、年齢区分は「不明」です。アプリはこれを全年齢向けとみなしてはいけません。
 
-### ウェブアプリケーション向けの規則
+アプリがタグを比べるときの規則は、[アプリ開発者向け](#タグの扱い)にあります。
 
-- タグを比較するときは、前後の空白を除き、NFKC で正規化し、英字の大文字・小文字とひらがな・カタカナを区別しません。そのうえで、推奨タグの表示名と別名は、そのIDと同じタグとして扱います。
-- 推奨タグは利用者の言語に合わせた表示名で表示してかまいません。それ以外のタグは書かれたとおりに表示します。
-- アプリケーションが独自に付けるタグ（管理者が付けるタグなど）は、作者が書いたタグと区別して表示すべきです。
+## ゴーストのdescript.txtに書く項目
 
-## ghost経由でmetainfoフォルダに誘導する  
+ゴーストの開発者には `ghost/master/descript.txt` に次の項目を書くことを推奨します。アプリがゴーストからmetainfoフォルダにたどり着けるようになり、ネットにつながなくてもUUIDを計算できます。
 
-ゴーストの開発者には、`ghost/descript.txt` に `metainfo` フィールドを書き、続けてmetainfoフォルダのURLを書くことを推奨します。そうすれば、特定のアプリケーションがゴーストからmetainfoフォルダにたどり着けます。  
-`ghost/descript.txt` に `githubrepo` フィールドを書き、続けて github プロジェクトの url を書いても同じ効果があり、両方を同時に書くこともできます。  
-例
+| 項目 | 書く内容 |
+|---|---|
+| `metainfo` | ネット上のmetainfoフォルダのURL。ゴーストがmetainfoフォルダを持つときに書く |
+| `githubrepo` | ゴーストのGitHubプロジェクトのURL。`metainfo` と同じ効果があり、両方を同時に書いてもよい |
+| `uuid_base` | metainfoのdescript.txtに `uuid_base` を書いたときだけ、同じ値を書く |
 
 ```txt
 //...
@@ -201,70 +337,98 @@ mousecursor.grip,./img/curs/hand_grip.cur
 //
 metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
 githubrepo,https://github.com/Taromati2/Taromati2
+uuid_base,（metainfoのdescript.txtと同じ値）
 ```
 
-metainfoを持たないゴーストは、この方法でmetainfoとuuidを追加できます。
+- `githubrepo` だけが書かれているゴーストは、metainfoフォルダがプロジェクトのデフォルトブランチの `.ukagaka` にあるものとして扱われます。
+- metainfoを持たないゴーストも、この項目を書けばmetainfoとUUIDを追加できます。
+- ゴーストのdescript.txtの文字コードとコメントの扱いは、ゴーストのdescript.txtの規則（`charset` など）に従います。
 
-### ghost/descript.txt に metainfo の項目を書く
+### 廃止した書き方
 
-metainfo の `descript.txt` に書ける項目は、`ghost/descript.txt` にも頭に `metainfo.` を付けて書くことができます。  
-ゴーストの `descript.txt` にもとからない項目（`tags`、`languages`、`uuid_base` など）も書けます。metainfo フォルダを持たないゴーストでも使えます。  
-例
+以前はmetainfoのdescript.txtに書ける項目をゴーストのdescript.txtにも、頭に `metainfo.` を付けて書けるとしていました（`metainfo.tags`、`metainfo.languages`、`metainfo.uuid_base` など）。この書き方は廃止しました。`.ukagaka` をゴーストの中に置けば、同じ情報をmetainfoのdescript.txtから読めるためです。
 
-```txt
-//...
-metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
-metainfo.tags,original,female,ほのぼの
-metainfo.languages,Simplified Chinese
+- 新しく書かないでください。アプリはこれらの項目を読まなくてかまいません。
+- `metainfo.uuid_base` は `uuid_base` に書き直してください。
+
+## UUID
+
+同じ名前のゴーストが複数あったり、同じゴーストに別のバージョンや別のブランチがあったりするため、UUIDが必要です。アプリはUUIDを使って、名前が同じでも実際には別のゴーストを見分けられます。
+
+UUIDはmetainfoフォルダのURLやhomeurlを追加・変更すると変わることがあります。そのため、1つのゴーストが過去のUUIDを複数持つことがあります。
+
+### UUIDの作り方
+
+しくみに興味がなければ、[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) でUUIDを作れます。しくみは次のとおりです。
+
+```mermaid
+flowchart LR
+    A["uuidvalue を決める"] --> B["uuid_base があれば<br>後ろに足す"]
+    B --> C["UTF8 にして<br>MD5 を求める"]
+    C --> D["base64 にする"]
+    D --> E["UUID"]
 ```
 
-- プレフィクスのない `metainfo` 項目は、これまでどおり metainfo フォルダの URL です。`metainfo.` で始まる項目とは別のものです。
-- 同じ項目が複数の場所に書かれている場合、アプリケーションは次の順に採用します。
-  1. metainfo フォルダの `descript.txt` の `<項目名>`
-  2. `ghost/descript.txt` の `metainfo.<項目名>`
-  3. `ghost/descript.txt` の `<項目名>`（`name`、`sakura.name`、`kero.name`、`craftman`、`craftmanurl`、`homeurl` のように、ゴーストの `descript.txt` に同じ意味の項目がもとからあるものに限る）
-- `icon` は、ゴーストの `descript.txt` ではタスクトレイアイコンのファイル、metainfo では画像のリンクで、意味が違います。ゴーストの `icon` を metainfo の `icon` の代わりに使ってはいけません。`metainfo.icon` は使えます。
-- `ghost/descript.txt` の文字コードとコメントの扱いは、ゴーストの `descript.txt` の規則（`charset` など）に従います。値の途中に `//` を書かないでください。
+1. `uuidvalue` を決めます。
+   - ゴーストがmetainfoフォルダを持つときは、そのURLを `uuidvalue` にします。
+   - metainfoフォルダを持たないときは、ゴーストのhomeurlを `uuidvalue` にします。
+   - homeurlも持たないときは、ゴーストの名前を `uuidvalue` にします。
+2. ゴーストが `uuid_base` を持つときは、その内容を `uuidvalue` の後ろに付け足します。
+3. `uuidvalue` を、末尾に改行を付けずに `UTF8` にします。MD5でハッシュ値を求め、結果のバイナリをbase64にします。
 
-## uuid
+例えば `https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/` から作ったUUIDは `R5dVNluBvKjtQqjP0dAuoA==` です。
 
-同じゴーストに別のバージョンや別のブランチが存在しうるため、uuidが必要です。  
-ウェブアプリケーションはuuidを使って、名前が同じでも実際には異なるバージョンを区別することができます。  
+### ネットにつながずにUUIDを計算する
 
-UUIDはmetainfoフォルダのアドレスやhomeurlを追加・変更すると変わることがあるため、1つのゴーストが過去のUUIDを複数持つことがあります。  
+ゴーストは、アプリがネットにつながなくてもUUIDを計算できるだけの情報を、自分で持つべきです。そのために次のようにします。
 
-### UUIDの生成
-
-UUIDを生成する仕組みに興味がなければ、[uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/)でUUIDを直接生成することができます。  
-UUIDは次の手順で生成します。  
-
-1. ゴーストがmetainfoフォルダを持っている場合は、そのURLを`uuidvalue`として使います。  
-  ゴーストがmetainfoフォルダを持っていない場合は、そのhomeurlを`uuidvalue`として使います。  
-  ゴーストがhomeurlを持っていない場合は、その名前を`uuidvalue`として使います。  
-2. ゴーストが`uuid_base`フィールドを持っている場合は、その内容を`uuidvalue`の後ろに付け足します。  
-3. `uuidvalue`を末尾に改行を付けずに`UTF8`でエンコードし、MD5でハッシュ値を求め、その結果をbase64でエンコードします。  
-
-例えば、`https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/`から生成されるUUIDは`R5dVNluBvKjtQqjP0dAuoA==`です。  
-
-### ローカルでのUUIDの計算
-
-ゴーストは、アプリケーションがネットワークに接続しなくてもUUIDを計算できるだけの情報を持つべきです。  
-そのために、次のようにします。  
-ゴーストがmetainfoフォルダを持っている場合は、そのURLを`descript.txt`に記録します。  
-ゴーストのmetainfoに`uuid_base`フィールドがある場合は、それを`descript.txt`に`metainfo.uuid_base`として記録します（アプリケーションは、以前の書き方である`uuid_base`も受け付けるべきです）。  
-
-### UUIDの検証
-
-アプリケーションは、新しいゴーストをキャプチャまたは受信したときに、そのゴーストのUUIDを検証して情報が正しいかを確かめ、別のゴーストと混同しないようにすべきです。  
-UUIDの検証では、metainfoフォルダにアクセスし、`jump_to.txt`ファイルがあるかどうかを確認します。ファイルがあれば、アプリケーションはそのゴーストのmetainfoフォルダのURLとUUIDを更新する必要があります。  
-metainfoフォルダのアドレスが変わるとUUIDも変わることがあるため、1つのゴーストが過去のUUIDを複数持つことがあります。  
-アプリケーションは、ゴーストに関するリクエストや処理を組み立てるときに、UUIDでゴーストを区別すべきではありません。代わりにmetainfoフォルダのURLを含め、UUIDの検証が最新の情報に基づいて行われるようにすべきです。  
-アプリケーションは、ゴーストの過去のUUIDをキャッシュして高速に照合してかまいませんが、照合に失敗したときはキャッシュを更新すべきです。  
-UUIDの検証に失敗した場合、アプリケーションはそのゴーストの登録を拒否すべきです。  
-
-**重要：** metainfoフォルダのアドレスを持たないゴーストは、homeurlまたはmetainfoフィールドでmetainfoフォルダのアドレスを指定するまで、同じ名前でmetainfoフォルダのアドレスを持つゴーストと同じゴーストとみなすべきではありません。  
-既存のゴーストにUUIDを追加する方法については、[ghost経由でmetainfoフォルダに誘導する](#ghost経由でmetainfoフォルダに誘導する)を参照してください。  
+- ゴーストがmetainfoフォルダを持つときは、そのURLをゴーストのdescript.txtの `metainfo` に書きます。
+- metainfoのdescript.txtに `uuid_base` があるときは、ゴーストのdescript.txtにも `uuid_base` として書きます。
 
 ### 制限事項
 
-UUIDはhomeurlを持つゴーストを混同やすり替えから守りますが、過去にhomeurlを持っていなかったゴーストをすり替えから守ることはできません。  
+UUIDが守れるのは、homeurlを持つゴーストが別のゴーストと混同されたり、すり替えられたりすることです。過去にhomeurlを持っていなかったゴーストは、すり替えから守れません。
+
+## アプリ開発者向け
+
+metainfoを読むアプリを作る方に向けた、規則のまとめです。
+
+### どのmetainfoを読むか
+
+ゴーストの中の `.ukagaka` はネット上の `.ukagaka` と同じ内容の写しです。アプリの種類によって、先に読むほうを使い分けます。
+
+| アプリの種類 | 先に読む | もう一方 |
+|---|---|---|
+| 手元で動くアプリ（ゴースト管理ツールなど） | ゴーストの中の `.ukagaka` | ネット上の `.ukagaka` |
+| Webサービス（ゴースト紹介サイトなど） | ネット上の `.ukagaka` | ゴーストの中の `.ukagaka` |
+
+- 先に読むほうが見つからないときは、もう一方を使ってかまいません。
+- ネット上のmetainfoフォルダはゴーストのdescript.txtの `metainfo`（または `githubrepo`）からたどれます。`githubrepo` だけが書かれているときは、プロジェクトのデフォルトブランチの `.ukagaka` にあるものとして扱います。
+- `jump_to.txt` は、ネット上のmetainfoフォルダにだけ置かれます。
+- `preview` フォルダそのものも、その中のファイルも、なくてよいものです。
+
+### 項目の採用順
+
+同じ内容の項目が複数の場所に書かれているときは、次の順に採用します。
+
+1. metainfoのdescript.txtの `<項目名>`
+2. ゴーストのdescript.txtの `<項目名>`（`name`、`sakura.name`、`kero.name`、`craftman`、`craftmanurl`、`homeurl` のように、ゴーストのdescript.txtに同じ意味の項目がもとからあるものに限る）
+
+`icon` は意味が違います。ゴーストのdescript.txtではタスクトレイアイコンのファイルで、metainfoでは画像のリンクです。ゴーストの `icon` を、metainfoの `icon` の代わりに使ってはいけません。
+
+### タグの扱い
+
+- タグを比べるときは、前後の空白を除き、NFKCで正規化し、英字の大文字・小文字とひらがな・カタカナを区別しません。そのうえで、推奨タグの表示名と別名は、そのIDと同じタグとして扱います。
+- 推奨タグは利用者の言語に合わせた表示名で表示してかまいません。それ以外のタグは書かれたとおりに表示します。
+- アプリが独自に付けるタグ（管理者が付けるタグなど）は、作者が書いたタグと区別して表示すべきです。
+
+### UUIDの検証
+
+- アプリは新しいゴーストをキャプチャまたは受信したときに、そのゴーストのUUIDを検証して情報が正しいかを確かめ、別のゴーストと混同しないようにすべきです。
+- 検証ではネット上のmetainfoフォルダにアクセスして `jump_to.txt` があるかどうかを確認します。ファイルがあれば、アプリはそのゴーストのmetainfoフォルダのURLとUUIDを更新する必要があります。
+- metainfoフォルダのアドレスが変わるとUUIDも変わることがあるため、1つのゴーストが過去のUUIDを複数持つことがあります。
+- アプリはゴーストに関するリクエストや処理を組み立てるときに、UUIDでゴーストを区別すべきではありません。代わりにmetainfoフォルダのURLを含めて、UUIDの検証が最新の情報に基づいて行われるようにすべきです。
+- アプリはゴーストの過去のUUIDをキャッシュして高速に照合してかまいません。照合に失敗したときは、キャッシュを更新すべきです。
+- UUIDの検証に失敗したときは、アプリはそのゴーストの登録を拒否すべきです。
+
+**重要:** metainfoフォルダのアドレスを持たないゴーストは、homeurlまたは `metainfo` 項目でmetainfoフォルダのアドレスを指定するまで、同じ名前でmetainfoフォルダのアドレスを持つゴーストと同じゴーストとみなすべきではありません。既存のゴーストにUUIDを追加する方法は、[ゴーストのdescript.txtに書く項目](#ゴーストのdescripttxtに書く項目)を参照してください。

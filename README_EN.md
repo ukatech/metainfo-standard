@@ -1,72 +1,207 @@
+[![English](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/United-Kingdom.png)](./README_EN.md)
+[![简体中文](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/China.png)](./README_CN.md)
+[![繁體中文](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/Taiwan.png)](./README_TW.md)
+[![日本語](https://raw.githubusercontent.com/gosquared/flags/master/flags/flags/shiny/48/Japan.png)](./README.md)
+
+________
+
 # Use the metainfo standard with Ukagaka
 
 ## What is metainfo?
 
-metainfo is an extensible standard for describing ukagaka. It contains the basic information that web applications need.
+metainfo is a standard for writing down the "business card" information of a ghost in a fixed format. It holds the ghost's name, author, preview images, tags that describe its features, and so on. Web sites that introduce ghosts and tools that manage the ghosts on your computer (this document calls them "apps") can read it and handle the ghost's information correctly.
+
+metainfo itself is a folder named `.ukagaka` (called the "metainfo folder" below). It contains a `descript.txt` with the information, and other files such as images if needed.
+
+We recommend placing the same metainfo folder in two places:
+
+- Inside the ghost itself, by including it in the ghost's distribution (the NAR) and in its network update
+- Online, on GitHub or a similar service
+
+```mermaid
+flowchart LR
+    A["Ghost author"] -->|"creates"| B[".ukagaka folder"]
+    B -->|"include in NAR and network update"| C[".ukagaka inside the ghost"]
+    B -->|"publish on GitHub etc."| D[".ukagaka online"]
+    C -->|"read by"| E["Apps on the user's PC<br>(ghost managers, etc.)"]
+    D -->|"read by"| F["Web services<br>(ghost introduction sites, etc.)"]
+```
 
 ## Why use metainfo?
 
-Take GCS ([Ghost Captor Sakura](http://buynowforsale.shillest.net/ghosts/)) as an example.  
-Consider the information structure that the current version of GCS requires. To customize the preview image of your ghost in GCS, you need to put one or two apng files in `shell/master` that users will never use.  
-This not only clutters the project layout, but also mixes files with different purposes, which makes the project harder to maintain.  
-Also, the link provided by the current version of GCS can only point to the author's home page and cannot be customized.  
+Take GCS ([Ghost Captor Sakura](http://buynowforsale.shillest.net/ghosts/)) as an example. To choose the preview image of your ghost in the current GCS, you have to put one or two apng files in `shell/master` that users will never use. This clutters the project and mixes files with different purposes, which makes the project harder to maintain. Also, the link that GCS provides can only point to the author's home page, and you cannot change it.
+
 metainfo was created to solve these problems.
 
-## Structure of metainfo
+## How to read this document
 
-### Storage location
+| You are | Read |
+|---|---|
+| A ghost author who only wants to write tags | [For those who only want to write tags](#for-those-who-only-want-to-write-tags) |
+| A ghost author who wants to try metainfo | [Quick guide](#quick-guide) |
+| Looking for the details of files and fields | [Detailed reference](#detailed-reference) |
+| Wondering what a UUID is | [UUID](#uuid) |
+| Building an app that reads metainfo | [For application developers](#for-application-developers) |
 
-We recommend storing the metainfo folder in a cloud storage directory outside the local ghost folder, so that it stays up to date and does not take up the user's local storage space.  
-If your ghost has its own project on github, we recommend storing the metainfo folder in the root of the default branch of the project.  
-For example, in `https://github.com/Taromati2/Taromati2`, the metainfo folder should be stored in `https://github.com/Taromati2/Taromati2/tree/master/.ukagaka` according to the standard (where `master` is the default branch).
+### Terms
 
-### GitHub topic
+- The ghost's descript.txt: `ghost/master/descript.txt` in the ghost folder. The file where the ghost writes its settings.
+- The metainfo descript.txt: `.ukagaka/descript.txt`. It has the same name but is a different file from the ghost's descript.txt. This document keeps the two apart to the end.
+- URL: An address on the internet.
+- UUID: An identifying string used to tell ghosts apart.
+- NAR: The file in which a ghost is packaged for distribution.
+- Network update: A mechanism that uses files on the internet to bring an installed ghost up to date.
 
-If your ghost has its own project on GitHub and a metainfo folder, we recommend adding the `ukagaka-ghost` topic to the project so that some web applications can recognize your ghost.  
-(This is about the topic attached to a GitHub repository, and is different from the [tags](#tags) below.)
+## For those who only want to write tags
 
-### File structure
+To write tags, all you need is one file: `.ukagaka/descript.txt`. Images and an online location are not required.
+
+1. Create a `.ukagaka` folder directly inside the ghost folder, and create `descript.txt` in it.
+2. Write it as follows. The `tags` line holds the tags, and the other lines are required fields.
+
+   ```txt
+   //meta info
+   type,ghost
+   name,Sample Ghost
+   uuid,(the UUID made in step 3)
+   sakura.name,Sakura
+   kero.name,Unyuu
+   craftman,Author name
+   craftmanurl,https://example.com/
+   languages,English
+   tags,original,female,r15,ほのぼの
+   ```
+
+3. Enter the `homeurl` from the ghost's descript.txt in the first box of [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) to make the UUID, and write it on the `uuid` line. If there is no `homeurl`, enter the ghost's name.
+4. Include `.ukagaka` in the ghost's NAR and network update. See [Checks before bundling](#checks-before-bundling) to confirm that it is included.
+
+If you write recommended tags, apps may display them with the name in the user's language. How to write tags and the recommended tags are in [Tags](#tags). Write only one age rating tag (`all-ages`, `r15` or `r18`).
+
+If you later decide on an online location and start using the URL of the metainfo folder, the UUID changes. In that case, follow the steps in the [Quick guide](#quick-guide) and make the UUID again.
+
+## Quick guide
+
+This is the flow for a ghost author to prepare metainfo and distribute it.
+
+### What you will end up with
 
 ```filetree
-/.ukagaka
+(ghost folder)
+    ├── ghost
+    ├── shell
+    └── .ukagaka               ← create this
+        ├── descript.txt
+        ├── preview
+        │   ├── sakura.png
+        │   └── kero.png
+        └── icon.png
+```
+
+`preview` and `icon.png` are optional. Only `descript.txt` is required.
+
+### Steps
+
+#### 1. Create `.ukagaka`
+
+Create a folder named `.ukagaka` directly inside the ghost folder (at the same level as `ghost` and `shell`).
+
+#### 2. Decide where to put it online
+
+If your ghost has a project on GitHub, put the same `.ukagaka` folder in the root of the project's default branch. For example, for `https://github.com/Taromati2/Taromati2` it is `https://github.com/Taromati2/Taromati2/tree/master/.ukagaka` (when `master` is the default branch). If you do not use GitHub, a cloud storage folder is also fine.
+
+The URL of this location becomes the URL of the metainfo folder. On GitHub, write it in the form `https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/`. If even one character differs, including the trailing `/`, it is treated as a different URL and the UUID changes.
+
+#### 3. Make the UUID
+
+Enter the URL from step 2 into [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) to get the UUID. How it works is explained in the [UUID](#uuid) section.
+
+#### 4. Write the metainfo descript.txt
+
+Write `.ukagaka/descript.txt` as follows. This is a minimal example with only the required fields. The first line, `//meta info`, is required.
+
+```txt
+//meta info
+type,ghost
+name,Sample Ghost
+uuid,(the UUID made in step 3)
+sakura.name,Sakura
+kero.name,Unyuu
+craftman,Author name
+craftmanurl,https://example.com/
+languages,English
+```
+
+Use `UTF8` as the encoding. The other fields are described in the [detailed reference](#metainfo-descripttxt).
+
+#### 5. Write the URL in the ghost's descript.txt
+
+In `ghost/master/descript.txt`, write the URL from step 2 as the `metainfo` field. Apps use it to find the metainfo folder online and to compute the UUID.
+
+```txt
+//...
+metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
+```
+
+#### 6. Include it in the NAR and the network update
+
+Include `.ukagaka` in the ghost's NAR and network update. It may be left out, so confirm it with "Checks before bundling" below.
+
+#### 7. (If you use GitHub) Add the topic
+
+If your ghost has its own project on GitHub and the project holds the metainfo folder, we recommend adding the `ukagaka-ghost` topic to the project so that some web apps can find your ghost. This is the topic attached to a GitHub repository, and is different from the [tags](#tags).
+
+#### If there is no online location
+
+You can still include `.ukagaka` in the ghost without steps 2, 3 and 5. Since there is no URL, the UUID is made from the `homeurl` in the ghost's descript.txt (or from the name if there is no `homeurl` either).
+
+### Checks before bundling
+
+If `.ukagaka` is inside the ghost, apps can read the ghost's information even without a network connection. It also stays up to date through the network update, together with the other files. Images make the ghost's distribution larger, so keep the images in `preview` and `icon.png` as small as you can.
+
+Make sure `.ukagaka` is not left out of the distribution or the update files:
+
+- Do `.narignore` and `.updateignore` contain a line that excludes `.ukagaka`? A pattern that excludes every name starting with `.`, such as `.*`, counts too.
+- Does the exclusion setting in `developer_options.txt` include `.ukagaka`?
+- If you use `.narinclude` and `.updateinclude`, have you added `.ukagaka` to them?
+- Have you set the hidden attribute on `.ukagaka` in Windows? SSP's "create update files" does not put hidden files in the update files.
+- After creating the NAR and the update file (`updates2.dau`), does it contain the contents of `.ukagaka`?
+
+Details of these settings files are in [the ukadoc description](https://ukatech.shillest.net/ukadoc-spec/descript_install.html#narignore-updateignore-narinclude-updateinclude), and the structure of the whole ghost folder is in [ukadoc's "Overall structure"](https://ukatech.shillest.net/ukadoc-spec/manual_directory.html) (in Japanese, with machine-translated versions).
+
+## Detailed reference
+
+### Contents of the metainfo folder
+
+```filetree
+.ukagaka
     ├── descript.txt
-    ├── /preview
+    ├── preview
     │   ├── sakura.png
     │   └── kero.png
     ├── icon.png
-    ├── /links
-    └── /infos
+    ├── links
+    └── infos
 ```
 
-or
+Only when the folder has moved, use this form:
 
 ```filetree
-/.ukagaka
+.ukagaka
     └── jump_to.txt
 ```
 
-#### File descriptions  
+| File / folder | Required? | Purpose |
+|---|---|---|
+| `descript.txt` | Required | The file holding the ghost's basic information |
+| `preview` | Optional | Folder of preview images |
+| `icon.png` | Optional | The ghost's icon image |
+| `links` | Optional | Folder for related links. Extensible |
+| `infos` | Optional | Folder for additional information for apps. Extensible |
+| `jump_to.txt` | Only when moved | A file that points to the new metainfo folder. Use it only when the current folder is no longer in use. Place it in the online folder so that apps can notice the move |
 
-- `descript.txt`: The ghost's description file, used to provide basic information to web applications  
-- `preview`: The ghost's preview folder, used to provide preview images to web applications (optional)  
-- `icon.png`: The ghost's icon file, used to provide an icon to web applications (optional)  
-- `links`: The ghost's links folder, used to provide extensible related link information to web applications (optional)  
-- `infos`: The ghost's information folder, used to provide extensible additional information to web applications (optional)  
-- `jump_to.txt`: A file that redirects to a new metainfo folder (used only when the current folder is no longer in use)
+### metainfo descript.txt
 
-#### File contents
-
-##### `preview`
-
-You can store any number of png files in the `preview` folder, but we recommend that you store at least two png files, named `sakura.png` and `kero.png` respectively.  
-If you want to provide animated previews, you can store them in the `preview` folder as `sakura.apng` and `kero.apng` respectively.  
-If your ghost has more than one kero, you can add files named like this: `kero1.png`, `kero2.png`, `kero3.png`, etc.
-
-Web application developers should note that the entire `preview` folder is optional, and so is everything in it.
-
-##### `descript.txt`
-
-The `descript.txt` file is mandatory. It should be `UTF8` encoded and follow this format.
+`descript.txt` is a mandatory file. Use `UTF8` as the encoding.
 
 ```txt
 //meta info
@@ -84,43 +219,50 @@ languages,Simplified Chinese	//,Japanese,English may be available in future
 tags,original,female,ほのぼの
 ```
 
-Anything from a `//` that is not part of `://` to the end of the line is treated as a comment and should not be parsed.  
-The file must begin with `//meta info`.
+The rules for writing it are as follows.
 
-The following fields are required:
+- Write one field per line, in the form `field,value`.
+- The first line of the file must be `//meta info`. It is required.
+- Anything from a `//` that is not part of `://` to the end of the line is treated as a comment. Apps should not parse comments.
 
-`type`: Type, must be `ghost` (Included for later expansion of the standard)  
-`name`: Name  
-`craftman`: Author  
-`craftmanurl`: Link to the author  
-`uuid`: Unique identifier, see [UUID standard](#uuid) for details  
-`languages`: The natural languages supported by ghost, separated by `,` if there are more than one  
+The list of fields:
 
-When `type` is `ghost`, the following fields are also required:
+| Field | Required? | Meaning |
+|---|---|---|
+| `type` | Required | Type. Included for later expansion of the standard. Must be `ghost` |
+| `name` | Required | Name of the ghost |
+| `craftman` | Required | Author |
+| `craftmanurl` | Required | Link to the author |
+| `uuid` | Required | Identifying string of the ghost. See [UUID](#uuid) |
+| `languages` | Required | Natural languages the ghost supports. Separate with `,` if there are several |
+| `sakura.name` | Required when `type` is `ghost` | Name of the main character (`\0`) |
+| `kero.name` | Optional | Name of the companion character (`\1`). Not required, since some ghosts have no companion. If there are several, write `kero1.name`, `kero2.name`, etc. to tell them apart |
+| `has_terms` | Optional | Whether there are terms of use ([`terms.txt`](https://ukatech.shillest.net/ukadoc-spec/manual_directory.html)). `0` for no, `1` for yes. `0` if not written |
+| `icon` | Optional | Link to the icon image. If not written, `icon.png` in the metainfo folder is used (if the file exists) |
+| `homeurl` | Optional | A value with the same meaning as `homeurl` in the ghost's descript.txt |
+| `uuid_base` | Optional | A string added after the URL so that UUIDs do not collide. See [UUID](#uuid) |
+| `tags` | Optional | Tags describing the ghost. Separate with `,` if there are several. See [Tags](#tags) |
 
-`sakura.name`: The name of the sakura character `\0`.  
-`kero.name` is optional, since not all ghosts have companion characters.  
-`kero.name`: The name of the kero character `\1` (if there are multiple keros, they can be distinguished with `kero1.name`, `kero2.name`, etc.)  
+### preview
 
-The following fields are optional:
+You can put any number of images in the `preview` folder. We recommend naming them as follows.
 
-`has_terms`: Whether or not there are terms of use ([`terms.txt`](https://ssp.shillest.net/ukadoc/manual/manual_directory.html)) (0 for no, 1 for yes; default is 0 if not specified)  
-`icon`: Icon link (If not specified, defaults to `icon.png` in the metainfo folder (if the file exists))  
-`uuid_base`: uuid base for preventing uuid collisions (see [UUID standard](#uuid) for details)  
-`tags`: Tags describing the ghost, separated by `,` if there are more than one (see [Tags](#tags) for details)
+- Put at least two images: `sakura.png` for the main character and `kero.png` for the companion.
+- To provide animated previews, use the names `sakura.apng` and `kero.apng`.
+- If the ghost has more than one companion, add files named `kero1.png`, `kero2.png`, `kero3.png`, etc.
 
-##### `links`
+A note for app developers: the `preview` folder itself is optional, and so is everything in it.
 
-In the `links` folder you can store as many txt files as you like to hold related link information. The standard defines the following files (none of them is required):
+### links
 
-- `mirror_repo.txt`: If the contents of your ghost files are not updated in this repository, you can write a link to your mirror repository in this file.  
-  The link should be a github repository link.  
-- `nar_release_repo.txt`: If your ghost's nar files are not released in this repository, you can write a link to your nar release repository in this file.  
-  The link should be a github repository link.
+In the `links` folder you can put any number of txt files that hold related link information. The standard defines the following two files. Neither is required.
 
-Each of the above files can contain just a single URL, optionally followed by blank lines, like this:  
+- `mirror_repo.txt`: If the contents of your ghost files are not updated in this repository, write a link to the mirror repository here. The link should be a GitHub repository link.
+- `nar_release_repo.txt`: If your ghost's NAR is not released in this repository, write a link to the repository that releases the NAR here. The link should be a GitHub repository link.
 
-**nar_release_repo.txt**
+These files can hold just a single URL, like this. Any number of blank lines may follow it.
+
+`nar_release_repo.txt`
 
 ```txt
 https://github.com/Taromati2/package-factory
@@ -128,10 +270,9 @@ https://github.com/Taromati2/package-factory
 
 ```
 
-It can also be more complex, with more information and comments.  
-In this case, the file should be `UTF8` encoded, and anything from a `//` that is not part of `://` to the end of the line is considered a comment and should not be parsed.  
+You can also write more information and comments. In that case, use `UTF8` as the encoding of the file. Anything from a `//` that is not part of `://` to the end of the line is treated as a comment, and apps should not parse it.
 
-**nar_release_repo.txt**
+`nar_release_repo.txt`
 
 ```txt
 //a info file to tell the web app where to find the nar release repo
@@ -140,21 +281,17 @@ nar_file_name, Taromati2.nar  //the nar file name
 
 ```
 
-In this case, the `link` field is required and the other fields are optional.  
-The `nar_file_name` field is used in `nar_release_repo.txt` to tell the web application which nar file in the release of the repo should be considered as the ghost's nar file, which is useful when a release has more than one nar file.  
+In this form, `link` is required and the other fields are optional. `nar_file_name` is a field of `nar_release_repo.txt`. When a release of the repository has more than one NAR, it tells the app which one to treat as the ghost's NAR.
 
-Other files are left to third parties to define as extensions. New files may also be added to the standard in the future.  
-Third-party extension files that are not general-purpose should include the name or abbreviation of the web application in the file name, e.g. `GCS_link.txt`.
+Other files are left to third parties to define as extensions. New files may also be added to the standard in the future. For third-party extensions that are not general-purpose, we recommend including the name or abbreviation of the app in the file name (e.g. `GCS_link.txt`).
 
-##### `infos`
+### infos
 
-In the `infos` folder you can store as many txt files as you need to hold information for web applications.  
+In the `infos` folder you can put as many txt files as you need to hold information for apps.
 
 ## Tags
 
-You can write tags describing your ghost in the `tags` field of the metainfo `descript.txt`.  
-Web applications can use them to search, filter and list ghosts.  
-A ghost without a metainfo folder can also write them as `metainfo.tags` in `ghost/descript.txt` (see [Writing metainfo fields in ghost/descript.txt](#writing-metainfo-fields-in-ghostdescripttxt)).  
+You can write tags that describe your ghost in the `tags` field of the metainfo descript.txt. Apps can use them to search, filter and list ghosts.
 
 ### Format
 
@@ -164,7 +301,7 @@ tags,original,female,r15,ミニゲーム,ほのぼの
 
 - Separate tags with `,`. Whitespace around each tag is ignored, and so are empty tags.
 - A tag cannot contain `,` or `//`.
-- As a guideline, a tag should be at most 32 characters long, and there should be at most 20 tags. Applications may ignore anything beyond that.
+- As a guideline, a tag should be at most 32 characters long, and there should be at most 20 tags. Apps may ignore anything beyond that.
 - Tags are declared by the author.
 
 ### Recommended tags
@@ -173,26 +310,26 @@ Commonly useful tags are listed in [`recommended_tags.csv`](./recommended_tags.c
 
 - The `id` column is the ID of the recommended tag. The `ja`, `zh` and `en` columns are its display names in each language, and the `aliases` column lists other names treated as the same tag (separated by `|`).
 - The `category` column is its category (`rating`: age rating, `warning`: content warning, `origin`: origin, `character`: characters, `mood`: mood and setting, `feature`: features, `status`: status).
-- Writing the ID is recommended, but you may write a display name or an alias instead. Applications treat them as the same tag.
+- We recommend writing the ID, but you may write a display name or an alias instead. Apps treat them as the same tag.
 - You may freely write tags that are not in the list.
 - Do not use tags for things that other fields or the ghost's files already tell, such as languages, the number of characters, or the type of SHIORI.
 
 Write only one age rating tag (`all-ages`, `r15` or `r18`).
 
-- If more than one is written, applications use the strictest one.
-- If none is written, the age rating is "unknown". Applications must not treat it as all ages.
+- If more than one is written, apps use the strictest one.
+- If none is written, the age rating is "unknown". Apps must not treat it as all ages.
 
-### Rules for web applications
+The rules that apps follow when comparing tags are in [For application developers](#handling-tags).
 
-- When comparing tags, strip surrounding whitespace, normalize with NFKC, and ignore the difference between upper and lower case letters and between hiragana and katakana. Then treat the display names and aliases of a recommended tag as the same tag as its ID.
-- Recommended tags may be shown with the display name in the user's language. Other tags are shown as written.
-- Tags that an application adds by itself (such as tags added by administrators) should be shown separately from the tags written by the author.
+## Fields to write in the ghost descript.txt
 
-## Directing to the metainfo folder via ghost
+We recommend that ghost developers write the following fields in `ghost/master/descript.txt`. They let apps get from the ghost to the metainfo folder, and compute the UUID without a network connection.
 
-Ghost developers are encouraged to write a `metainfo` field in `ghost/descript.txt` followed by the url to the metainfo folder so that specific applications can find the metainfo folder from the ghost.  
-You can also write the `githubrepo` field in `ghost/descript.txt` followed by the url of the github project, which has the same effect for web applications. Both fields can be written together.  
-Example:
+| Field | What to write |
+|---|---|
+| `metainfo` | The URL of the online metainfo folder. Write it when the ghost has a metainfo folder |
+| `githubrepo` | The URL of the ghost's GitHub project. It has the same effect as `metainfo`, and both may be written together |
+| `uuid_base` | Only if you wrote `uuid_base` in the metainfo descript.txt, write the same value here |
 
 ```txt
 //...
@@ -200,68 +337,98 @@ mousecursor.grip,./img/curs/hand_grip.cur
 //
 metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
 githubrepo,https://github.com/Taromati2/Taromati2
+uuid_base,(the same value as in the metainfo descript.txt)
 ```
 
-A ghost without metainfo can add metainfo and a uuid in this way.
+- A ghost with only `githubrepo` is treated as having its metainfo folder in `.ukagaka` on the project's default branch.
+- A ghost without metainfo can also add metainfo and a UUID by writing these fields.
+- The encoding and comments of the ghost's descript.txt follow the rules of the ghost's descript.txt (such as `charset`).
 
-### Writing metainfo fields in ghost/descript.txt
+### Deprecated way of writing
 
-Any field that can be written in the metainfo `descript.txt` can also be written in `ghost/descript.txt` with the prefix `metainfo.`.  
-This includes fields that the ghost's `descript.txt` does not have (such as `tags`, `languages` and `uuid_base`). It can be used even by a ghost without a metainfo folder.  
-Example:
+The standard used to say that fields of the metainfo descript.txt could also be written in the ghost's descript.txt with the prefix `metainfo.` (such as `metainfo.tags`, `metainfo.languages` and `metainfo.uuid_base`). This way of writing is deprecated. If `.ukagaka` is placed inside the ghost, the same information can be read from the metainfo descript.txt.
 
-```txt
-//...
-metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
-metainfo.tags,original,female,ほのぼの
-metainfo.languages,Simplified Chinese
+- Do not write them anew. Apps do not have to read these fields.
+- Rewrite `metainfo.uuid_base` as `uuid_base`.
+
+## UUID
+
+A UUID is necessary because several ghosts may share a name, and the same ghost may have different versions or branches. Apps can use the UUID to tell apart ghosts that have the same name but are actually different.
+
+A UUID may change when the URL of the metainfo folder or the homeurl is added or modified. For that reason, a single ghost may have multiple historical UUIDs.
+
+### How to make a UUID
+
+If you are not interested in how it works, you can make a UUID with [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/). This is how it works:
+
+```mermaid
+flowchart LR
+    A["Decide uuidvalue"] --> B["Append uuid_base<br>if there is one"]
+    B --> C["Encode as UTF8<br>and take the MD5"]
+    C --> D["base64"]
+    D --> E["UUID"]
 ```
 
-- The `metainfo` field without a prefix is the URL of the metainfo folder, as before. It is different from the fields starting with `metainfo.`.
-- If the same field is written in more than one place, applications use the first one found in this order:
-  1. `<field>` in the `descript.txt` of the metainfo folder
-  2. `metainfo.<field>` in `ghost/descript.txt`
-  3. `<field>` in `ghost/descript.txt` (only for fields that the ghost's `descript.txt` already has with the same meaning, such as `name`, `sakura.name`, `kero.name`, `craftman`, `craftmanurl` and `homeurl`)
-- `icon` means different things: in the ghost's `descript.txt` it is the task tray icon file, and in metainfo it is a link to an image. The ghost's `icon` must not be used in place of the metainfo `icon`. `metainfo.icon` can be used.
-- The encoding and comments of `ghost/descript.txt` follow the rules of the ghost's `descript.txt` (such as `charset`). Do not write `//` in the middle of a value.
+1. Decide the `uuidvalue`.
+   - If the ghost has a metainfo folder, use its URL as the `uuidvalue`.
+   - If it does not have a metainfo folder, use the ghost's homeurl as the `uuidvalue`.
+   - If it does not have a homeurl either, use the ghost's name as the `uuidvalue`.
+2. If the ghost has `uuid_base`, append its contents after the `uuidvalue`.
+3. Encode the `uuidvalue` in `UTF8` without a newline at the end, compute its MD5 hash, and base64-encode the resulting binary.
 
-## uuid
+For instance, the UUID made from `https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/` is `R5dVNluBvKjtQqjP0dAuoA==`.
 
-Considering that different versions of the same ghost or different branches of the same ghost may exist, uuid is necessary.  
-Web applications can use uuid to distinguish between different ghosts with the same name.  
+### Computing the UUID without a network connection
 
-Given that a UUID may change due to the addition or modification of a metainfo folder address or home URL, a single ghost may have multiple historical UUIDs.  
+A ghost should carry enough information for an app to compute its UUID without a network connection. To this end:
 
-### UUID Generation
-
-If you don't care how UUIDs are generated, you can use [uuid-genner](https://ukatech.github.io/metainfo-standard/uuid-genner/) to generate a UUID directly. The steps to generate a UUID are as follows:  
-
-1. If the ghost has a metainfo folder, use its URL as the `uuidvalue`.  
-  If the ghost does not have a metainfo folder, use its home URL as the `uuidvalue`.  
-  If the ghost does not have a home URL, use its name as the `uuidvalue`.  
-2. If the ghost has a `uuid_base` field, append its contents to the existing `uuidvalue`.  
-3. Encode the `uuidvalue` in `UTF8` without adding newlines at the end, then compute its MD5 hash and base64 encode the resulting binary.  
-
-For instance, the UUID generated from `https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/` is `R5dVNluBvKjtQqjP0dAuoA==`.  
-
-### Computing the UUID Locally
-
-A ghost should carry sufficient information to allow an application to compute its UUID without needing a network connection. To this end:  
-
-- If the ghost has a metainfo folder, its URL should be recorded in its `descript.txt`.  
-- If the ghost's metainfo has a `uuid_base` field, it should be recorded in its `descript.txt` as `metainfo.uuid_base` (applications should also accept the older form `uuid_base`).  
-
-### UUID Verification
-
-Web applications should validate the UUID of a new ghost upon capture or receipt to check that the information is valid and to avoid confusing different ghosts. To verify the UUID, the application should:  
-
-- Access the metainfo folder and check for a `jump_to.txt` file.  
-- If such a file exists, the application needs to update the URL of this ghost's metainfo folder and its UUID.  
-
-Given that a UUID may change due to changes in the metainfo folder address, a single ghost may have multiple historical UUIDs. Applications should not use the UUID to differentiate between ghosts when building ghost-related requests and logic. Instead, they should include the URL of the metainfo folder so that UUID verification can be based on the most recent information. Applications are allowed to cache past UUIDs of the ghost for quick matching, but should update the cache if the match fails. If the verification fails, the application should reject the registration of the ghost.  
-
-**Important:** A ghost without a metainfo folder address should not be considered the same as a ghost with a metainfo folder address of the same name, unless it specifies a metainfo folder address via the home URL or metainfo field. For details on appending a UUID to an existing ghost, see [Directing to the metainfo folder via ghost](#directing-to-the-metainfo-folder-via-ghost).  
+- If the ghost has a metainfo folder, write its URL in the `metainfo` field of the ghost's descript.txt.
+- If the metainfo descript.txt has `uuid_base`, write it also in the ghost's descript.txt as `uuid_base`.
 
 ### Limitations
 
-The UUID only protects ghosts that already have a home URL from being confused with or impersonated by others. It cannot protect ghosts that had no home URL in their history from being impersonated.  
+The UUID protects ghosts that already have a homeurl from being confused with or impersonated by other ghosts. It cannot protect ghosts that had no homeurl in the past from being impersonated.
+
+## For application developers
+
+This is a summary of the rules for those who build apps that read metainfo.
+
+### Which metainfo to read
+
+The `.ukagaka` inside the ghost is a copy of the same content as the `.ukagaka` online. Which one to read first depends on the kind of app.
+
+| Kind of app | Read first | The other |
+|---|---|---|
+| Apps running on the user's PC (ghost managers, etc.) | `.ukagaka` inside the ghost | `.ukagaka` online |
+| Web services (ghost introduction sites, etc.) | `.ukagaka` online | `.ukagaka` inside the ghost |
+
+- If the one to read first cannot be found, you may use the other.
+- The online metainfo folder can be found from `metainfo` (or `githubrepo`) in the ghost's descript.txt. When only `githubrepo` is written, treat the metainfo folder as being in `.ukagaka` on the project's default branch.
+- `jump_to.txt` is placed only in the online metainfo folder.
+- The `preview` folder itself is optional, and so is everything in it.
+
+### Adopting fields
+
+If the same kind of information is written in more than one place, adopt it in this order:
+
+1. `<field>` in the metainfo descript.txt
+2. `<field>` in the ghost's descript.txt (only for fields that the ghost's descript.txt already has with the same meaning, such as `name`, `sakura.name`, `kero.name`, `craftman`, `craftmanurl` and `homeurl`)
+
+`icon` means different things. In the ghost's descript.txt it is the task tray icon file, and in metainfo it is a link to an image. The ghost's `icon` must not be used in place of the metainfo `icon`.
+
+### Handling tags
+
+- When comparing tags, strip surrounding whitespace, normalize with NFKC, and ignore the difference between upper and lower case letters and between hiragana and katakana. Then treat the display names and aliases of a recommended tag as the same tag as its ID.
+- Recommended tags may be shown with the display name in the user's language. Other tags are shown as written.
+- Tags that an app adds by itself (such as tags added by administrators) should be shown separately from the tags written by the author.
+
+### UUID verification
+
+- Apps should validate the UUID of a new ghost upon capture or receipt, to check that the information is valid and to avoid confusing different ghosts.
+- To verify, access the online metainfo folder and check whether a `jump_to.txt` file exists. If it does, the app needs to update the URL of this ghost's metainfo folder and its UUID.
+- Since a UUID may change when the address of the metainfo folder changes, a single ghost may have multiple historical UUIDs.
+- Apps should not use the UUID to differentiate between ghosts when building ghost-related requests and logic. Instead, they should include the URL of the metainfo folder, so that UUID verification can be based on the most recent information.
+- Apps may cache past UUIDs of a ghost for quick matching, but should update the cache if the match fails.
+- If the verification fails, the app should reject the registration of the ghost.
+
+**Important:** A ghost without a metainfo folder address should not be considered the same as a ghost of the same name with a metainfo folder address, until it specifies a metainfo folder address through the homeurl or the `metainfo` field. For how to add a UUID to an existing ghost, see [Fields to write in the ghost descript.txt](#fields-to-write-in-the-ghost-descripttxt).

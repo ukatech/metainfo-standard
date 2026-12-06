@@ -1,0 +1,50 @@
+このリポジトリは、伺かの metainfo 標準（`.ukagaka` フォルダでゴーストの情報を配る規格）の文書である。
+
+## 構成
+
+| ファイル | 内容 |
+|---|---|
+| `README.md` | 日本語版 |
+| `README_EN.md` | 英語版 |
+| `README_CN.md` | 簡体字中国語版 |
+| `README_TW.md` | 繁体字中国語版 |
+| `recommended_tags.csv` | 推奨タグの一覧（`id` `category` `ja` `zh` `en` `aliases`） |
+| `uuid-genner/index.html` | UUID を作るページ（GitHub Pages で公開） |
+
+## 文書を直すとき
+
+- 4つの README は、同じ構成・同じ規則で書く。仕様を変えるときは、4言語すべてに同じ変更を入れる。言語によって規格が食い違ってはいけない。
+- 見出しの数とレベル、コードブロックの数は、4言語でそろえてある。直したあとは、ページ内リンク（`](#見出し)`）が切れていないかも確かめる。
+- 日本語版は、非技術者にもわかる書き方にしてある。直したら yomiyasu スキルで推敲する。
+- 文中の2つの `descript.txt` は、最後まで「ゴーストの descript.txt」（`ghost/master/descript.txt`）と「metainfo の descript.txt」（`.ukagaka/descript.txt`）に呼び分ける。
+- 「必須」「推奨」「許可」の強さを変えない。「すべき」「してかまわない」「してはいけない」を言い換えるときは、強さを保つ。
+- `recommended_tags.csv` を直したら、README の「推奨タグ」の説明（列の名前、`category` の値）と食い違わないか確かめる。
+
+## ukadoc-spec への影響を確かめる
+
+metainfo-standard を更新するときは、[ukadoc-spec](https://github.com/ukatech/ukadoc-spec)（SSP の公式仕様書 UKADOC の Markdown 版）の次のページに影響しないかを確かめ、必要なら ukadoc-spec 側も直す。ukadoc-spec は日本語の原稿が正本で、直したら翻訳を回し直す（手順は ukadoc-spec の `CLAUDE.md`）。
+
+| 確かめる場所（ukadoc-spec） | 見ること |
+|---|---|
+| `descript/ghost/descript-txt/metainfo.md` | `metainfo` 項目の書き方、URL の扱い、UUID との関係 |
+| `descript/ghost/descript-txt/githubrepo.md` | `githubrepo` だけのときの metainfo フォルダの場所、UUID の計算 |
+| `descript/ghost/descript-txt/uuid_base.md` | ゴーストの descript.txt に書く `uuid_base` の書式。この標準では接頭辞なしの `uuid_base` |
+| `manual/directory.md` | ゴーストのフォルダ構成の図と説明。`.ukagaka` の置き場所と、配布物・ネットワーク更新に含める推奨 |
+| `list/propertysystem/property-system/general-property/uuid.md` と `metainfo.md` | UUID の計算手順、`metainfo` プロパティ |
+| `spec/sstp/method_execute.md` | `GetGhostMetaInfoList` など、metainfo のURLを返す項目 |
+| `descript/shell/descript-txt/metainfo.md` と `descript/balloon/descript-txt/metainfo.md` | シェルとバルーンの `metainfo` 項目 |
+| `descript/install/narignore-updateignore-narinclude-updateinclude.md` と `spec/update-file/generation.md` | `.ukagaka` を NAR・更新ファイルに含めるときの除外設定、隠し属性 |
+
+## 変更の記録
+
+### 2026-12-06: `.ukagaka` の同梱を推奨し、`metainfo.` 接頭辞を廃止した
+
+- `.ukagaka` を、ネット上に置くだけでなく、ゴーストの配布物（NAR）とネットワーク更新にも含めることを推奨した。手元で動くアプリは同梱分を、Web サービスはネット上のものを先に読む。
+- ゴーストの descript.txt に `metainfo.<項目名>` の形で書く方法（`metainfo.tags`、`metainfo.languages`、`metainfo.uuid_base` など）を廃止した。`metainfo.uuid_base` は接頭辞なしの `uuid_base` に戻した。これは、ukadoc-spec の `uuid_base.md` と `uuid.md`（SSP 2.9.35）が、接頭辞なしの `uuid_base` を読む前提であることに合わせている。
+- 本文のパス `ghost/descript.txt` を、実際のパス `ghost/master/descript.txt` に直した。
+- 全面改訂し、読み手ごとに「タグだけ書きたい方へ」「かんたんガイド」「書き方の詳細」「アプリ開発者向け」に分けた。繁体字中国語版（`README_TW.md`）を加えた。
+- ukadoc-spec への影響:
+  - `manual/directory.md` に `.ukagaka` を追記し、この標準へのリンクを張った。
+  - `descript/ghost/descript-txt/metainfo.md` と `uuid_base.md` に、同梱の推奨と廃止した書き方への注記を足した。
+  - NAR を作るときに `.`で始まるフォルダを既定で除外するかは、ukadoc-spec に記載がない。この標準は「除外設定を確かめ、作った NAR を開いて確かめる」と書くにとどめている。SSP の実装が確認できたら、`narignore-updateignore-narinclude-updateinclude.md` に追記する。
+  - `manual/update.md` の、ネットワーク更新のファイル構成の図には、`.ukagaka` を載せていない。載せるかどうかは未決である。
