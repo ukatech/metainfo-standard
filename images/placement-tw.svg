@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 961 232" width="961" height="232" role="img" aria-label="metainfo 資料夾的存放位置，以及讀取它的應用程式" xml:lang="zh-Hant">
+<title>metainfo 資料夾的存放位置，以及讀取它的應用程式</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="960" height="231" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<g font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP','Microsoft YaHei','PingFang SC','Microsoft JhengHei','PingFang TC',sans-serif" font-size="14" fill="#24292f">
+<path d="M130.2,124.0 L186.2,124.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="158.2" y="117.0" text-anchor="middle" font-size="12" fill="#57606a">建立</text>
+<path d="M329.5,124.0 L349.5,124.0 L349.5,71.0 L525.5,71.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="437.5" y="64.0" text-anchor="middle" font-size="12" fill="#57606a">包含在 nar 和網路更新中</text>
+<path d="M329.5,124.0 L349.5,124.0 L349.5,177.0 L525.5,177.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="437.5" y="170.0" text-anchor="middle" font-size="12" fill="#57606a">放到 GitHub 等處</text>
+<path d="M701.0,71.0 L761.0,71.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="731.0" y="64.0" text-anchor="middle" font-size="12" fill="#57606a">讀取</text>
+<path d="M682.8,177.0 L761.0,177.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="721.9" y="170.0" text-anchor="middle" font-size="12" fill="#57606a">讀取</text>
+<rect x="24.0" y="103.5" width="106.2" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="77.1" y="128.9" text-anchor="middle">ghost 作者</text>
+<rect x="186.2" y="103.5" width="143.3" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="257.9" y="128.9" text-anchor="middle">.ukagaka 資料夾</text>
+<rect x="525.5" y="50.5" width="175.5" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="613.2" y="75.9" text-anchor="middle">ghost 內的 .ukagaka</text>
+<rect x="525.5" y="156.5" width="157.3" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="604.1" y="181.9" text-anchor="middle">網路上的 .ukagaka</text>
+<rect x="761.0" y="40.0" width="176.2" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="849.1" y="65.4" text-anchor="middle">在本機執行的應用程式</text>
+<text x="849.1" y="86.4" text-anchor="middle">（ghost 管理工具等）</text>
+<rect x="761.0" y="146.0" width="176.2" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="849.1" y="171.4" text-anchor="middle">web 服務</text>
+<text x="849.1" y="192.4" text-anchor="middle">（ghost 介紹網站等）</text>
+</g>
+</svg>

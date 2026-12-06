@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 908 232" width="908" height="232" role="img" aria-label="metainfo文件夹的存放位置，以及读取它的应用" xml:lang="zh-Hans">
+<title>metainfo文件夹的存放位置，以及读取它的应用</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="907" height="231" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<g font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP','Microsoft YaHei','PingFang SC','Microsoft JhengHei','PingFang TC',sans-serif" font-size="14" fill="#24292f">
+<path d="M122.5,124.0 L178.5,124.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="150.5" y="117.0" text-anchor="middle" font-size="12" fill="#57606a">创建</text>
+<path d="M314.1,124.0 L334.1,124.0 L334.1,71.0 L495.7,71.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="414.9" y="64.0" text-anchor="middle" font-size="12" fill="#57606a">包含在nar和网络更新中</text>
+<path d="M314.1,124.0 L334.1,124.0 L334.1,177.0 L495.7,177.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="414.9" y="170.0" text-anchor="middle" font-size="12" fill="#57606a">放到GitHub等处</text>
+<path d="M655.8,71.0 L715.8,71.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="685.8" y="64.0" text-anchor="middle" font-size="12" fill="#57606a">读取</text>
+<path d="M645.3,177.0 L715.8,177.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="680.6" y="170.0" text-anchor="middle" font-size="12" fill="#57606a">读取</text>
+<rect x="24.0" y="103.5" width="98.5" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="73.2" y="128.9" text-anchor="middle">ghost作者</text>
+<rect x="178.5" y="103.5" width="135.6" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="246.3" y="128.9" text-anchor="middle">.ukagaka文件夹</text>
+<rect x="495.7" y="50.5" width="160.1" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="575.8" y="75.9" text-anchor="middle">ghost内的.ukagaka</text>
+<rect x="495.7" y="156.5" width="149.6" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="570.5" y="181.9" text-anchor="middle">网络上的.ukagaka</text>
+<rect x="715.8" y="40.0" width="168.5" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="800.1" y="65.4" text-anchor="middle">本地运行的应用</text>
+<text x="800.1" y="86.4" text-anchor="middle">（ghost管理工具等）</text>
+<rect x="715.8" y="146.0" width="168.5" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="800.1" y="171.4" text-anchor="middle">web服务</text>
+<text x="800.1" y="192.4" text-anchor="middle">（ghost介绍网站等）</text>
+</g>
+</svg>

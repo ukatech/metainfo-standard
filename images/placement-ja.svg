@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1058 232" width="1058" height="232" role="img" aria-label="metainfoフォルダの置き場所と、読むアプリ" xml:lang="ja">
+<title>metainfoフォルダの置き場所と、読むアプリ</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1057" height="231" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<g font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP','Microsoft YaHei','PingFang SC','Microsoft JhengHei','PingFang TC',sans-serif" font-size="14" fill="#24292f">
+<path d="M154.0,124.0 L210.0,124.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="182.0" y="117.0" text-anchor="middle" font-size="12" fill="#57606a">作る</text>
+<path d="M367.3,124.0 L387.3,124.0 L387.3,71.0 L560.9,71.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="474.1" y="49.0" text-anchor="middle" font-size="12" fill="#57606a">NARとネットワーク更新に</text>
+<text x="474.1" y="64.0" text-anchor="middle" font-size="12" fill="#57606a">含める</text>
+<path d="M367.3,124.0 L387.3,124.0 L387.3,177.0 L560.9,177.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="474.1" y="170.0" text-anchor="middle" font-size="12" fill="#57606a">GitHubなどに置く</text>
+<path d="M760.2,71.0 L820.2,71.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="790.2" y="64.0" text-anchor="middle" font-size="12" fill="#57606a">読む</text>
+<path d="M732.2,177.0 L820.2,177.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="776.2" y="170.0" text-anchor="middle" font-size="12" fill="#57606a">読む</text>
+<rect x="24.0" y="103.5" width="130.0" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="89.0" y="128.9" text-anchor="middle">ゴーストの作者</text>
+<rect x="210.0" y="103.5" width="157.3" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="288.6" y="128.9" text-anchor="middle">.ukagaka フォルダ</text>
+<rect x="560.9" y="50.5" width="199.3" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="660.5" y="75.9" text-anchor="middle">ゴーストの中の .ukagaka</text>
+<rect x="560.9" y="156.5" width="171.3" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="646.5" y="181.9" text-anchor="middle">ネット上の .ukagaka</text>
+<rect x="820.2" y="40.0" width="214.0" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="927.2" y="65.4" text-anchor="middle">手元で動くアプリ</text>
+<text x="927.2" y="86.4" text-anchor="middle">（ゴースト管理ツールなど）</text>
+<rect x="820.2" y="146.0" width="214.0" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="927.2" y="171.4" text-anchor="middle">Webサービス</text>
+<text x="927.2" y="192.4" text-anchor="middle">（ゴースト紹介サイトなど）</text>
+</g>
+</svg>

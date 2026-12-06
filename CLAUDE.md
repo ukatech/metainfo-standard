@@ -12,11 +12,13 @@
 | `recommended_tags.csv` | 推奨タグの一覧（`id` `category` `ja` `zh` `en` `aliases`） |
 | `uuid-genner/index.html` | UUID を作るページ。https://ukatech.shillest.net/metainfo-standard/uuid-genner/ で公開。外部ライブラリなしの1ファイルで、日本語・英語・簡体字・繁体字の文言と MD5 の実装を中に持つ |
 | `descript-maker/index.html` | ゴーストの homeurl から ghost/master/descript.txt を読み取り、metainfo の descript.txt の下書きを作るページ。https://ukatech.shillest.net/metainfo-standard/descript-maker/ で公開。外部ライブラリなしの1ファイルで、4言語の文言を中に持ち、タグの選択肢は公開先の `recommended_tags.csv` を読む |
+| `images/` | README の図（SVG）。言語ごとに `placement-<言語>.svg`（`.ukagaka` の置き場所と読むアプリ）と `uuid-<言語>.svg`（UUID の作り方）がある。`images/make-diagrams.py` が作る。mermaid の記法は GitHub で表示されないので使わない |
 
 ## 文書を直すとき
 
 - 4つの言語版（`README_JA.md` `README_EN.md` `README_CN.md` `README_TW.md`）は、同じ構成・同じ規則で書く。仕様を変えるときは、4言語すべてに同じ変更を入れる。言語によって規格が食い違ってはいけない。
 - 見出しの数とレベル、コードブロックの数は、4言語でそろえてある。直したあとは、ページ内リンク（`](#見出し)`）が切れていないかも確かめる。
+- 図の文言や流れを変えるときは、`images/make-diagrams.py` の文言を直し、`python -I images/make-diagrams.py` で SVG を作り直す。README の図の代替テキスト（`![...](./images/...)` の `[...]`）も、図に合わせて4言語で直す。作り直したら、ブラウザで SVG を開いて、文字がはみ出していないか確かめる。
 - 各 README の先頭にある言語切り替えの国旗リンクは、公開先（https://ukatech.shillest.net/metainfo-standard/）に合わせて、拡張子なし（`./README_JA`、`./README_EN` など）で書いてある。GitHub のリポジトリ上で開くと、このリンクは切れる。
 - 日本語版は、非技術者にもわかる書き方にしてある。直したら yomiyasu スキルで推敲する。
 - 文中の2つの `descript.txt` は、最後まで「ゴーストの descript.txt」（`ghost/master/descript.txt`）と「metainfo の descript.txt」（`.ukagaka/descript.txt`）に呼び分ける。

@@ -18,14 +18,7 @@ We recommend placing the same metainfo folder in two places:
 - Inside the ghost itself, by including it in the ghost's distribution (the NAR) and in its network update
 - Online, on GitHub or a similar service
 
-```mermaid
-flowchart LR
-    A["Ghost author"] -->|"creates"| B[".ukagaka folder"]
-    B -->|"include in NAR and network update"| C[".ukagaka inside the ghost"]
-    B -->|"publish on GitHub etc."| D[".ukagaka online"]
-    C -->|"read by"| E["Apps on the user's PC<br>(ghost managers, etc.)"]
-    D -->|"read by"| F["Web services<br>(ghost introduction sites, etc.)"]
-```
+![The ghost author creates the .ukagaka folder, includes it in the NAR and network update so that it sits inside the ghost, and also publishes it online, for example on GitHub. Apps on the user's PC (ghost managers, etc.) read the .ukagaka inside the ghost, and web services (ghost introduction sites, etc.) read the .ukagaka online.](./images/placement-en.svg)
 
 ## Why use metainfo?
 
@@ -388,13 +381,7 @@ A UUID may change when the URL of the metainfo folder or the homeurl is added or
 
 If you are not interested in how it works, you can make a UUID with [uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/). This is how it works:
 
-```mermaid
-flowchart LR
-    A["Decide uuidvalue"] --> B["Append uuid_base<br>if there is one"]
-    B --> C["Encode as UTF8<br>and take the MD5"]
-    C --> D["base64"]
-    D --> E["UUID"]
-```
+![How to make a UUID: decide uuidvalue, append uuid_base if there is one, encode as UTF8 and take the MD5, then base64 it to get the UUID.](./images/uuid-en.svg)
 
 1. Decide the `uuidvalue`.
    - If the ghost has a metainfo folder, use its URL as the `uuidvalue`.

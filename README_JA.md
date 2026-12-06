@@ -18,14 +18,7 @@ metainfoフォルダは次の2か所に同じ内容で置くことを推奨し�
 - ゴーストの配布物（NAR）とネットワーク更新に含めて、ゴーストの中に置く
 - GitHubなどのネット上にも置く
 
-```mermaid
-flowchart LR
-    A["ゴーストの作者"] -->|"作る"| B[".ukagaka フォルダ"]
-    B -->|"NARとネットワーク更新に含める"| C["ゴーストの中の .ukagaka"]
-    B -->|"GitHubなどに置く"| D["ネット上の .ukagaka"]
-    C -->|"読む"| E["手元で動くアプリ<br>（ゴースト管理ツールなど）"]
-    D -->|"読む"| F["Webサービス<br>（ゴースト紹介サイトなど）"]
-```
+![ゴーストの作者が作った .ukagaka フォルダを、NARとネットワーク更新に含めてゴーストの中に置き、GitHubなどのネット上にも置く。ゴーストの中の .ukagaka は手元で動くアプリ（ゴースト管理ツールなど）が、ネット上の .ukagaka はWebサービス（ゴースト紹介サイトなど）が読む。](./images/placement-ja.svg)
 
 ## なぜmetainfoを使うのか？
 
@@ -388,13 +381,7 @@ UUIDはmetainfoフォルダのURLやhomeurlを追加・変更すると変わる�
 
 しくみに興味がなければ、[uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/) でUUIDを作れます。しくみは次のとおりです。
 
-```mermaid
-flowchart LR
-    A["uuidvalue を決める"] --> B["uuid_base があれば<br>後ろに足す"]
-    B --> C["UTF8 にして<br>MD5 を求める"]
-    C --> D["base64 にする"]
-    D --> E["UUID"]
-```
+![UUIDの作り方。uuidvalue を決め、uuid_base があれば後ろに足し、UTF8 にして MD5 を求め、base64 にするとUUIDになる。](./images/uuid-ja.svg)
 
 1. `uuidvalue` を決めます。
    - ゴーストがmetainfoフォルダを持つときは、そのURLを `uuidvalue` にします。

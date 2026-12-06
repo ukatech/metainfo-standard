@@ -18,14 +18,7 @@ metainfo本身是一个名为`.ukagaka`的文件夹（以下称为“metainfo文
 - 放进ghost本身：包含在ghost的发布包（nar）和网络更新中
 - 同时放在GitHub等网络上
 
-```mermaid
-flowchart LR
-    A["ghost作者"] -->|"创建"| B[".ukagaka文件夹"]
-    B -->|"包含在nar和网络更新中"| C["ghost内的.ukagaka"]
-    B -->|"放到GitHub等处"| D["网络上的.ukagaka"]
-    C -->|"读取"| E["本地运行的应用<br>（ghost管理工具等）"]
-    D -->|"读取"| F["web服务<br>（ghost介绍网站等）"]
-```
+![ghost作者创建.ukagaka文件夹，将其包含在nar和网络更新中，放在ghost里，同时也放到GitHub等网络上。本地运行的应用（ghost管理工具等）读取ghost内的.ukagaka，web服务（ghost介绍网站等）读取网络上的.ukagaka。](./images/placement-cn.svg)
 
 ## 为什么用metainfo？
 
@@ -388,13 +381,7 @@ uuid可能因为metainfo文件夹的url或homeurl的追加或变更而变化，�
 
 若你对uuid原理不关心，可以直接使用[uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/)生成uuid。原理如下：
 
-```mermaid
-flowchart LR
-    A["确定uuidvalue"] --> B["若有uuid_base<br>则附加在后面"]
-    B --> C["以UTF8编码<br>并计算MD5"]
-    C --> D["base64编码"]
-    D --> E["uuid"]
-```
+![uuid的生成方法：确定uuidvalue，若有uuid_base则附加在后面，以UTF8编码并计算MD5，再进行base64编码，得到uuid。](./images/uuid-cn.svg)
 
 1. 确定`uuidvalue`。
    - 若ghost有metainfo文件夹，将其url作为`uuidvalue`。

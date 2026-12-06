@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1169 232" width="1169" height="232" role="img" aria-label="Where the metainfo folder is placed, and which apps read it" xml:lang="en">
+<title>Where the metainfo folder is placed, and which apps read it</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="1168" height="231" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<g font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP','Microsoft YaHei','PingFang SC','Microsoft JhengHei','PingFang TC',sans-serif" font-size="14" fill="#24292f">
+<path d="M148.4,124.0 L230.8,124.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="189.6" y="117.0" text-anchor="middle" font-size="12" fill="#57606a">creates</text>
+<path d="M378.3,124.0 L398.3,124.0 L398.3,71.0 L559.9,71.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="479.1" y="49.0" text-anchor="middle" font-size="12" fill="#57606a">include in NAR and</text>
+<text x="479.1" y="64.0" text-anchor="middle" font-size="12" fill="#57606a">network update</text>
+<path d="M378.3,124.0 L398.3,124.0 L398.3,177.0 L559.9,177.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="479.1" y="155.0" text-anchor="middle" font-size="12" fill="#57606a">publish on GitHub</text>
+<text x="479.1" y="170.0" text-anchor="middle" font-size="12" fill="#57606a">etc.</text>
+<path d="M784.4,71.0 L866.8,71.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="825.6" y="64.0" text-anchor="middle" font-size="12" fill="#57606a">read by</text>
+<path d="M707.4,177.0 L866.8,177.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="787.1" y="170.0" text-anchor="middle" font-size="12" fill="#57606a">read by</text>
+<rect x="24.0" y="103.5" width="124.4" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="86.2" y="128.9" text-anchor="middle">Ghost author</text>
+<rect x="230.8" y="103.5" width="147.5" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="304.6" y="128.9" text-anchor="middle">.ukagaka folder</text>
+<rect x="559.9" y="50.5" width="224.5" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="672.2" y="75.9" text-anchor="middle">.ukagaka inside the ghost</text>
+<rect x="559.9" y="156.5" width="147.5" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="633.7" y="181.9" text-anchor="middle">.ukagaka online</text>
+<rect x="866.8" y="40.0" width="201.4" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="967.5" y="65.4" text-anchor="middle">Apps on the user's PC</text>
+<text x="967.5" y="86.4" text-anchor="middle">(ghost managers, etc.)</text>
+<rect x="866.8" y="146.0" width="278.4" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="1006.0" y="171.4" text-anchor="middle">Web services</text>
+<text x="1006.0" y="192.4" text-anchor="middle">(ghost introduction sites, etc.)</text>
+</g>
+</svg>

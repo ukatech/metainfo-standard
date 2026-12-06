@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 815 110" width="815" height="110" role="img" aria-label="How to make a UUID" xml:lang="en">
+<title>How to make a UUID</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="814" height="109" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<g font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP','Microsoft YaHei','PingFang SC','Microsoft JhengHei','PingFang TC',sans-serif" font-size="14" fill="#24292f">
+<path d="M179.2,55.0 L219.2,55.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M374.4,55.0 L414.4,55.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M569.6,55.0 L609.6,55.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M687.8,55.0 L727.8,55.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="24.0" y="34.5" width="155.2" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="101.6" y="59.9" text-anchor="middle">Decide uuidvalue</text>
+<rect x="219.2" y="24.0" width="155.2" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="296.8" y="49.4" text-anchor="middle">Append uuid_base</text>
+<text x="296.8" y="70.4" text-anchor="middle">if there is one</text>
+<rect x="414.4" y="24.0" width="155.2" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="492.0" y="49.4" text-anchor="middle">Encode as UTF8</text>
+<text x="492.0" y="70.4" text-anchor="middle">and take the MD5</text>
+<rect x="609.6" y="34.5" width="78.2" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="648.7" y="59.9" text-anchor="middle">base64</text>
+<rect x="727.8" y="34.5" width="62.8" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="759.2" y="59.9" text-anchor="middle">UUID</text>
+</g>
+</svg>

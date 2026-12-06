@@ -18,14 +18,7 @@ metainfo 本身是一個名為 `.ukagaka` 的資料夾（以下稱為「metainfo
 - 放進 ghost 本身：包含在 ghost 的發佈包（nar）和網路更新中
 - 同時放在 GitHub 等網路上
 
-```mermaid
-flowchart LR
-    A["ghost 作者"] -->|"建立"| B[".ukagaka 資料夾"]
-    B -->|"包含在 nar 和網路更新中"| C["ghost 內的 .ukagaka"]
-    B -->|"放到 GitHub 等處"| D["網路上的 .ukagaka"]
-    C -->|"讀取"| E["在本機執行的應用程式<br>（ghost 管理工具等）"]
-    D -->|"讀取"| F["web 服務<br>（ghost 介紹網站等）"]
-```
+![ghost 作者建立 .ukagaka 資料夾，將其包含在 nar 和網路更新中，放在 ghost 裡，同時也放到 GitHub 等網路上。在本機執行的應用程式（ghost 管理工具等）讀取 ghost 內的 .ukagaka，web 服務（ghost 介紹網站等）讀取網路上的 .ukagaka。](./images/placement-tw.svg)
 
 ## 為什麼用 metainfo？
 
@@ -388,13 +381,7 @@ uuid 可能因為 metainfo 資料夾的 url 或 homeurl 的追加或變更而變
 
 若你對 uuid 原理不關心，可以直接使用 [uuid-genner](https://ukatech.shillest.net/metainfo-standard/uuid-genner/) 產生 uuid。原理如下：
 
-```mermaid
-flowchart LR
-    A["決定 uuidvalue"] --> B["若有 uuid_base<br>則附加在後面"]
-    B --> C["以 UTF8 編碼<br>並計算 MD5"]
-    C --> D["base64 編碼"]
-    D --> E["uuid"]
-```
+![uuid 的產生方法：決定 uuidvalue，若有 uuid_base 則附加在後面，以 UTF8 編碼並計算 MD5，再進行 base64 編碼，得到 uuid。](./images/uuid-tw.svg)
 
 1. 決定 `uuidvalue`。
    - 若 ghost 有 metainfo 資料夾，將其 url 作為 `uuidvalue`。

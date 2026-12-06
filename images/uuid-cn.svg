@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 110" width="740" height="110" role="img" aria-label="uuid的生成方法" xml:lang="zh-Hans">
+<title>uuid的生成方法</title>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="739" height="109" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<g font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans CJK JP','Microsoft YaHei','PingFang SC','Microsoft JhengHei','PingFang TC',sans-serif" font-size="14" fill="#24292f">
+<path d="M153.3,55.0 L193.3,55.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M322.6,55.0 L362.6,55.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M467.4,55.0 L507.4,55.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M613.6,55.0 L653.6,55.0" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="24.0" y="34.5" width="129.3" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="88.7" y="59.9" text-anchor="middle">确定uuidvalue</text>
+<rect x="193.3" y="24.0" width="129.3" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="258.0" y="49.4" text-anchor="middle">若有uuid_base</text>
+<text x="258.0" y="70.4" text-anchor="middle">则附加在后面</text>
+<rect x="362.6" y="24.0" width="104.8" height="62.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="415.0" y="49.4" text-anchor="middle">以UTF8编码</text>
+<text x="415.0" y="70.4" text-anchor="middle">并计算MD5</text>
+<rect x="507.4" y="34.5" width="106.2" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="560.5" y="59.9" text-anchor="middle">base64编码</text>
+<rect x="653.6" y="34.5" width="62.8" height="41.0" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+<text x="685.0" y="59.9" text-anchor="middle">uuid</text>
+</g>
+</svg>
