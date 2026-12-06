@@ -238,7 +238,7 @@ The list of fields:
 | `craftman` | Required | Author |
 | `craftmanurl` | Required | Link to the author |
 | `uuid` | Required | Identifying string of the ghost. See [UUID](#uuid) |
-| `languages` | Required | Natural languages the ghost supports. Separate with `,` if there are several |
+| `languages` | Required | Natural languages the ghost supports. Write them by their English names, separated with `,` if there are several. See [How to write languages](#how-to-write-languages) |
 | `sakura.name` | Required when `type` is `ghost` | Name of the main character (`\0`) |
 | `kero.name` | Optional | Name of the companion character (`\1`). Not required, since some ghosts have no companion. If there are several, write `kero1.name`, `kero2.name`, etc. to tell them apart |
 | `has_terms` | Optional | Whether there are terms of use ([`terms.txt`](https://ukatech.shillest.net/ukadoc-spec/manual_directory.html)). `0` for no, `1` for yes. `0` if not written |
@@ -246,6 +246,29 @@ The list of fields:
 | `homeurl` | Optional | A value with the same meaning as `homeurl` in the ghost's descript.txt |
 | `uuid_base` | Optional | A string added after the URL so that UUIDs do not collide. See [UUID](#uuid) |
 | `tags` | Optional | Tags describing the ghost. Separate with `,` if there are several. See [Tags](#tags) |
+
+### How to write languages
+
+In `languages`, write the languages the ghost supports by their English names. Use the English language names of Unicode CLDR (an international dataset of language names). Separate several languages with `,`.
+
+```txt
+languages,Japanese,English
+```
+
+| Language | Value to write |
+|---|---|
+| Japanese | `Japanese` |
+| English | `English` |
+| Simplified Chinese | `Simplified Chinese` |
+| Traditional Chinese | `Traditional Chinese` |
+| Korean | `Korean` |
+| German | `German` |
+| Russian | `Russian` |
+| French | `French` |
+| Spanish | `Spanish` |
+
+- You may freely write a language that is not in the list, using its English name in the same form.
+- Upper and lower case are not distinguished, but we recommend writing the names as in the list.
 
 ### preview
 
@@ -419,6 +442,13 @@ If the same kind of information is written in more than one place, adopt it in t
 2. `<field>` in the ghost's descript.txt (only for fields that the ghost's descript.txt already has with the same meaning, such as `name`, `sakura.name`, `kero.name`, `craftman`, `craftmanurl` and `homeurl`)
 
 `icon` means different things. In the ghost's descript.txt it is the task tray icon file, and in metainfo it is a link to an image. The ghost's `icon` must not be used in place of the metainfo `icon`.
+
+### Handling languages
+
+- When comparing values, strip surrounding whitespace and ignore the difference between upper and lower case letters.
+- `Chinese-Simplified` and `Chinese-Traditional`, which appear in SSP's language list, may be accepted as aliases. Treat them as the same languages as `Simplified Chinese` and `Traditional Chinese`.
+- Treat a value that is not in the list as written.
+- When making a name from a language code (such as `ja` or `zh-Hans`), the names that the browser's `Intl.DisplayNames` returns in English match the values in the list above.
 
 ### Handling tags
 

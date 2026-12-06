@@ -238,7 +238,7 @@ tags,original,female,ほのぼの
 | `craftman` | 必须 | 制作者 |
 | `craftmanurl` | 必须 | 制作者链接 |
 | `uuid` | 必须 | ghost的识别字符串，详见[uuid](#uuid) |
-| `languages` | 必须 | ghost支持的自然语言，如有多个，用`,`分隔 |
+| `languages` | 必须 | ghost支持的自然语言。用英文名称书写，如有多个，用`,`分隔。详见[languages的写法](#languages的写法) |
 | `sakura.name` | `type`为`ghost`时必须 | 使魔`\0`的名称 |
 | `kero.name` | 可省略 | 使仆`\1`的名称。考虑到ghost不一定有使仆，所以不是必须的。若有多个使仆，可以用`kero1.name`、`kero2.name`等等来区分 |
 | `has_terms` | 可省略 | 是否有条款（[`terms.txt`](https://ukatech.shillest.net/ukadoc-spec/manual_directory.html)）。0为否，1为是，不写默认0 |
@@ -246,6 +246,29 @@ tags,original,female,ほのぼの
 | `homeurl` | 可省略 | 与ghost的descript.txt中的`homeurl`含义相同的值 |
 | `uuid_base` | 可省略 | 为防止uuid碰撞，附加在url后面的字符串，详见[uuid](#uuid) |
 | `tags` | 可省略 | 描述ghost特征的标签，如有多个，用`,`分隔，详见[标签](#标签) |
+
+### languages的写法
+
+`languages`中，用英文名称写出ghost支持的语言。名称与Unicode CLDR（国际通用的语言名称数据）使用的英文语言名称一致。有多个时，用`,`分隔。
+
+```txt
+languages,Japanese,English
+```
+
+| 语言 | 要写的值 |
+|---|---|
+| 日语 | `Japanese` |
+| 英语 | `English` |
+| 简体中文 | `Simplified Chinese` |
+| 繁体中文 | `Traditional Chinese` |
+| 韩语 | `Korean` |
+| 德语 | `German` |
+| 俄语 | `Russian` |
+| 法语 | `French` |
+| 西班牙语 | `Spanish` |
+
+- 列表中没有的语言，也可以用同样形式的英文名称自由写入。
+- 不区分大小写，但推荐按列表中的写法书写。
 
 ### preview
 
@@ -419,6 +442,13 @@ ghost内的`.ukagaka`，是与网络上的`.ukagaka`内容相同的副本。根�
 2. ghost的descript.txt中的`<项目名>`（仅限`name`、`sakura.name`、`kero.name`、`craftman`、`craftmanurl`、`homeurl`等ghost的descript.txt中原本就有且含义相同的项目）
 
 `icon`的含义不同：在ghost的descript.txt中是任务栏托盘图标文件，在metainfo中是图片链接。不得用ghost的`icon`代替metainfo的`icon`。
+
+### languages的处理
+
+- 比较值时，去除前后空白，不区分英文字母大小写。
+- SSP的语言列表中的`Chinese-Simplified`和`Chinese-Traditional`，可以作为别名接受。分别视为与`Simplified Chinese`和`Traditional Chinese`相同的语言。
+- 列表中没有的值，按原样处理。
+- 根据语言代码（如`ja`、`zh-Hans`）生成名称时，浏览器的`Intl.DisplayNames`以英文返回的名称，与上面列表中的值一致。
 
 ### 标签的处理
 

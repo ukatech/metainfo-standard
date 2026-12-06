@@ -238,7 +238,7 @@ tags,original,female,ほのぼの
 | `craftman` | 必須 | 製作者 |
 | `craftmanurl` | 必須 | 製作者連結 |
 | `uuid` | 必須 | ghost 的識別字串，詳見 [uuid](#uuid) |
-| `languages` | 必須 | ghost 支援的自然語言，如有多個，用 `,` 分隔 |
+| `languages` | 必須 | ghost 支援的自然語言。用英文名稱書寫，如有多個，用 `,` 分隔。詳見 [languages 的寫法](#languages-的寫法) |
 | `sakura.name` | `type` 為 `ghost` 時必須 | 使魔 `\0` 的名稱 |
 | `kero.name` | 可省略 | 使僕 `\1` 的名稱。考慮到 ghost 不一定有使僕，所以不是必須的。若有多個使僕，可以用 `kero1.name`、`kero2.name` 等等來區分 |
 | `has_terms` | 可省略 | 是否有條款（[`terms.txt`](https://ukatech.shillest.net/ukadoc-spec/manual_directory.html)）。0 為否，1 為是，不寫預設為 0 |
@@ -246,6 +246,29 @@ tags,original,female,ほのぼの
 | `homeurl` | 可省略 | 與 ghost 的 descript.txt 中的 `homeurl` 含義相同的值 |
 | `uuid_base` | 可省略 | 為防止 uuid 碰撞，附加在 url 後面的字串，詳見 [uuid](#uuid) |
 | `tags` | 可省略 | 描述 ghost 特徵的標籤，如有多個，用 `,` 分隔，詳見[標籤](#標籤) |
+
+### languages 的寫法
+
+`languages` 中，用英文名稱寫出 ghost 支援的語言。名稱與 Unicode CLDR（國際通用的語言名稱資料）使用的英文語言名稱一致。有多個時，用 `,` 分隔。
+
+```txt
+languages,Japanese,English
+```
+
+| 語言 | 要寫的值 |
+|---|---|
+| 日語 | `Japanese` |
+| 英語 | `English` |
+| 簡體中文 | `Simplified Chinese` |
+| 繁體中文 | `Traditional Chinese` |
+| 韓語 | `Korean` |
+| 德語 | `German` |
+| 俄語 | `Russian` |
+| 法語 | `French` |
+| 西班牙語 | `Spanish` |
+
+- 清單中沒有的語言，也可以用同樣形式的英文名稱自由寫入。
+- 不區分大小寫，但建議依清單中的寫法書寫。
 
 ### preview
 
@@ -419,6 +442,13 @@ ghost 內的 `.ukagaka`，是與網路上的 `.ukagaka` 內容相同的副本。
 2. ghost 的 descript.txt 中的 `<項目名>`（僅限 `name`、`sakura.name`、`kero.name`、`craftman`、`craftmanurl`、`homeurl` 等 ghost 的 descript.txt 中原本就有且含義相同的項目）
 
 `icon` 的含義不同：在 ghost 的 descript.txt 中是工作列系統匣圖示檔案，在 metainfo 中是圖片連結。不得用 ghost 的 `icon` 代替 metainfo 的 `icon`。
+
+### languages 的處理
+
+- 比較值時，去除前後空白，不區分英文字母大小寫。
+- SSP 的語言清單中的 `Chinese-Simplified` 和 `Chinese-Traditional`，可以作為別名接受。分別視為與 `Simplified Chinese` 和 `Traditional Chinese` 相同的語言。
+- 清單中沒有的值，按原樣處理。
+- 根據語言代碼（如 `ja`、`zh-Hans`）產生名稱時，瀏覽器的 `Intl.DisplayNames` 以英文回傳的名稱，與上面清單中的值一致。
 
 ### 標籤的處理
 

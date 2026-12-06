@@ -42,6 +42,13 @@ metainfo-standard を更新するときは、[ukadoc-spec](https://github.com/uk
 
 ## 変更の記録
 
+### 2026-12-06（追加）: `languages` の値を、Unicode CLDR の英語の言語名に決めた
+
+- 以前は、値の形が定められていなかった（例の `Simplified Chinese` だけが手がかりだった）。
+- `Japanese`、`English`、`Simplified Chinese`、`Traditional Chinese`、`Korean` のように、Unicode CLDR の英語の言語名で書く。ブラウザの `Intl.DisplayNames` が英語で返す名前と一致する。アプリは、前後の空白を除き、大文字・小文字を区別せずに比べる。一覧にない言語も自由に書ける。
+- SSP の言語一覧（`ssp-langlist`）の `Chinese-Simplified`・`Chinese-Traditional` は、アプリが別名として受け付けてかまわない。
+- ukadoc-spec には `languages` の説明がないので、影響はない。
+
 ### 2026-12-06（追加）: `jump_to.txt` をゴーストの中の `.ukagaka` にも置いてよいことにした
 
 - `jump_to.txt` は、ネット上の metainfo フォルダに置く。ゴーストの中の `.ukagaka` に置いてもかまわないが、アプリが移転を確かめるのはネット上のフォルダなので、あまり意味はない。

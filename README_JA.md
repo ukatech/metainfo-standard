@@ -238,7 +238,7 @@ tags,original,female,ほのぼの
 | `craftman` | 必須 | 制作者 |
 | `craftmanurl` | 必須 | 制作者へのリンク |
 | `uuid` | 必須 | ゴーストの識別用の文字列。詳しくは[UUID](#uuid)を参照 |
-| `languages` | 必須 | ゴーストが対応する言語。複数あるときは `,` で区切る |
+| `languages` | 必須 | ゴーストが対応する言語。英語の名前で書き、複数あるときは `,` で区切る。詳しくは[languagesの書き方](#languagesの書き方)を参照 |
 | `sakura.name` | `type` が `ghost` のとき必須 | メインキャラ（`\0`）の名前 |
 | `kero.name` | 省略できる | 相方（`\1`）の名前。相方がいないゴーストもあるので、必須ではない。相方が複数いるときは `kero1.name`、`kero2.name` のように書いて区別する |
 | `has_terms` | 省略できる | 利用規約（[`terms.txt`](https://ukatech.shillest.net/ukadoc-spec/manual_directory.html)）があるか。ないときは `0`、あるときは `1`。書かなければ `0` |
@@ -246,6 +246,29 @@ tags,original,female,ほのぼの
 | `homeurl` | 省略できる | ゴーストのdescript.txtの `homeurl` と同じ意味の値 |
 | `uuid_base` | 省略できる | UUIDが重ならないよう、URLの後ろに足す文字列。詳しくは[UUID](#uuid)を参照 |
 | `tags` | 省略できる | ゴーストの特徴を表すタグ。複数あるときは `,` で区切る。詳しくは[タグ](#タグ)を参照 |
+
+### languagesの書き方
+
+`languages` には、ゴーストが対応する言語を、英語の名前で書きます。名前は Unicode CLDR（国際的な言語名のデータ）が使う英語の言語名にそろえ、複数あるときは `,` で区切ります。
+
+```txt
+languages,Japanese,English
+```
+
+| 言語 | 書く値 |
+|---|---|
+| 日本語 | `Japanese` |
+| 英語 | `English` |
+| 簡体字中国語 | `Simplified Chinese` |
+| 繁体字中国語 | `Traditional Chinese` |
+| 韓国語 | `Korean` |
+| ドイツ語 | `German` |
+| ロシア語 | `Russian` |
+| フランス語 | `French` |
+| スペイン語 | `Spanish` |
+
+- 一覧にない言語も同じ形の英語名で自由に書けます。
+- 大文字・小文字は区別されませんが、一覧のとおりに書くことを推奨します。
 
 ### preview
 
@@ -419,6 +442,13 @@ metainfoを読むアプリを作る方に向けた、規則のまとめです。
 2. ゴーストのdescript.txtの `<項目名>`（`name`、`sakura.name`、`kero.name`、`craftman`、`craftmanurl`、`homeurl` のように、ゴーストのdescript.txtに同じ意味の項目がもとからあるものに限る）
 
 `icon` は意味が違います。ゴーストのdescript.txtではタスクトレイアイコンのファイルで、metainfoでは画像のリンクです。ゴーストの `icon` を、metainfoの `icon` の代わりに使ってはいけません。
+
+### languagesの扱い
+
+- 値を比べるときは、前後の空白を除き、大文字・小文字を区別しません。
+- SSPの言語一覧にある `Chinese-Simplified` と `Chinese-Traditional` は、別名として受け付けてかまいません。それぞれ `Simplified Chinese` と `Traditional Chinese` と同じ言語として扱います。
+- 一覧にない値は書かれたとおりに扱います。
+- 言語コード（`ja`、`zh-Hans` など）から名前を作るときは、ブラウザの `Intl.DisplayNames` が英語で返す名前が、上の一覧の値と一致します。
 
 ### タグの扱い
 

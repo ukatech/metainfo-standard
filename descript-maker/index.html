@@ -181,6 +181,7 @@
 		</div>
 		<fieldset>
 			<legend data-i18n="languagesLegend"></legend>
+			<p class="hint" style="margin-top:0" data-i18n="langHint"></p>
 			<div class="chips" id="langChips"></div>
 			<div class="field" style="margin-top:10px">
 				<label for="f_langother" style="font-weight:400" data-i18n="langOther"></label>
@@ -259,6 +260,7 @@
 			step2: "2. ゴーストの情報を確かめる",
 			step2Hint: "読み取った内容です。足りないところは入力し、違うところは直してください。",
 			optional: "（なければ空のまま）",
+			langHint: "英語の名前で書きます（例: Japanese）。一覧にない言語は、下の欄に英語名で入れてください。",
 			languagesLegend: "languages（ゴーストが対応する言語）",
 			langOther: "ほかの言語（, で区切る）",
 			step3: "3. UUID の元を確かめる",
@@ -315,6 +317,7 @@
 			step2: "2. Check the ghost's information",
 			step2Hint: "This is what was read. Fill in what is missing and correct what is wrong.",
 			optional: "(leave empty if none)",
+			langHint: "Write them by English names (e.g. Japanese). For a language not listed, enter its English name below.",
 			languagesLegend: "languages (languages the ghost supports)",
 			langOther: "Other languages (separate with ,)",
 			step3: "3. Check the source of the UUID",
@@ -371,6 +374,7 @@
 			step2: "2. 确认ghost的信息",
 			step2Hint: "这是读取到的内容。请补充缺少的部分，修改有误的部分。",
 			optional: "（没有就留空）",
+			langHint: "用英文名称书写（例如 Japanese）。列表中没有的语言，请在下面用英文名称填写。",
 			languagesLegend: "languages（ghost支持的语言）",
 			langOther: "其他语言（用,分隔）",
 			step3: "3. 确认uuid的来源",
@@ -427,6 +431,7 @@
 			step2: "2. 確認 ghost 的資訊",
 			step2Hint: "這是讀取到的內容。請補充缺少的部分，修改有誤的部分。",
 			optional: "（沒有就留空）",
+			langHint: "用英文名稱書寫（例如 Japanese）。清單中沒有的語言，請在下面用英文名稱填寫。",
 			languagesLegend: "languages（ghost 支援的語言）",
 			langOther: "其他語言（用 , 分隔）",
 			step3: "3. 確認 uuid 的來源",
@@ -461,7 +466,21 @@
 		}
 	};
 	var DOC_PAGE = { "ja": "README_JA", "en": "README_EN", "zh": "README_CN", "zh-Hant": "README_TW" };
-	var LANG_CHOICES = ["Japanese", "English", "Simplified Chinese", "Traditional Chinese"];
+	// languages の値は、Unicode CLDR の英語の言語名で書く
+	var LANG_CHOICES = ["Japanese", "English", "Simplified Chinese", "Traditional Chinese", "Korean"];
+	var LANG_KNOWN = LANG_CHOICES.concat(["German", "Russian", "French", "Spanish"]);
+	var LANG_ALIAS = {
+		"chinese-simplified": "Simplified Chinese",
+		"chinese (simplified)": "Simplified Chinese",
+		"chinese-traditional": "Traditional Chinese",
+		"chinese (traditional)": "Traditional Chinese"
+	};
+	function normLang(v) {
+		var k = v.trim().toLowerCase();
+		if (LANG_ALIAS[k]) return LANG_ALIAS[k];
+		for (var i = 0; i < LANG_KNOWN.length; i++) if (LANG_KNOWN[i].toLowerCase() === k) return LANG_KNOWN[i];
+		return v.trim();
+	}
 
 	// ---- MD5（uuid-genner と同じ実装。外部ライブラリなし）--------------------
 	function md5(bytes) {
@@ -755,7 +774,10 @@
 		var craftman = need("craftman", fieldVal("craftman").trim());
 		var craftmanurl = need("craftmanurl", fieldVal("craftmanurl").trim());
 		var homeurl = fieldVal("homeurl").trim();
-		var langs = LANG_CHOICES.filter(function (n) { return langSel[n]; }).concat(splitList(fieldVal("langother")));
+		var langs = [];
+		LANG_CHOICES.filter(function (n) { return langSel[n]; }).concat(splitList(fieldVal("langother")).map(normLang)).forEach(function (n) {
+			if (!langs.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) langs.push(n);
+		});
 		var languages = need("languages", langs.join(","));
 		var src = fieldVal("uuidsrc");
 		var base = fieldVal("uuidbase");
