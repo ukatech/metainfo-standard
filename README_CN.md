@@ -210,17 +210,16 @@ metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
 ```txt
 //meta info
 type,ghost
-name,Taromati2
-uuid,R5dVNluBvKjtQqjP0dAuoA==
-sakura.name,橘花
-kero.name,斗和
-has_terms,1
-icon,https://github.com/Taromati2/other/raw/master/discord_app/kikka_eye_open.png
-homeurl,https://raw.githubusercontent.com/Taromati2/stable-mirror/master/Taromati2/
-craftman,8 and other contributors
-craftmanurl,https://github.com/Taromati2/Taromati2/blob/master/docs/CONTRIBUTORS.md
-languages,Simplified Chinese	//,Japanese,English may be available in future
-tags,original,female,ほのぼの
+name,悪役令嬢クローディア
+uuid,tROxKgTVD9nx/bbZidTz2Q==
+sakura.name,Claudia
+kero.name,Anthony
+has_terms,0
+homeurl,https://ponadocs.shillest.net/claudia/
+craftman,ponapalt&claudia
+craftmanurl,https://ponadocs.shillest.net/claudia/
+languages,Japanese
+tags,all-ages,original,female,male,comedy,work-support,timer,悪役令嬢,Claude Code
 ```
 
 书写规则如下：
@@ -361,11 +360,10 @@ tags,original,female,r15,ミニゲーム,ほのぼの
 
 ```txt
 //...
-mousecursor.grip,./img/curs/hand_grip.cur
-//
-metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
-githubrepo,https://github.com/Taromati2/Taromati2
-uuid_base,（与metainfo的descript.txt中相同的值）
+craftmanurl,https://ponadocs.shillest.net/claudia/
+
+metainfo,https://ponadocs.shillest.net/claudia/.ukagaka/
+githubrepo,https://github.com/ponapalt/claudia
 ```
 
 - 只写了`githubrepo`的ghost，其metainfo文件夹会被视为位于项目默认分支的`.ukagaka`。

@@ -210,17 +210,16 @@ Only when the folder has moved, use this form:
 ```txt
 //meta info
 type,ghost
-name,Taromati2
-uuid,R5dVNluBvKjtQqjP0dAuoA==
-sakura.name,橘花
-kero.name,斗和
-has_terms,1
-icon,https://github.com/Taromati2/other/raw/master/discord_app/kikka_eye_open.png
-homeurl,https://raw.githubusercontent.com/Taromati2/stable-mirror/master/Taromati2/
-craftman,8 and other contributors
-craftmanurl,https://github.com/Taromati2/Taromati2/blob/master/docs/CONTRIBUTORS.md
-languages,Simplified Chinese	//,Japanese,English may be available in future
-tags,original,female,ほのぼの
+name,悪役令嬢クローディア
+uuid,tROxKgTVD9nx/bbZidTz2Q==
+sakura.name,Claudia
+kero.name,Anthony
+has_terms,0
+homeurl,https://ponadocs.shillest.net/claudia/
+craftman,ponapalt&claudia
+craftmanurl,https://ponadocs.shillest.net/claudia/
+languages,Japanese
+tags,all-ages,original,female,male,comedy,work-support,timer,悪役令嬢,Claude Code
 ```
 
 The rules for writing it are as follows.
@@ -361,11 +360,10 @@ We recommend that ghost developers write the following fields in `ghost/master/d
 
 ```txt
 //...
-mousecursor.grip,./img/curs/hand_grip.cur
-//
-metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/
-githubrepo,https://github.com/Taromati2/Taromati2
-uuid_base,(the same value as in the metainfo descript.txt)
+craftmanurl,https://ponadocs.shillest.net/claudia/
+
+metainfo,https://ponadocs.shillest.net/claudia/.ukagaka/
+githubrepo,https://github.com/ponapalt/claudia
 ```
 
 - A ghost with only `githubrepo` is treated as having its metainfo folder in `.ukagaka` on the project's default branch.
